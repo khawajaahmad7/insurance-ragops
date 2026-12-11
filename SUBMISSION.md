@@ -2,6 +2,8 @@
 
 **Student:** __________________________  **Course:** Machine Learning Operations
 
+**GitHub repository:** <https://github.com/khawajaahmad7/insurance-ragops>
+
 ## Live evaluation links
 
 - **Chat interface:** https://heavy-mirrors-sleep.loca.lt/

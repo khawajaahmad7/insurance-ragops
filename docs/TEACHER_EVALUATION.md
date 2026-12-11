@@ -3,6 +3,8 @@
 **Student:** __________________________  **Course:** Machine Learning Operations
 **Assignment:** 03 - Building a Scalable RAG System with RAGOps
 
+**GitHub repository:** <https://github.com/khawajaahmad7/insurance-ragops>
+
 ## Live demo (click these)
 
 | Resource | URL |

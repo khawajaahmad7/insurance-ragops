@@ -23,6 +23,8 @@ of publishing it was `39.37.143.177`. API clients can send
 - For a permanent URL, follow [DEPLOYMENT.md](DEPLOYMENT.md) (VPS or a named
   Cloudflare tunnel).
 
+**GitHub repository:** <https://github.com/khawajaahmad7/insurance-ragops>
+
 ## Quick API check
 
 ```bash

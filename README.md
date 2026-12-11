@@ -1,5 +1,7 @@
 # RAGOps — A Scalable Insurance RAG System
 
+**GitHub:** <https://github.com/khawajaahmad7/insurance-ragops>
+
 A production-oriented Retrieval-Augmented Generation (RAG) system for an
 **Insurance Policy Question-Answering** assistant (coverage, exclusions,
 eligibility and claim procedures). It goes beyond a chatbot: every stage of the
