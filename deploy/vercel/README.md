@@ -36,15 +36,20 @@ backend URL from the HTML.
 
 ## Deploy with the CLI
 
-```bash
-cd deploy/vercel
-vercel login
-vercel env add BACKEND_URL production
-# paste the HTTPS backend URL when prompted
-vercel --prod
+Run from the **repository root**, not from `deploy/vercel`. Vercel already
+applies the project Root Directory (`deploy/vercel`), so deploying inside that
+folder makes Vercel look for `deploy/vercel/deploy/vercel` and fail.
+
+```powershell
+# Vercel project already linked/created; run from the repo root:
+$env:VERCEL_ORG_ID="team_5cTlSeOlCtsbVMBCuyfe7DrR"
+$env:VERCEL_PROJECT_ID="prj_jW9PsPxgFS7E5m1GKZnMwRXgdYZE"
+npx vercel --prod --yes
 ```
 
-`vercel whoami` must be authenticated. The CLI cannot deploy while logged out.
+If the project is not linked yet, create/import it in the dashboard with Root
+Directory `deploy/vercel`, then use the command above. `vercel whoami` must be
+authenticated; the CLI cannot deploy while logged out.
 
 ## Important limits
 

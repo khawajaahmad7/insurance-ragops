@@ -41,7 +41,7 @@ a spacecraft?" to see correct abstention.
 | Replica scaling | 18.8 -> 36.8 -> 69.4 req/s (1/2/4) |
 | Fault tolerance | 6/6 checks passed |
 | Online availability during ingestion | 6/6 queries HTTP 200 |
-| Automated tests | 36 passed |
+| Automated tests | 42 passed |
 
 ## Quick local run
 

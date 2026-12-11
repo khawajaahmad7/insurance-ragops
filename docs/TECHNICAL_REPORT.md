@@ -558,9 +558,9 @@ answer-cache TTL; the daily quota can still limit a full Ragas batch.
 
 - `docker compose config --quiet` → valid.
 - `compileall` over all Python packages → clean.
-- 36 pytest tests → all passing (chunking, IDs, prompt/citations, abstention,
+- 42 pytest tests → all passing (chunking, IDs, prompt/citations, abstention,
   schemas, load balancer, lexical metrics, ingestion dedup/versioning, generation
-  service).
+  service, short-query expansion, cached-request identity).
 - YAML/JSON configuration files parsed successfully.
 - Offline end-to-end smoke test and 15-configuration experiment matrix executed
   (results in `evaluation/results/`).

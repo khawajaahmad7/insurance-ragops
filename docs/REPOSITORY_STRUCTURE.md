@@ -18,7 +18,7 @@ assignment's suggested service names map as follows:
 | `load-testing/` | `load-testing/` | Locust file, replica/scenario benchmark and results |
 | `monitoring/` | `monitoring/` | Prometheus, Grafana, Loki, Promtail, Alertmanager, docker-exporter |
 | `qdrant/` | `qdrant/` + Compose `qdrant` service | Qdrant server and optional sharding/replication cluster demo |
-| `tests/` | `tests/` | 36 unit/integration tests |
+| `tests/` | `tests/` | 42 unit/integration tests |
 | `docs/` | `docs/` | Architecture, API, dataset, report, operations, deployment |
 | cloud deployment | `deploy/cloud/` | AWS/Linux VM Compose override, Caddy TLS, bootstrap |
 | Vercel frontend | `deploy/vercel/` | Static chat UI + serverless proxy to the backend |

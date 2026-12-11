@@ -98,7 +98,7 @@ Artifacts: `load-testing/results/replicas_*.json`, `scenario_*.json`.
   forced re-index ran.
 - Observability: all Prometheus targets up, per-service CPU/memory exporter,
   seven alert rules, Grafana + Loki healthy.
-- 36 automated tests, Ruff clean, `docker compose config` valid.
+- 42 automated tests, Ruff clean, `docker compose config` valid.
 
 ## Architecture in one paragraph
 

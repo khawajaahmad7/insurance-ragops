@@ -528,7 +528,7 @@ pip install -r requirements-dev.txt
 pytest -q
 ```
 
-The suite currently contains **36 tests** covering cleaning/chunking, stable IDs
+The suite currently contains **42 tests** covering cleaning/chunking, stable IDs
 and de-duplication, prompt construction, citation parsing, abstention detection,
 schemas, load-balancer rotation/ejection, lexical metrics, the ingestion
 pipeline (index → skip duplicate → version update → reject invalid) and the
@@ -567,7 +567,7 @@ generation service (mock provider, citations, abstention, readiness).
 │                                   #   chunk experiments, fault injection,
 │                                   #   offline demo, cache warm, tunnels
 ├── data/sample/                    # internally consistent sample corpus
-├── tests/                          # 36 unit/integration tests
+├── tests/                          # 42 unit/integration tests
 └── docs/                           # architecture, API, dataset, report,
                                     #   operations, live URLs, deployment
 ```

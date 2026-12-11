@@ -74,7 +74,7 @@ in the report. Artifacts are in `evaluation/results/` and `load-testing/results/
 docker compose config --quiet          # valid
 python -m compileall ...               # clean
 ruff check ...                         # clean
-pytest -q                              # 36 passed
+pytest -q                              # 42 passed
 docker compose up --build -d           # full stack deployed
 python scripts/seed_ingestion.py       # 3 docs ingested, 29 vectors
 python evaluation/run_ragas.py --no-ragas ...   # live 50-question run
