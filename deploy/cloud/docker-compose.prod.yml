@@ -1,0 +1,32 @@
+# Production override: bind UI/monitoring/vector ports to localhost only.
+# Caddy on the host terminates TLS and proxies the public domains to
+# 127.0.0.1:8080 (Traefik/chat/API) and 127.0.0.1:3000 (Grafana).
+#
+# Usage:
+#   docker compose -f docker-compose.yml -f deploy/cloud/docker-compose.prod.yml up -d --build
+services:
+  qdrant:
+    ports: !override
+      - "127.0.0.1:6333:6333"
+      - "127.0.0.1:6334:6334"
+
+  traefik:
+    ports: !override
+      - "127.0.0.1:8080:80"
+      - "127.0.0.1:8081:8080"
+
+  prometheus:
+    ports: !override
+      - "127.0.0.1:9090:9090"
+
+  alertmanager:
+    ports: !override
+      - "127.0.0.1:9093:9093"
+
+  grafana:
+    ports: !override
+      - "127.0.0.1:3000:3000"
+
+  loki:
+    ports: !override
+      - "127.0.0.1:3100:3100"

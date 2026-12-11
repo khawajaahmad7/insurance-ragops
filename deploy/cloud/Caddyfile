@@ -1,0 +1,15 @@
+# Replace the hostnames with your domain, or use sslip.io, e.g.
+#   api.203.0.113.10.sslip.io
+#   grafana.203.0.113.10.sslip.io
+# Caddy obtains and renews Let's Encrypt certificates automatically.
+# Ports 80 and 443 must be reachable from the internet.
+
+api.example.com {
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:8080
+}
+
+grafana.example.com {
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:3000
+}

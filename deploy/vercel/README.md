@@ -1,0 +1,47 @@
+# Vercel frontend
+
+Vercel hosts **only the chat UI** and a thin serverless proxy. It cannot run
+Qdrant, Redis, the FastAPI services, background ingestion workers or the
+monitoring stack. Run the RAG backend on a persistent Docker host (AWS/VM), then
+point Vercel at it.
+
+## Why a proxy?
+
+The chat UI calls same-origin `/query`, `/ready`, `/health` and `/docs`.
+`vercel.json` rewrites those paths to `api/*.js` serverless functions, which
+forward the request to `BACKEND_URL`. This avoids browser CORS and hides the
+backend URL from the HTML.
+
+## Deploy with the Vercel dashboard (easiest)
+
+1. Push this repository to GitHub (already done).
+2. In Vercel: **Add New -> Project -> Import** the `insurance-ragops` repo.
+3. Set **Root Directory** to `deploy/vercel`.
+4. Framework preset: **Other**. No build command is required.
+5. Add environment variable:
+   - `BACKEND_URL` = `https://api.your-domain.example` (or the current
+     `https://heavy-mirrors-sleep.loca.lt` for an interim demo)
+6. Deploy.
+
+## Deploy with the CLI
+
+```bash
+cd deploy/vercel
+vercel login
+vercel env add BACKEND_URL production
+# paste the HTTPS backend URL when prompted
+vercel --prod
+```
+
+`vercel whoami` must be authenticated. The CLI cannot deploy while logged out.
+
+## Important limits
+
+- Vercel Hobby functions have a short execution limit. Cached/pre-warmed
+  questions are sub-second; an uncached RAG request may hit the limit. Use a Pro
+  plan or an AWS backend with a longer function timeout for uncached queries.
+- The backend **must be HTTPS** for a browser page served by Vercel (mixed
+  content is blocked). Use Caddy/Let's Encrypt on the VM; LocalTunnel is
+  HTTPS but ephemeral.
+- The Vercel project is only the frontend; scaling/observability remain on the
+  backend host.

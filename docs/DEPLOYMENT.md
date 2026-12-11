@@ -18,6 +18,22 @@ Restart/refresh the tunnels:
 The host must stay powered on and connected. Quick tunnels have no uptime
 guarantee and URLs change after a restart.
 
+## 1b. Permanent AWS/cloud backend + optional Vercel frontend
+
+For a permanent public link, use:
+
+- **Backend:** a 4 GB Ubuntu VM on AWS Lightsail/EC2 (or any cloud), running the
+  Docker Compose stack behind Caddy with automatic HTTPS. See
+  [deploy/cloud/README.md](../deploy/cloud/README.md), which includes the
+  `docker-compose.prod.yml` override (UI/monitoring bound to localhost only).
+- **Frontend (optional):** deploy `deploy/vercel` to Vercel with
+  `BACKEND_URL=https://api.<your-host>`. See
+  [deploy/vercel/README.md](../deploy/vercel/README.md). Vercel only serves the
+  static chat UI + proxy; Qdrant/Redis/FastAPI must stay on the VM.
+
+This requires cloud/Vercel account access; the current LocalTunnel URLs remain a
+working interim demo.
+
 ## 2. Recommended persistent host: Linux VM
 
 1. Provision Ubuntu 22.04+ with 4 vCPU / 8 GB RAM / 40 GB disk.

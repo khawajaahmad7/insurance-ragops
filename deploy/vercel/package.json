@@ -1,0 +1,5 @@
+{
+  "name": "ragops-chat-ui",
+  "private": true,
+  "description": "Vercel static chat UI + serverless proxy for the RAGOps FastAPI backend"
+}

@@ -6,7 +6,8 @@
 
 ## Live evaluation links
 
-- **Chat interface:** https://heavy-mirrors-sleep.loca.lt/
+- **Vercel chat:** https://insurance-ragops-chat.vercel.app/
+- **Direct chat (current backend tunnel):** https://heavy-mirrors-sleep.loca.lt/
 - **API docs:** https://heavy-mirrors-sleep.loca.lt/docs
 - **Grafana dashboard (read-only):** https://chatty-carrots-run.loca.lt/d/ragops-overview
 - **Tunnel password (if prompted):** `39.37.143.177`

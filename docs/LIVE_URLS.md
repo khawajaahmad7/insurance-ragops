@@ -4,7 +4,8 @@ Generated: 2026-12-11 (local Windows host → LocalTunnel → Docker Compose).
 
 | Resource | URL |
 |----------|-----|
-| **Chat interface** | **https://heavy-mirrors-sleep.loca.lt/** |
+| **Vercel chat (stable frontend)** | **https://insurance-ragops-chat.vercel.app/** |
+| Direct chat (current backend tunnel) | https://heavy-mirrors-sleep.loca.lt/ |
 | API query endpoint | https://heavy-mirrors-sleep.loca.lt/query |
 | Swagger / OpenAPI | https://heavy-mirrors-sleep.loca.lt/docs |
 | Readiness | https://heavy-mirrors-sleep.loca.lt/ready |

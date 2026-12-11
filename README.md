@@ -183,7 +183,8 @@ The running stack is published through two ephemeral LocalTunnel URLs:
 
 | Resource | URL |
 |----------|-----|
-| Chat interface | <https://heavy-mirrors-sleep.loca.lt/> |
+| **Vercel chat** | **<https://insurance-ragops-chat.vercel.app/>** |
+| Direct chat (current backend tunnel) | <https://heavy-mirrors-sleep.loca.lt/> |
 | API | <https://heavy-mirrors-sleep.loca.lt/query> |
 | Swagger | <https://heavy-mirrors-sleep.loca.lt/docs> |
 | Grafana (anonymous Viewer) | <https://chatty-carrots-run.loca.lt/d/ragops-overview> |
@@ -635,6 +636,8 @@ All settings are environment variables (see `.env.example`). Important ones:
 - [Technical report](docs/TECHNICAL_REPORT.md)
 - [Operations runbook](docs/OPERATIONS.md)
 - [Deployment and hosting](docs/DEPLOYMENT.md)
+- [AWS/Linux cloud deploy kit](deploy/cloud/README.md)
+- [Vercel frontend](deploy/vercel/README.md)
 - [Live URLs and tunnel password](docs/LIVE_URLS.md)
 - [Teacher evaluation guide](docs/TEACHER_EVALUATION.md)
 - [Repository structure](docs/REPOSITORY_STRUCTURE.md)

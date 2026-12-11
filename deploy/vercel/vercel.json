@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/query", "destination": "/api/query" },
+    { "source": "/ready", "destination": "/api/ready" },
+    { "source": "/health", "destination": "/api/health" },
+    { "source": "/docs", "destination": "/api/docs" }
+  ]
+}

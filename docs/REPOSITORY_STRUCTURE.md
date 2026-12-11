@@ -20,6 +20,8 @@ assignment's suggested service names map as follows:
 | `qdrant/` | `qdrant/` + Compose `qdrant` service | Qdrant server and optional sharding/replication cluster demo |
 | `tests/` | `tests/` | 36 unit/integration tests |
 | `docs/` | `docs/` | Architecture, API, dataset, report, operations, deployment |
+| cloud deployment | `deploy/cloud/` | AWS/Linux VM Compose override, Caddy TLS, bootstrap |
+| Vercel frontend | `deploy/vercel/` | Static chat UI + serverless proxy to the backend |
 | root | `docker-compose.yml`, `.env.example`, `README.md`, `requirements.txt`, `technical-report.pdf` | Deployment and submission artifacts |
 
 The `qdrant/` directory contains the cluster demonstration; the main Compose

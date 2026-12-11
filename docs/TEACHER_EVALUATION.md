@@ -9,7 +9,8 @@
 
 | Resource | URL |
 |----------|-----|
-| **Chat interface** | **https://heavy-mirrors-sleep.loca.lt/** |
+| **Vercel chat (stable frontend)** | **https://insurance-ragops-chat.vercel.app/** |
+| Direct chat (current backend tunnel) | https://heavy-mirrors-sleep.loca.lt/ |
 | API / Swagger | https://heavy-mirrors-sleep.loca.lt/docs |
 | API query endpoint | https://heavy-mirrors-sleep.loca.lt/query |
 | Grafana dashboard (read-only) | https://chatty-carrots-run.loca.lt/d/ragops-overview |
