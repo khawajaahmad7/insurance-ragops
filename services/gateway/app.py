@@ -199,6 +199,7 @@ async def query(request_body: QueryRequest):
             CACHE_EVENTS.labels(SERVICE, "answer", "hit").inc()
             response = QueryResponse(**hit)
             response.request_id = rid
+            response.question = question
             response.cached = True
             response.timings = {
                 **response.timings,

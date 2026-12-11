@@ -120,7 +120,12 @@ def is_abstention(answer: str) -> bool:
     if ABSTAIN_TOKEN.lower() in text.lower():
         return True
     lowered = text.lower()
-    return len(text) <= 400 and any(phrase in lowered for phrase in _ABSTAIN_PHRASES)
+    has_citation = bool(_CITATION_RE.search(text))
+    return (
+        len(text) <= 400
+        and not has_citation
+        and any(phrase in lowered for phrase in _ABSTAIN_PHRASES)
+    )
 
 
 def clean_answer(answer: str) -> str:

@@ -59,6 +59,14 @@ def test_abstention_detection():
     assert not prompt_lib.is_abstention("The third-party limit is PKR 2,000,000 [1].")
 
 
+def test_partial_cited_answer_is_not_abstention():
+    answer = (
+        "Motor cover includes flood damage [1]. The excerpts do not contain "
+        "enough information about home exclusions."
+    )
+    assert not prompt_lib.is_abstention(answer)
+
+
 def test_clean_answer_removes_token():
     cleaned = prompt_lib.clean_answer(f"{prompt_lib.ABSTAIN_TOKEN}")
     assert cleaned == ""
