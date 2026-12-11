@@ -179,21 +179,21 @@ two-replica fault test; Grafana/Loki/Alertmanager healthy).
 
 ## Live demo
 
-The running stack is published through two ephemeral LocalTunnel URLs:
+Deployed on **AWS EC2** (`ap-southeast-2`, free-tier `t3.micro`, Elastic IP)
+behind **Caddy** automatic HTTPS, with a **Vercel** frontend:
 
 | Resource | URL |
 |----------|-----|
-| **Vercel chat** | **<https://insurance-ragops-chat.vercel.app/>** |
-| Direct chat (current backend tunnel) | <https://heavy-mirrors-sleep.loca.lt/> |
-| API | <https://heavy-mirrors-sleep.loca.lt/query> |
-| Swagger | <https://heavy-mirrors-sleep.loca.lt/docs> |
-| Grafana (anonymous Viewer) | <https://chatty-carrots-run.loca.lt/d/ragops-overview> |
+| **Chat (Vercel)** | **<https://insurance-ragops-chat.vercel.app/>** |
+| Direct chat on AWS | <https://api.52.65.229.212.sslip.io/> |
+| API query | <https://api.52.65.229.212.sslip.io/query> |
+| Swagger | <https://api.52.65.229.212.sslip.io/docs> |
+| Grafana (anonymous Viewer) | <https://grafana.52.65.229.212.sslip.io/d/ragops-overview> |
+| GitHub | <https://github.com/khawajaahmad7/insurance-ragops> |
 
-If a browser asks for a LocalTunnel password, use the host public IP
-(`https://loca.lt/mytunnelpassword`; it was `39.37.143.177` when published).
-These tunnels are tied to the host and change after a restart; run
-`scripts/start_tunnels.ps1` to refresh them. Details and a permanent-hosting
-guide are in [docs/LIVE_URLS.md](docs/LIVE_URLS.md) and
+No tunnel password is required; both the API and Grafana use Let's Encrypt
+certificates. The Elastic IP is stable. Details are in
+[docs/LIVE_URLS.md](docs/LIVE_URLS.md) and
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 The demo generator is Groq `openai/gpt-oss-120b` with an `allam-2-7b` fallback,
@@ -612,10 +612,10 @@ All settings are environment variables (see `.env.example`). Important ones:
 
 ## Limitations and next steps
 
-- The live demo is exposed through ephemeral LocalTunnel URLs and runs on this
-  host; it is not a permanent managed deployment. See
-  [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for a Linux VM or named Cloudflare
-  tunnel.
+- The backend runs on a free-tier AWS `t3.micro` (1 GB RAM + 4 GB swap) with a
+  lean profile; this is enough for the demo but not for production traffic.
+  Resize to a 4 GB VM for the full stack without swap pressure. The Elastic IP
+  and restart policies keep the URL stable across reboots.
 - The free Groq tier enforces a 200k tokens/day limit per model and aggressive
   per-minute limits. The hosted demo uses `LLM_MAX_RPM=6`, a fallback model and
   a 24 h answer cache; evaluated batches can still see 429-driven abstentions.
@@ -638,7 +638,7 @@ All settings are environment variables (see `.env.example`). Important ones:
 - [Deployment and hosting](docs/DEPLOYMENT.md)
 - [AWS/Linux cloud deploy kit](deploy/cloud/README.md)
 - [Vercel frontend](deploy/vercel/README.md)
-- [Live URLs and tunnel password](docs/LIVE_URLS.md)
+- [Live URLs](docs/LIVE_URLS.md)
 - [Teacher evaluation guide](docs/TEACHER_EVALUATION.md)
 - [Repository structure](docs/REPOSITORY_STRUCTURE.md)
 - [Submission checklist](docs/SUBMISSION_CHECKLIST.md)

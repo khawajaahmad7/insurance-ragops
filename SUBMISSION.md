@@ -7,10 +7,10 @@
 ## Live evaluation links
 
 - **Vercel chat:** https://insurance-ragops-chat.vercel.app/
-- **Direct chat (current backend tunnel):** https://heavy-mirrors-sleep.loca.lt/
-- **API docs:** https://heavy-mirrors-sleep.loca.lt/docs
-- **Grafana dashboard (read-only):** https://chatty-carrots-run.loca.lt/d/ragops-overview
-- **Tunnel password (if prompted):** `39.37.143.177`
+- **Direct chat on AWS:** https://api.52.65.229.212.sslip.io/
+- **API docs:** https://api.52.65.229.212.sslip.io/docs
+- **Grafana dashboard (read-only):** https://grafana.52.65.229.212.sslip.io/d/ragops-overview
+- **Hosting:** AWS EC2 `ap-southeast-2` (free-tier `t3.micro`), Caddy HTTPS via `sslip.io`, Vercel frontend.
 
 The chat UI is the primary demo: ask a policy question and inspect the answer,
 source citations, retrieved context, latency and token metadata. Ask

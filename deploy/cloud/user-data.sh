@@ -3,6 +3,16 @@
 # It installs Docker, the Compose plugin and Caddy. It does NOT include secrets.
 set -euo pipefail
 
+# Add swap for the 1 GB free-tier instance (the full stack needs headroom).
+if [ ! -f /swapfile ]; then
+  fallocate -l 4G /swapfile || dd if=/dev/zero of=/swapfile bs=1M count=4096
+  chmod 600 /swapfile
+  mkswap /swapfile
+  swapon /swapfile
+  echo '/swapfile none swap sw 0 0' >> /etc/fstab
+  sysctl -w vm.swappiness=10
+fi
+
 apt-get update
 apt-get install -y ca-certificates curl git caddy
 install -m 0755 -d /etc/apt/keyrings

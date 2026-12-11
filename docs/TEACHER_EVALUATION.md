@@ -10,20 +10,21 @@
 | Resource | URL |
 |----------|-----|
 | **Vercel chat (stable frontend)** | **https://insurance-ragops-chat.vercel.app/** |
-| Direct chat (current backend tunnel) | https://heavy-mirrors-sleep.loca.lt/ |
-| API / Swagger | https://heavy-mirrors-sleep.loca.lt/docs |
-| API query endpoint | https://heavy-mirrors-sleep.loca.lt/query |
-| Grafana dashboard (read-only) | https://chatty-carrots-run.loca.lt/d/ragops-overview |
-| Grafana home | https://chatty-carrots-run.loca.lt |
+| Direct chat on AWS | https://api.52.65.229.212.sslip.io/ |
+| API / Swagger | https://api.52.65.229.212.sslip.io/docs |
+| API query endpoint | https://api.52.65.229.212.sslip.io/query |
+| Grafana dashboard (read-only) | https://grafana.52.65.229.212.sslip.io/d/ragops-overview |
+| Grafana home | https://grafana.52.65.229.212.sslip.io |
 
-If a browser asks for a LocalTunnel password, enter the host public IP:
-`39.37.143.177` (or fetch the current one from
-`https://loca.lt/mytunnelpassword`). Grafana is exposed as an anonymous Viewer;
-no login is required.
+The backend is a free-tier AWS EC2 `t3.micro` in `ap-southeast-2` with Caddy
+automatic HTTPS (no tunnel password). Qdrant, Redis and the monitoring stack run
+inside Docker on that VM; Vercel only hosts the chat frontend and proxies to
+`https://api.52.65.229.212.sslip.io`. Grafana is an anonymous Viewer; no login
+is required.
 
-> These are ephemeral quick tunnels on the demo host. If they are unavailable,
-> the source and a permanent-hosting guide are included; run
-> `scripts/start_tunnels.ps1` on the host or follow `docs/DEPLOYMENT.md`.
+> If the AWS instance is stopped, the live link is unavailable until it is
+> started. The Elastic IP is stable; the deployment recipe is in
+> `docs/DEPLOYMENT.md`.
 
 ## Suggested 5-minute walkthrough
 
@@ -125,5 +126,5 @@ observability; services scale independently with Traefik and DNS round-robin.
   included for the official snapshot.
 - The mock-LLM results are reported separately and are not used as a quality
   claim.
-- The live URLs are ephemeral quick tunnels, not a permanent managed host; the
-  permanent deployment recipe is in `docs/DEPLOYMENT.md`.
+- The backend runs on a free-tier AWS `t3.micro` with Caddy TLS and a Vercel
+  frontend. It restarts automatically on reboot; the Elastic IP is stable.

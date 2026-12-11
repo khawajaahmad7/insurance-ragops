@@ -17,6 +17,21 @@ localhost.
 The embedding service needs ~0.4 GB RAM, Qdrant ~0.3 GB, the other services
 ~50-100 MB each. 4 GB is comfortable; 2 GB needs swap and may be tight.
 
+## 0. One-command AWS provisioning (optional)
+
+If AWS CLI is configured with an IAM user that has `AmazonEC2FullAccess`:
+
+```powershell
+.\deploy\cloud\aws_provision.ps1 -Region ap-southeast-2 -InstanceType t3.micro
+```
+
+It resolves the default VPC/Ubuntu AMI, creates a key pair under
+`deploy/cloud/keys/`, a security group (22 from your current IP, 80/443 public),
+launches the instance with 4 GB swap + Docker + Caddy user data, allocates an
+Elastic IP, and writes `deploy/cloud/aws_instance.json`.
+
+Without EC2 permissions, create the VM in the console using the steps below.
+
 ## 1. Create the VM and network
 
 **Lightsail:** create an Ubuntu 22.04 instance, attach a static IP, and add
@@ -70,6 +85,18 @@ bound to `127.0.0.1` only:
 ```bash
 docker compose -f docker-compose.yml -f deploy/cloud/docker-compose.prod.yml up -d --build
 ```
+
+On a free-tier `t3.micro`/`t2.micro` (1 GB), also add the lean override and
+4 GB swap (`user-data.sh` creates it):
+
+```bash
+docker compose -f docker-compose.yml \
+  -f deploy/cloud/docker-compose.prod.yml \
+  -f deploy/cloud/docker-compose.free-tier.yml up -d --build
+```
+
+A 2 GB `t3.small` / Lightsail plan is more comfortable; use the prod override
+without the free-tier file.
 
 Seed the sample corpus:
 

@@ -1,0 +1,25 @@
+# Lean profile for AWS free-tier t3.micro / t2.micro (1 GB RAM + 4 GB swap).
+# Use together with the prod override:
+#   docker compose -f docker-compose.yml \
+#     -f deploy/cloud/docker-compose.prod.yml \
+#     -f deploy/cloud/docker-compose.free-tier.yml up -d --build
+services:
+  ingestion-worker:
+    deploy:
+      replicas: 1
+
+  embedding:
+    deploy:
+      replicas: 1
+
+  retrieval:
+    deploy:
+      replicas: 1
+
+  generation:
+    deploy:
+      replicas: 1
+
+  gateway:
+    deploy:
+      replicas: 1

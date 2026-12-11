@@ -1,22 +1,23 @@
 # Deployment and hosting
 
-## 1. Current live demo (quick tunnels)
+## 1. Current live deployment (AWS + Vercel)
 
-The stack runs under Docker Desktop on a Windows host and is exposed through
-two ephemeral LocalTunnel URLs (see [LIVE_URLS.md](LIVE_URLS.md)):
+The backend runs on **AWS EC2** (`ap-southeast-2`, free-tier `t3.micro`, Elastic
+IP `52.65.229.212`) with Caddy automatic HTTPS via `sslip.io`; the chat UI is on
+**Vercel**. See [LIVE_URLS.md](LIVE_URLS.md).
 
-- API → `http://localhost:8080` (Traefik)
-- Grafana → `http://localhost:3000` (anonymous Viewer, admin in `.env`)
+- Chat (Vercel): `https://insurance-ragops-chat.vercel.app/`
+- Direct chat / API: `https://api.52.65.229.212.sslip.io/`
+- API docs: `https://api.52.65.229.212.sslip.io/docs`
+- Grafana: `https://grafana.52.65.229.212.sslip.io/d/ragops-overview`
 
-Restart/refresh the tunnels:
+No tunnel password is required. The VM runs the full Compose stack with the
+free-tier lean profile (1 ingestion worker, 1 replica per online service, 4 GB
+swap) and binds Qdrant/Prometheus/Loki/Traefik to localhost; only Caddy 80/443
+is public.
 
-```powershell
-.\scripts\start_tunnels.ps1     # prints new URLs + tunnel password
-.\scripts\stop_tunnels.ps1
-```
-
-The host must stay powered on and connected. Quick tunnels have no uptime
-guarantee and URLs change after a restart.
+The local Docker + LocalTunnel flow is kept only as a development fallback
+(`scripts/start_tunnels.ps1`). The AWS path below is the production deployment.
 
 ## 1b. Permanent AWS/cloud backend + optional Vercel frontend
 
@@ -31,8 +32,9 @@ For a permanent public link, use:
   [deploy/vercel/README.md](../deploy/vercel/README.md). Vercel only serves the
   static chat UI + proxy; Qdrant/Redis/FastAPI must stay on the VM.
 
-This requires cloud/Vercel account access; the current LocalTunnel URLs remain a
-working interim demo.
+The current deployment already uses this pattern: AWS t3.micro in
+ap-southeast-2 with Caddy TLS, and Vercel at
+https://insurance-ragops-chat.vercel.app/.
 
 ## 2. Recommended persistent host: Linux VM
 

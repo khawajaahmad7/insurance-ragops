@@ -1,0 +1,11 @@
+# Current AWS deployment (Elastic IP 52.65.229.212, region ap-southeast-2).
+# Caddy obtains and renews Let's Encrypt certificates for sslip.io hostnames.
+api.52.65.229.212.sslip.io {
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:8080
+}
+
+grafana.52.65.229.212.sslip.io {
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:3000
+}

@@ -6,7 +6,7 @@ in the authoring environment.
 **Environment note:** The full Compose stack is deployed and exercised on
 Docker. Live ingestion, real Groq LLM queries, a full Ragas evaluation,
 1/2/4-replica scaling, fault-tolerance and observability were measured. The API
-and Grafana are published through LocalTunnel quick tunnels (see
+and Grafana are deployed on AWS with Caddy HTTPS and a Vercel frontend (see
 `docs/LIVE_URLS.md`). The free Groq tier's 200k tokens/day cap caused four
 rate-limited answerable requests and inflated batch latency; this is documented
 in the report. Artifacts are in `evaluation/results/` and `load-testing/results/`.

@@ -2,79 +2,79 @@
   {
     "question": "What risks are covered under the motor insurance policy?",
     "status": 200,
-    "latency_ms": 15.01,
+    "latency_ms": 4919.12,
     "abstained": false,
     "model": "openai/gpt-oss-120b",
-    "cached": true,
+    "cached": false,
     "citations": 1
   },
   {
     "question": "What are the major exclusions under the home insurance policy?",
     "status": 200,
-    "latency_ms": 51.47,
+    "latency_ms": 9363.23,
     "abstained": false,
     "model": "openai/gpt-oss-120b",
-    "cached": true,
+    "cached": false,
     "citations": 1
   },
   {
     "question": "Does international travel insurance cover medical emergencies?",
     "status": 200,
-    "latency_ms": 51.22,
+    "latency_ms": 9672.01,
     "abstained": false,
     "model": "openai/gpt-oss-120b",
-    "cached": true,
+    "cached": false,
     "citations": 1
   },
   {
     "question": "What documents are required to submit a motor insurance claim?",
     "status": 200,
-    "latency_ms": 47.76,
+    "latency_ms": 10184.28,
     "abstained": false,
     "model": "openai/gpt-oss-120b",
-    "cached": true,
+    "cached": false,
     "citations": 1
   },
   {
     "question": "Does motor insurance cover damage caused by flooding?",
     "status": 200,
-    "latency_ms": 48.26,
+    "latency_ms": 9829.38,
     "abstained": false,
     "model": "openai/gpt-oss-120b",
-    "cached": true,
-    "citations": 1
+    "cached": false,
+    "citations": 2
   },
   {
     "question": "What is the difference between domestic and international travel insurance coverage?",
     "status": 200,
-    "latency_ms": 43.33,
+    "latency_ms": 10801.44,
     "abstained": false,
     "model": "openai/gpt-oss-120b",
-    "cached": true,
+    "cached": false,
     "citations": 3
   },
   {
     "question": "Under what circumstances can an insurance claim be rejected?",
     "status": 200,
-    "latency_ms": 44.12,
+    "latency_ms": 9647.23,
     "abstained": false,
     "model": "openai/gpt-oss-120b",
-    "cached": true,
-    "citations": 3
+    "cached": false,
+    "citations": 1
   },
   {
     "question": "Does home insurance cover theft? What conditions apply?",
     "status": 200,
-    "latency_ms": 43.99,
+    "latency_ms": 9797.28,
     "abstained": false,
     "model": "openai/gpt-oss-120b",
-    "cached": true,
+    "cached": false,
     "citations": 2
   },
   {
     "question": "What is the price of Bitcoin today?",
     "status": 200,
-    "latency_ms": 727.39,
+    "latency_ms": 9575.1,
     "abstained": true,
     "model": "openai/gpt-oss-120b",
     "cached": false,
@@ -83,7 +83,7 @@
   {
     "question": "Does travel insurance cover damage to a spacecraft?",
     "status": 200,
-    "latency_ms": 10081.46,
+    "latency_ms": 9867.37,
     "abstained": true,
     "model": "openai/gpt-oss-120b",
     "cached": false,

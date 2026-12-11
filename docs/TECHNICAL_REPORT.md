@@ -23,7 +23,7 @@ Groq LLM + Ragas evaluation), and the procedure to reproduce them.
 > the free daily token quota was exhausted during the batch, so the report
 > distinguishes successful-sample Ragas scores, 429-driven over-abstentions, and
 > rate-limit-polluted batch latency from clean single-request latency. The
-> system is live through two ephemeral LocalTunnel URLs (API and Grafana). 36
+> system is live on AWS EC2 with Caddy TLS and a Vercel frontend. 36
 > automated tests pass and `docker compose config` is valid.
 
 ## 1. Introduction
@@ -482,9 +482,10 @@ serve stale answers for the TTL, so it is disabled during measurement.
   aggressively; four answerable requests were 429-limited during the full batch,
   and batch latency is dominated by backoff. A paid tier or local model is
   required for production throughput.
-- The live URLs are ephemeral LocalTunnel quick tunnels on the authoring host;
-  the permanent deployment recipe (Linux VM / named Cloudflare tunnel) is in
-  `docs/DEPLOYMENT.md`.
+- The backend runs on a free-tier AWS `t3.micro` (1 GB RAM + 4 GB swap) with a
+  lean profile; 4 GB is recommended for production without swap pressure. The
+  Elastic IP and restart policies keep the URL stable across reboots; the recipe
+  is in `docs/DEPLOYMENT.md`.
 - The bundled corpus is a small, synthetic, self-consistent sample; official
   numbers must use the UBL snapshot.
 - The mock LLM and hash fallback are for infrastructure testing only; they are
@@ -585,8 +586,8 @@ answer-cache TTL; the daily quota can still limit a full Ragas batch.
   numpy 1.26.4, pyarrow 17.0.0); Ragas, LangChain, HuggingFace and metric
   constructors were import-validated inside the container, and the full real
   Ragas evaluation ran successfully.
-- Live chat, API and Grafana are published through LocalTunnel quick tunnels;
-  see `docs/LIVE_URLS.md` and `docs/TEACHER_EVALUATION.md`. The hosted generator
+- Live chat/API/Grafana are deployed on AWS EC2 with Caddy HTTPS and a Vercel
+  frontend; see `docs/LIVE_URLS.md` and `docs/TEACHER_EVALUATION.md`. The hosted generator
   is Groq `gpt-oss-120b` with an `allam-2-7b` fallback, 6 RPM throttle and a
   pre-warmed 24 h answer cache. The chat UI is a 16 KB static nginx page that
   calls `/query` and renders citations/contexts.

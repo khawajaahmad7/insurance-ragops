@@ -115,19 +115,29 @@ python scripts/seed_ingestion.py --path /data/sample
 
 > Volume names are prefixed with the Compose project name (`ragops_` by default).
 
-## Public tunnels (current demo)
+## Current AWS deployment
 
-The live demo uses two LocalTunnel processes:
+The live backend is an AWS EC2 `t3.micro` in `ap-southeast-2` with a stable
+Elastic IP and Caddy automatic HTTPS. Vercel hosts the chat frontend.
 
-```powershell
-.\scripts\start_tunnels.ps1     # starts API :8080 and Grafana :3000, prints URLs
-.\scripts\stop_tunnels.ps1
+- API/chat: `https://api.52.65.229.212.sslip.io/`
+- Grafana: `https://grafana.52.65.229.212.sslip.io/d/ragops-overview`
+
+Operate it over SSH:
+
+```bash
+ssh -i deploy/cloud/keys/ragops-aws-key.pem ubuntu@52.65.229.212
+cd ~/insurance-ragops
+sudo docker compose -f docker-compose.yml \
+  -f deploy/cloud/docker-compose.prod.yml \
+  -f deploy/cloud/docker-compose.free-tier.yml ps
 ```
 
-The tunnel password for browsers is the host public IP
-(`https://loca.lt/mytunnelpassword`). Tunnels are ephemeral; restart them after a
-reboot. For permanent hosting, use the VPS or Cloudflare named-tunnel recipe in
-[DEPLOYMENT.md](DEPLOYMENT.md).
+The containers use `restart: unless-stopped`, Docker and Caddy are enabled at
+boot, and the Elastic IP is stable, so the deployment survives reboots. The
+local Docker + LocalTunnel scripts are a development fallback only. The full
+cloud recipe is in [DEPLOYMENT.md](DEPLOYMENT.md) and
+[deploy/cloud/README.md](../deploy/cloud/README.md).
 
 ## Groq free-tier limits
 

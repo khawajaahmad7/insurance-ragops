@@ -42,5 +42,7 @@ submission/
 !technical-report.pdf
 !load-testing/results/reliability.log
 .vercel/
-.vercel
-.env*
+deploy/cloud/keys/
+deploy/cloud/aws_instance.json
+deploy/cloud/run-instances.json
+deploy/cloud/provision.log

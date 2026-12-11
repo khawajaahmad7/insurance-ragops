@@ -1,37 +1,48 @@
 # Live demo URLs
 
-Generated: 2026-12-11 (local Windows host → LocalTunnel → Docker Compose).
+Deployed on **AWS EC2** (`ap-southeast-2`, free-tier `t3.micro`, Elastic IP
+`52.65.229.212`) with **Caddy** automatic HTTPS via `sslip.io`, and a **Vercel**
+frontend. The full Docker Compose stack (Qdrant, Redis, embedding, retrieval,
+generation, gateway, ingestion, Prometheus, Grafana, Loki, Alertmanager,
+docker-exporter) runs on the VM.
 
 | Resource | URL |
 |----------|-----|
-| **Vercel chat (stable frontend)** | **https://insurance-ragops-chat.vercel.app/** |
-| Vercel backend target | current LocalTunnel URL set as `BACKEND_URL`; update + redeploy after a tunnel restart |
-| Direct chat (current backend tunnel) | https://heavy-mirrors-sleep.loca.lt/ |
-| API query endpoint | https://heavy-mirrors-sleep.loca.lt/query |
-| Swagger / OpenAPI | https://heavy-mirrors-sleep.loca.lt/docs |
-| Readiness | https://heavy-mirrors-sleep.loca.lt/ready |
-| Grafana dashboard (anonymous viewer) | https://chatty-carrots-run.loca.lt/d/ragops-overview |
-| Grafana home | https://chatty-carrots-run.loca.lt |
+| **Chat (Vercel)** | **https://insurance-ragops-chat.vercel.app/** |
+| Direct chat on AWS | https://api.52.65.229.212.sslip.io/ |
+| API query endpoint | https://api.52.65.229.212.sslip.io/query |
+| Swagger / OpenAPI | https://api.52.65.229.212.sslip.io/docs |
+| Readiness | https://api.52.65.229.212.sslip.io/ready |
+| Grafana dashboard (anonymous Viewer) | https://grafana.52.65.229.212.sslip.io/d/ragops-overview |
+| Grafana home | https://grafana.52.65.229.212.sslip.io |
+| GitHub repository | https://github.com/khawajaahmad7/insurance-ragops |
 
-LocalTunnel may show a password page in a browser. The tunnel password is the
-host's public IP (fetch it with `https://loca.lt/mytunnelpassword`); at the time
-of publishing it was `39.37.143.177`. API clients can send
-`bypass-tunnel-reminder: true` to skip the interstitial.
+No LocalTunnel password is required: the AWS API and Grafana use automatic
+Let's Encrypt certificates. The Vercel serverless proxy forwards `/query`,
+`/ready`, `/health` and `/docs` to the AWS backend.
 
-- Grafana admin credentials live only in the host `.env` (`GF_SECURITY_ADMIN_*`);
-  dashboard viewing does not require a login (anonymous Viewer role).
-- These are **ephemeral quick tunnels** tied to this machine. They change if the
-  machine or tunnel processes restart. Re-run `scripts/start_tunnels.ps1`.
-- For a permanent URL, follow [DEPLOYMENT.md](DEPLOYMENT.md) (VPS or a named
-  Cloudflare tunnel).
+## Deployment facts
 
-**GitHub repository:** <https://github.com/khawajaahmad7/insurance-ragops>
+- Region: `ap-southeast-2` (Sydney), instance `t3.micro`, 20 GB disk, 4 GB swap.
+- Free-tier lean profile: one ingestion worker and one replica of each online
+  service.
+- Qdrant/Prometheus/Loki/Alertmanager/Traefik bind to `127.0.0.1` on the VM;
+  only Caddy ports 80/443 (and restricted SSH 22) are public.
+- Security group: 22 from the deploy host, 80/443 from the internet.
+- The Elastic IP is stable; the Vercel `BACKEND_URL` points at
+  `https://api.52.65.229.212.sslip.io`.
+- Eight sample questions and two abstention probes are pre-warmed in the AWS
+  Redis cache, so they return immediately. Uncached questions can take up to
+  ~10 s because of the free Groq tier's 6 requests/minute throttle.
+- If the VM is rebooted, the containers restart automatically and Caddy renews
+  certificates. If the Elastic IP changes, update Vercel `BACKEND_URL` and
+  redeploy (see `deploy/vercel/README.md`).
 
-## Quick API check
+## Quick checks
 
 ```bash
-curl -s https://heavy-mirrors-sleep.loca.lt/ready
-curl -s -X POST https://heavy-mirrors-sleep.loca.lt/query \
+curl -s https://api.52.65.229.212.sslip.io/ready
+curl -s -X POST https://api.52.65.229.212.sslip.io/query \
   -H "Content-Type: application/json" \
   -d '{"question":"What risks are covered under the motor insurance policy?"}'
 ```
