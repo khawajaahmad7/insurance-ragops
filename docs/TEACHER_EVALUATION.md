@@ -25,6 +25,10 @@ is required.
 > If the AWS instance is stopped, the live link is unavailable until it is
 > started. The Elastic IP is stable; the deployment recipe is in
 > `docs/DEPLOYMENT.md`.
+>
+> Vercel Hobby has a short serverless timeout, so the sample questions are
+> pre-warmed/cached. For an arbitrary uncached question, use the **direct AWS
+> chat** at `https://api.52.65.229.212.sslip.io/` (no Vercel timeout).
 
 ## Suggested 5-minute walkthrough
 

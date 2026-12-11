@@ -34,6 +34,9 @@ Let's Encrypt certificates. The Vercel serverless proxy forwards `/query`,
 - Eight sample questions and two abstention probes are pre-warmed in the AWS
   Redis cache, so they return immediately. Uncached questions can take up to
   ~10 s because of the free Groq tier's 6 requests/minute throttle.
+- Vercel Hobby serverless functions have a short timeout; use the **direct AWS
+  chat** (`https://api.52.65.229.212.sslip.io/`) for arbitrary uncached
+  questions. The Vercel page is ideal for the pre-warmed walkthrough.
 - If the VM is rebooted, the containers restart automatically and Caddy renews
   certificates. If the Elastic IP changes, update Vercel `BACKEND_URL` and
   redeploy (see `deploy/vercel/README.md`).
