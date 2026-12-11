@@ -1,9 +1,20 @@
 # Vercel frontend
 
+**Current deployment:** <https://insurance-ragops-chat.vercel.app/>
+
 Vercel hosts **only the chat UI** and a thin serverless proxy. It cannot run
 Qdrant, Redis, the FastAPI services, background ingestion workers or the
 monitoring stack. Run the RAG backend on a persistent Docker host (AWS/VM), then
 point Vercel at it.
+
+The deployed project currently points `BACKEND_URL` at the LocalTunnel backend.
+If the tunnel URL changes, update the project env and redeploy from the repo
+root (the project Root Directory is already set to `deploy/vercel`):
+
+```powershell
+npx vercel env add BACKEND_URL production --value https://new-tunnel-url --force
+npx vercel deploy --prod --yes
+```
 
 ## Why a proxy?
 
