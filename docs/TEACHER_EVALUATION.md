@@ -43,11 +43,16 @@ is required.
 3. **Cross-document comparison.** Ask:
    *"What is the difference between domestic and international travel insurance
    coverage?"* The citations should span Sections 2, 3 and 7 of the travel policy.
-4. **Correct abstention.** Ask:
-   *"What is the price of Bitcoin today?"* or *"Does travel insurance cover
-   damage to a spacecraft?"* The assistant should refuse with the
-   "insufficient information" response rather than hallucinate. (These probes
-   are cached, so the result is immediate even on the free LLM tier.)
+4. **Correct abstention and scope.** Ask:
+   *"What is the price of Bitcoin today?"*, *"Does travel insurance cover damage
+   to a spacecraft?"* or *"What is insurance?"*. The assistant should refuse
+   with the scoped "insufficient information" response rather than hallucinate.
+   (These probes are cached, so the result is immediate even on the free LLM
+   tier.)
+5. **Partial/multi-part answer.** Ask *"age and gender conditions"*. The
+   assistant should answer the supported age rules (travel 1-75, 76-85 with
+   loading; motor 18+) and explicitly state that no gender conditions are
+   provided, instead of abstaining on the whole question.
 5. **Observability.** Open the Grafana dashboard: throughput, P50/P95/P99,
    embedding/retrieval/LLM stage latency, token cost, ingestion outcomes,
    per-service CPU/memory and the Loki log panel.

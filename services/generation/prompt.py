@@ -7,8 +7,13 @@ from dataclasses import dataclass
 
 from common.chunking import count_tokens
 
-PROMPT_VERSION = "ragops-v1"
+PROMPT_VERSION = "ragops-v2"
 ABSTAIN_TOKEN = "INSUFFICIENT_CONTEXT"
+ABSTAIN_ANSWER = (
+    "I can only answer questions about the indexed insurance policy documents "
+    "(coverage, exclusions, eligibility and claims), and I could not find enough "
+    "information in those documents to answer this question."
+)
 
 SYSTEM_PROMPT = """You are a careful insurance policy assistant.
 Answer the user's question using ONLY the numbered context excerpts provided.
@@ -20,9 +25,16 @@ INSUFFICIENT_CONTEXT and nothing else.
 for example [1] or [2][3]. Use only numbers that appear in the context.
 3. Never use outside knowledge. Never invent coverage, limits, exclusions, prices or \
 procedures. Quote numbers and policy wording exactly as written.
-4. If the question is unrelated to insurance policy documents, reply with exactly \
-INSUFFICIENT_CONTEXT.
-5. Be concise (at most 6 sentences) and directly answer the question.
+4. If the question asks for a general definition (for example "what is insurance?") \
+or is otherwise unrelated to the indexed insurance policy documents, reply with \
+exactly INSUFFICIENT_CONTEXT.
+5. If the question has multiple parts and only some are supported by the context, \
+answer the supported parts and explicitly state which parts the documents do not \
+cover. Use INSUFFICIENT_CONTEXT only when none of the question can be answered.
+6. If the question is short or ambiguous but the context clearly covers the topic, \
+answer the relevant conditions and state the scope/assumption (for example, which \
+policy type the conditions apply to).
+7. Be concise (at most 6 sentences) and directly answer the question.
 """
 
 _CITATION_RE = re.compile(r"[\[【](\d+(?:\s*,\s*\d+)*)[\]】]")

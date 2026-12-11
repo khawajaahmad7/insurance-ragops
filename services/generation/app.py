@@ -137,7 +137,7 @@ async def generate(request: GenerateRequest):
         ABSTENTIONS.labels(SERVICE, reason).inc()
         logger.info("abstained", reason=reason, contexts=len(blocks))
         return GenerateResponse(
-            answer="I could not find sufficient information in the indexed policy documents to answer this question.",
+            answer=prompt_lib.ABSTAIN_ANSWER,
             abstained=True,
             abstain_reason=reason,
             provider=provider.name,
@@ -194,12 +194,12 @@ async def generate(request: GenerateRequest):
 
     abstained = prompt_lib.is_abstention(result.text)
     if abstained:
-        ABSTENTIONS.labels(SERVICE, "llm_declined").inc()
+        ABSTENTIONS.labels(SERVICE, "insufficient_context").inc()
         response = GenerateResponse(
-            answer="I could not find sufficient information in the indexed policy documents to answer this question.",
+            answer=prompt_lib.ABSTAIN_ANSWER,
             citations=[],
             abstained=True,
-            abstain_reason="llm_declined",
+            abstain_reason="insufficient_context",
             usage=Usage(
                 prompt_tokens=prompt_tokens,
                 completion_tokens=completion_tokens,

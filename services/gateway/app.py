@@ -30,7 +30,9 @@ configure_logging(SERVICE, settings.log_level)
 logger = get_logger(SERVICE)
 
 ABSTAIN_ANSWER = (
-    "I could not find sufficient information in the indexed policy documents to answer this question."
+    "I can only answer questions about the indexed insurance policy documents "
+    "(coverage, exclusions, eligibility and claims), and I could not find enough "
+    "information in those documents to answer this question."
 )
 
 
@@ -43,7 +45,7 @@ def _cache_key(request_body: QueryRequest, top_k: int, rerank: bool) -> str:
             "r": rerank,
             "m": settings.llm_model,
             "p": settings.llm_provider,
-            "v": 1,
+            "v": 2,
         },
         sort_keys=True,
         default=str,

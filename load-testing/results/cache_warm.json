@@ -2,7 +2,7 @@
   {
     "question": "What risks are covered under the motor insurance policy?",
     "status": 200,
-    "latency_ms": 4919.12,
+    "latency_ms": 2940.97,
     "abstained": false,
     "model": "openai/gpt-oss-120b",
     "cached": false,
@@ -11,7 +11,7 @@
   {
     "question": "What are the major exclusions under the home insurance policy?",
     "status": 200,
-    "latency_ms": 9363.23,
+    "latency_ms": 9572.9,
     "abstained": false,
     "model": "openai/gpt-oss-120b",
     "cached": false,
@@ -20,7 +20,7 @@
   {
     "question": "Does international travel insurance cover medical emergencies?",
     "status": 200,
-    "latency_ms": 9672.01,
+    "latency_ms": 9599.98,
     "abstained": false,
     "model": "openai/gpt-oss-120b",
     "cached": false,
@@ -29,7 +29,7 @@
   {
     "question": "What documents are required to submit a motor insurance claim?",
     "status": 200,
-    "latency_ms": 10184.28,
+    "latency_ms": 10079.38,
     "abstained": false,
     "model": "openai/gpt-oss-120b",
     "cached": false,
@@ -38,7 +38,7 @@
   {
     "question": "Does motor insurance cover damage caused by flooding?",
     "status": 200,
-    "latency_ms": 9829.38,
+    "latency_ms": 10186.41,
     "abstained": false,
     "model": "openai/gpt-oss-120b",
     "cached": false,
@@ -47,7 +47,7 @@
   {
     "question": "What is the difference between domestic and international travel insurance coverage?",
     "status": 200,
-    "latency_ms": 10801.44,
+    "latency_ms": 10046.12,
     "abstained": false,
     "model": "openai/gpt-oss-120b",
     "cached": false,
@@ -56,16 +56,16 @@
   {
     "question": "Under what circumstances can an insurance claim be rejected?",
     "status": 200,
-    "latency_ms": 9647.23,
+    "latency_ms": 10812.0,
     "abstained": false,
     "model": "openai/gpt-oss-120b",
     "cached": false,
-    "citations": 1
+    "citations": 2
   },
   {
     "question": "Does home insurance cover theft? What conditions apply?",
     "status": 200,
-    "latency_ms": 9797.28,
+    "latency_ms": 9252.01,
     "abstained": false,
     "model": "openai/gpt-oss-120b",
     "cached": false,
@@ -74,7 +74,7 @@
   {
     "question": "What is the price of Bitcoin today?",
     "status": 200,
-    "latency_ms": 9575.1,
+    "latency_ms": 9468.03,
     "abstained": true,
     "model": "openai/gpt-oss-120b",
     "cached": false,
@@ -83,7 +83,7 @@
   {
     "question": "Does travel insurance cover damage to a spacecraft?",
     "status": 200,
-    "latency_ms": 9867.37,
+    "latency_ms": 9759.88,
     "abstained": true,
     "model": "openai/gpt-oss-120b",
     "cached": false,
