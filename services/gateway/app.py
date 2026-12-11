@@ -20,6 +20,7 @@ from common.metrics import (
     metrics_app,
 )
 from common.middleware import ObservabilityMiddleware
+from common.query import expand_short_query
 from common.schemas import Chunk, Citation, QueryRequest, QueryResponse, Usage
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -36,10 +37,10 @@ ABSTAIN_ANSWER = (
 )
 
 
-def _cache_key(request_body: QueryRequest, top_k: int, rerank: bool) -> str:
+def _cache_key(request_body: QueryRequest, top_k: int, rerank: bool, question: str | None = None) -> str:
     raw = json.dumps(
         {
-            "q": request_body.question.strip().lower(),
+            "q": (question or request_body.question).strip().lower(),
             "k": top_k,
             "f": request_body.filters or {},
             "r": rerank,
@@ -180,12 +181,17 @@ async def query(request_body: QueryRequest):
     question = request_body.question.strip()
     if not question:
         raise HTTPException(status_code=422, detail="question must not be empty")
+    retrieval_question = expand_short_query(question)
+    if retrieval_question != question:
+        logger.info("query_expanded", original=question, expanded=retrieval_question)
     rid = current_request_id() or "unknown"
     top_k = request_body.top_k or settings.default_top_k
     rerank = request_body.rerank if request_body.rerank is not None else settings.rerank_enabled
+    # A short/expanded intent is a request for a broad summary; widen retrieval.
+    effective_top_k = max(top_k, 10) if retrieval_question != question else top_k
     started = time.perf_counter()
     cache = get_cache()
-    cache_key = _cache_key(request_body, top_k, rerank)
+    cache_key = _cache_key(request_body, effective_top_k, rerank, question=retrieval_question)
 
     if request_body.use_cache and settings.answer_cache_ttl_s > 0:
         hit = await cache.get_json(cache_key)
@@ -208,8 +214,8 @@ async def query(request_body: QueryRequest):
             "retrieval",
             "/retrieve",
             json={
-                "query": question,
-                "top_k": top_k,
+                "query": retrieval_question,
+                "top_k": effective_top_k,
                 "filters": request_body.filters,
                 "rerank": rerank,
             },
@@ -225,7 +231,7 @@ async def query(request_body: QueryRequest):
     STAGE_LATENCY.labels(SERVICE, "retrieve").observe(retrieve_ms / 1000)
 
     chunks = [Chunk(**item) for item in retrieval.get("chunks", [])]
-    top_k_actual = top_k
+    top_k_actual = effective_top_k
     timings = {
         "retrieval_ms": round(retrieve_ms, 2),
         "embed_ms": retrieval.get("timings", {}).get("embed_ms", 0.0),
@@ -248,7 +254,7 @@ async def query(request_body: QueryRequest):
             "generation",
             "/generate",
             json={
-                "query": question,
+                "query": retrieval_question,
                 "contexts": [chunk.model_dump() for chunk in chunks],
                 "model": settings.llm_model,
                 "use_cache": request_body.use_cache,
