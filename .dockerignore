@@ -1,0 +1,16 @@
+**/__pycache__
+**/*.pyc
+.git
+.gitignore
+.venv
+venv
+node_modules
+data/incoming
+models
+.cache
+evaluation/results
+load-testing/results
+*.log
+.env
+.env.*
+docs

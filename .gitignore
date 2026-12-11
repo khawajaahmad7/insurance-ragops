@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+
+# Env / secrets
+.env
+.env.local
+*.pem
+secrets/
+
+# Data & models
+data/incoming/
+data/vector_store/
+models/
+.cache/
+*.pdf
+!data/sample/*.pdf
+
+# Evaluation / load test artifacts (JSON/Markdown results are part of the submission)
+*.csv
+!evaluation/results/ragas_groq_baseline_*.csv
+*.png
+artifacts/
+reports/generated/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+!docs/assets/*.png
+submission/
+!technical-report.pdf
+!load-testing/results/reliability.log

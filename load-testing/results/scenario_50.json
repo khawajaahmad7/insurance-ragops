@@ -1,0 +1,48 @@
+{
+  "replicas": 1,
+  "concurrency": 50,
+  "duration_s": 22.18,
+  "requests": 419,
+  "throughput_rps": 18.89,
+  "error_rate": 0.0,
+  "abstention_rate": 0.1575,
+  "avg_ms": 2539.15,
+  "p50_ms": 2640.66,
+  "p95_ms": 2809.59,
+  "p99_ms": 3015.37,
+  "failed_requests": 0,
+  "resources": {
+    "gateway": {
+      "cpu_percent": 17.7829,
+      "memory_mb": 54.89
+    },
+    "embedding": {
+      "cpu_percent": 274.8756,
+      "memory_mb": 398.57
+    },
+    "retrieval": {
+      "cpu_percent": 16.9037,
+      "memory_mb": 104.21
+    },
+    "generation": {
+      "cpu_percent": 5.7004,
+      "memory_mb": 49.28
+    },
+    "ingestion-api": {
+      "cpu_percent": 0.0918,
+      "memory_mb": 99.21
+    },
+    "ingestion-worker": {
+      "cpu_percent": 0.0306,
+      "memory_mb": 85.36
+    },
+    "qdrant": {
+      "cpu_percent": 4.3944,
+      "memory_mb": 286.89
+    },
+    "redis": {
+      "cpu_percent": 0.3225,
+      "memory_mb": 9.96
+    }
+  }
+}

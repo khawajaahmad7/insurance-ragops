@@ -1,0 +1,465 @@
+{
+  "kind": "offline_deterministic_experiments",
+  "run_at": "2026-12-10T20:39:25.103619+00:00",
+  "disclaimer": "In-memory Qdrant + hash embeddings + mock extractive LLM; reranking is a lexical proxy. Not comparable to Ragas on the production bge + hosted-LLM stack.",
+  "chunking_experiments": [
+    {
+      "top_k": 5,
+      "rerank": false,
+      "lexical_metrics": {
+        "faithfulness": 0.9663,
+        "answer_relevancy": 0.243,
+        "context_precision": 0.275,
+        "context_recall": 0.7964,
+        "answer_correctness": 0.335
+      },
+      "abstention": {
+        "answerable_count": 40,
+        "unanswerable_count": 10,
+        "overall_accuracy": 1.0,
+        "answerable_answered_rate": 1.0,
+        "over_abstention_rate": 0.0,
+        "unanswerable_abstained_rate": 1.0,
+        "false_answer_rate": 0.0
+      },
+      "latency": {
+        "count": 50,
+        "avg_ms": 48.7,
+        "p50_ms": 60.7,
+        "p95_ms": 78.55,
+        "p99_ms": 86.28
+      },
+      "answered": 40,
+      "chunk_size": 256,
+      "overlap_percent": 0,
+      "overlap_tokens": 0,
+      "chunks": 24
+    },
+    {
+      "top_k": 5,
+      "rerank": false,
+      "lexical_metrics": {
+        "faithfulness": 0.9663,
+        "answer_relevancy": 0.243,
+        "context_precision": 0.275,
+        "context_recall": 0.7964,
+        "answer_correctness": 0.335
+      },
+      "abstention": {
+        "answerable_count": 40,
+        "unanswerable_count": 10,
+        "overall_accuracy": 1.0,
+        "answerable_answered_rate": 1.0,
+        "over_abstention_rate": 0.0,
+        "unanswerable_abstained_rate": 1.0,
+        "false_answer_rate": 0.0
+      },
+      "latency": {
+        "count": 50,
+        "avg_ms": 50.07,
+        "p50_ms": 60.36,
+        "p95_ms": 84.34,
+        "p99_ms": 93.51
+      },
+      "answered": 40,
+      "chunk_size": 256,
+      "overlap_percent": 10,
+      "overlap_tokens": 25,
+      "chunks": 24
+    },
+    {
+      "top_k": 5,
+      "rerank": false,
+      "lexical_metrics": {
+        "faithfulness": 0.9663,
+        "answer_relevancy": 0.243,
+        "context_precision": 0.275,
+        "context_recall": 0.7964,
+        "answer_correctness": 0.335
+      },
+      "abstention": {
+        "answerable_count": 40,
+        "unanswerable_count": 10,
+        "overall_accuracy": 1.0,
+        "answerable_answered_rate": 1.0,
+        "over_abstention_rate": 0.0,
+        "unanswerable_abstained_rate": 1.0,
+        "false_answer_rate": 0.0
+      },
+      "latency": {
+        "count": 50,
+        "avg_ms": 48.42,
+        "p50_ms": 47.13,
+        "p95_ms": 78.71,
+        "p99_ms": 92.29
+      },
+      "answered": 40,
+      "chunk_size": 256,
+      "overlap_percent": 20,
+      "overlap_tokens": 51,
+      "chunks": 24
+    },
+    {
+      "top_k": 5,
+      "rerank": false,
+      "lexical_metrics": {
+        "faithfulness": 0.9663,
+        "answer_relevancy": 0.243,
+        "context_precision": 0.275,
+        "context_recall": 0.7964,
+        "answer_correctness": 0.335
+      },
+      "abstention": {
+        "answerable_count": 40,
+        "unanswerable_count": 10,
+        "overall_accuracy": 1.0,
+        "answerable_answered_rate": 1.0,
+        "over_abstention_rate": 0.0,
+        "unanswerable_abstained_rate": 1.0,
+        "false_answer_rate": 0.0
+      },
+      "latency": {
+        "count": 50,
+        "avg_ms": 45.46,
+        "p50_ms": 46.72,
+        "p95_ms": 87.71,
+        "p99_ms": 95.27
+      },
+      "answered": 40,
+      "chunk_size": 512,
+      "overlap_percent": 0,
+      "overlap_tokens": 0,
+      "chunks": 24
+    },
+    {
+      "top_k": 5,
+      "rerank": false,
+      "lexical_metrics": {
+        "faithfulness": 0.9663,
+        "answer_relevancy": 0.243,
+        "context_precision": 0.275,
+        "context_recall": 0.7964,
+        "answer_correctness": 0.335
+      },
+      "abstention": {
+        "answerable_count": 40,
+        "unanswerable_count": 10,
+        "overall_accuracy": 1.0,
+        "answerable_answered_rate": 1.0,
+        "over_abstention_rate": 0.0,
+        "unanswerable_abstained_rate": 1.0,
+        "false_answer_rate": 0.0
+      },
+      "latency": {
+        "count": 50,
+        "avg_ms": 45.22,
+        "p50_ms": 46.31,
+        "p95_ms": 78.06,
+        "p99_ms": 86.2
+      },
+      "answered": 40,
+      "chunk_size": 512,
+      "overlap_percent": 10,
+      "overlap_tokens": 51,
+      "chunks": 24
+    },
+    {
+      "top_k": 5,
+      "rerank": false,
+      "lexical_metrics": {
+        "faithfulness": 0.9663,
+        "answer_relevancy": 0.243,
+        "context_precision": 0.275,
+        "context_recall": 0.7964,
+        "answer_correctness": 0.335
+      },
+      "abstention": {
+        "answerable_count": 40,
+        "unanswerable_count": 10,
+        "overall_accuracy": 1.0,
+        "answerable_answered_rate": 1.0,
+        "over_abstention_rate": 0.0,
+        "unanswerable_abstained_rate": 1.0,
+        "false_answer_rate": 0.0
+      },
+      "latency": {
+        "count": 50,
+        "avg_ms": 46.95,
+        "p50_ms": 47.9,
+        "p95_ms": 92.02,
+        "p99_ms": 93.32
+      },
+      "answered": 40,
+      "chunk_size": 512,
+      "overlap_percent": 20,
+      "overlap_tokens": 102,
+      "chunks": 24
+    },
+    {
+      "top_k": 5,
+      "rerank": false,
+      "lexical_metrics": {
+        "faithfulness": 0.9663,
+        "answer_relevancy": 0.243,
+        "context_precision": 0.275,
+        "context_recall": 0.7964,
+        "answer_correctness": 0.335
+      },
+      "abstention": {
+        "answerable_count": 40,
+        "unanswerable_count": 10,
+        "overall_accuracy": 1.0,
+        "answerable_answered_rate": 1.0,
+        "over_abstention_rate": 0.0,
+        "unanswerable_abstained_rate": 1.0,
+        "false_answer_rate": 0.0
+      },
+      "latency": {
+        "count": 50,
+        "avg_ms": 48.07,
+        "p50_ms": 53.76,
+        "p95_ms": 91.39,
+        "p99_ms": 91.8
+      },
+      "answered": 40,
+      "chunk_size": 1024,
+      "overlap_percent": 0,
+      "overlap_tokens": 0,
+      "chunks": 24
+    },
+    {
+      "top_k": 5,
+      "rerank": false,
+      "lexical_metrics": {
+        "faithfulness": 0.9663,
+        "answer_relevancy": 0.243,
+        "context_precision": 0.275,
+        "context_recall": 0.7964,
+        "answer_correctness": 0.335
+      },
+      "abstention": {
+        "answerable_count": 40,
+        "unanswerable_count": 10,
+        "overall_accuracy": 1.0,
+        "answerable_answered_rate": 1.0,
+        "over_abstention_rate": 0.0,
+        "unanswerable_abstained_rate": 1.0,
+        "false_answer_rate": 0.0
+      },
+      "latency": {
+        "count": 50,
+        "avg_ms": 45.67,
+        "p50_ms": 46.77,
+        "p95_ms": 86.73,
+        "p99_ms": 93.37
+      },
+      "answered": 40,
+      "chunk_size": 1024,
+      "overlap_percent": 10,
+      "overlap_tokens": 102,
+      "chunks": 24
+    },
+    {
+      "top_k": 5,
+      "rerank": false,
+      "lexical_metrics": {
+        "faithfulness": 0.9663,
+        "answer_relevancy": 0.243,
+        "context_precision": 0.275,
+        "context_recall": 0.7964,
+        "answer_correctness": 0.335
+      },
+      "abstention": {
+        "answerable_count": 40,
+        "unanswerable_count": 10,
+        "overall_accuracy": 1.0,
+        "answerable_answered_rate": 1.0,
+        "over_abstention_rate": 0.0,
+        "unanswerable_abstained_rate": 1.0,
+        "false_answer_rate": 0.0
+      },
+      "latency": {
+        "count": 50,
+        "avg_ms": 46.18,
+        "p50_ms": 46.43,
+        "p95_ms": 78.11,
+        "p99_ms": 86.16
+      },
+      "answered": 40,
+      "chunk_size": 1024,
+      "overlap_percent": 20,
+      "overlap_tokens": 204,
+      "chunks": 24
+    }
+  ],
+  "query_experiments": [
+    {
+      "top_k": 3,
+      "rerank": false,
+      "lexical_metrics": {
+        "faithfulness": 0.951,
+        "answer_relevancy": 0.2231,
+        "context_precision": 0.3333,
+        "context_recall": 0.68,
+        "answer_correctness": 0.3115
+      },
+      "abstention": {
+        "answerable_count": 40,
+        "unanswerable_count": 10,
+        "overall_accuracy": 1.0,
+        "answerable_answered_rate": 1.0,
+        "over_abstention_rate": 0.0,
+        "unanswerable_abstained_rate": 1.0,
+        "false_answer_rate": 0.0
+      },
+      "latency": {
+        "count": 50,
+        "avg_ms": 51.68,
+        "p50_ms": 62.09,
+        "p95_ms": 86.8,
+        "p99_ms": 93.78
+      },
+      "answered": 40
+    },
+    {
+      "top_k": 3,
+      "rerank": true,
+      "lexical_metrics": {
+        "faithfulness": 0.9541,
+        "answer_relevancy": 0.2545,
+        "context_precision": 0.4417,
+        "context_recall": 0.7857,
+        "answer_correctness": 0.3529
+      },
+      "abstention": {
+        "answerable_count": 40,
+        "unanswerable_count": 10,
+        "overall_accuracy": 1.0,
+        "answerable_answered_rate": 1.0,
+        "over_abstention_rate": 0.0,
+        "unanswerable_abstained_rate": 1.0,
+        "false_answer_rate": 0.0
+      },
+      "latency": {
+        "count": 50,
+        "avg_ms": 48.68,
+        "p50_ms": 47.4,
+        "p95_ms": 90.78,
+        "p99_ms": 92.39
+      },
+      "answered": 40
+    },
+    {
+      "top_k": 5,
+      "rerank": false,
+      "lexical_metrics": {
+        "faithfulness": 0.9663,
+        "answer_relevancy": 0.243,
+        "context_precision": 0.275,
+        "context_recall": 0.7964,
+        "answer_correctness": 0.335
+      },
+      "abstention": {
+        "answerable_count": 40,
+        "unanswerable_count": 10,
+        "overall_accuracy": 1.0,
+        "answerable_answered_rate": 1.0,
+        "over_abstention_rate": 0.0,
+        "unanswerable_abstained_rate": 1.0,
+        "false_answer_rate": 0.0
+      },
+      "latency": {
+        "count": 50,
+        "avg_ms": 42.4,
+        "p50_ms": 45.87,
+        "p95_ms": 78.04,
+        "p99_ms": 91.72
+      },
+      "answered": 40
+    },
+    {
+      "top_k": 5,
+      "rerank": true,
+      "lexical_metrics": {
+        "faithfulness": 0.9711,
+        "answer_relevancy": 0.2495,
+        "context_precision": 0.335,
+        "context_recall": 0.8416,
+        "answer_correctness": 0.3418
+      },
+      "abstention": {
+        "answerable_count": 40,
+        "unanswerable_count": 10,
+        "overall_accuracy": 1.0,
+        "answerable_answered_rate": 1.0,
+        "over_abstention_rate": 0.0,
+        "unanswerable_abstained_rate": 1.0,
+        "false_answer_rate": 0.0
+      },
+      "latency": {
+        "count": 50,
+        "avg_ms": 47.08,
+        "p50_ms": 46.96,
+        "p95_ms": 91.97,
+        "p99_ms": 93.84
+      },
+      "answered": 40
+    },
+    {
+      "top_k": 10,
+      "rerank": false,
+      "lexical_metrics": {
+        "faithfulness": 0.9862,
+        "answer_relevancy": 0.2435,
+        "context_precision": 0.215,
+        "context_recall": 0.8917,
+        "answer_correctness": 0.3337
+      },
+      "abstention": {
+        "answerable_count": 40,
+        "unanswerable_count": 10,
+        "overall_accuracy": 1.0,
+        "answerable_answered_rate": 1.0,
+        "over_abstention_rate": 0.0,
+        "unanswerable_abstained_rate": 1.0,
+        "false_answer_rate": 0.0
+      },
+      "latency": {
+        "count": 50,
+        "avg_ms": 50.59,
+        "p50_ms": 61.29,
+        "p95_ms": 79.02,
+        "p99_ms": 89.15
+      },
+      "answered": 40
+    },
+    {
+      "top_k": 10,
+      "rerank": true,
+      "lexical_metrics": {
+        "faithfulness": 0.9908,
+        "answer_relevancy": 0.2418,
+        "context_precision": 0.215,
+        "context_recall": 0.8917,
+        "answer_correctness": 0.3309
+      },
+      "abstention": {
+        "answerable_count": 40,
+        "unanswerable_count": 10,
+        "overall_accuracy": 1.0,
+        "answerable_answered_rate": 1.0,
+        "over_abstention_rate": 0.0,
+        "unanswerable_abstained_rate": 1.0,
+        "false_answer_rate": 0.0
+      },
+      "latency": {
+        "count": 50,
+        "avg_ms": 52.26,
+        "p50_ms": 61.71,
+        "p95_ms": 89.35,
+        "p99_ms": 93.18
+      },
+      "answered": 40
+    }
+  ]
+}

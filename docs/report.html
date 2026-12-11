@@ -1,0 +1,1081 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>RAGOps Technical Report</title>
+<style>
+@page { size: A4; margin: 16mm 14mm 18mm 14mm; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Segoe UI", Arial, sans-serif; color: #14213d; font-size: 10.2pt;
+  line-height: 1.55; margin: 0;
+}
+.cover {
+  page-break-after: always; min-height: 250mm; display: flex; flex-direction: column;
+  justify-content: center; padding: 24mm 10mm;
+  background: linear-gradient(135deg, #eef4ff 0%, #ffffff 65%);
+  border-left: 10px solid #1b6ef3;
+}
+.cover .kicker { color: #1b6ef3; font-weight: 700; letter-spacing: 0.12em; font-size: 10pt; }
+.cover h1 { font-size: 30pt; line-height: 1.12; margin: 10mm 0 5mm; color: #14213d; }
+.cover p { color: #61708c; font-size: 11.5pt; max-width: 150mm; }
+.cover .meta { margin-top: 18mm; color: #14213d; font-size: 11pt; line-height: 2; }
+h1 { font-size: 18pt; border-bottom: 2px solid #1b6ef3; padding-bottom: 2mm; page-break-before: always; }
+h1:first-of-type { page-break-before: auto; }
+h2 { font-size: 14pt; margin-top: 8mm; color: #14213d; }
+h3 { font-size: 11.5pt; margin-top: 6mm; color: #1b6ef3; }
+p { margin: 2.2mm 0; }
+ul, ol { margin: 2mm 0 3mm 5mm; padding-left: 4mm; }
+code { background: #f1f5fb; border-radius: 2px; padding: 0 1mm; font-size: 9pt; }
+pre { background: #0f172a; color: #e2e8f0; padding: 3mm; border-radius: 2mm; overflow-x: auto; font-size: 8.2pt; white-space: pre-wrap; page-break-inside: avoid; }
+pre code { background: transparent; color: inherit; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 3mm 0 4mm; font-size: 9pt; page-break-inside: avoid; }
+th, td { border: 1px solid #dfe6f2; padding: 1.4mm 2mm; vertical-align: top; }
+th { background: #eef4ff; text-align: left; }
+tr:nth-child(even) td { background: #fafcff; }
+img { max-width: 100%; max-height: 175mm; object-fit: contain; display: block; margin: 4mm auto 1.5mm; page-break-inside: avoid; }
+em { color: #61708c; }
+blockquote { border-left: 3px solid #b26a00; background: #fff8ec; padding: 2mm 4mm; margin: 3mm 0; color: #5b4a2a; }
+a { color: #1b6ef3; text-decoration: none; }
+</style></head><body>
+<div class="cover">
+  <div class="kicker">MACHINE LEARNING OPERATIONS - ASSIGNMENT 03</div>
+  <h1>RAGOps: A Scalable Insurance RAG System with Production MLOps</h1>
+  <p>Offline ingestion and online query pipelines, Qdrant, open-source embeddings,
+  a hosted LLM, Docker Compose scaling, Prometheus/Grafana/Loki observability,
+  Ragas evaluation, load testing and fault-tolerance experiments.</p>
+  <div class="meta">
+    <div><strong>Student:</strong> ______________________________</div>
+    <div><strong>Roll number:</strong> ____________________________</div>
+    <div><strong>Course:</strong> Machine Learning Operations</div>
+    <div><strong>Date:</strong> December 2026</div>
+  </div>
+</div>
+<h1 id="technical-report-ragops-a-scalable-insurance-rag-system">Technical report — RAGOps: a scalable insurance RAG system</h1>
+<h2 id="abstract">Abstract</h2>
+<p>RAGOps is a production-oriented Retrieval-Augmented Generation system for
+insurance policy question answering. It separates the offline ingestion pipeline
+from the online query pipeline, shares a single Qdrant collection and embedding
+model, and deploys every stateless stage as an independently scalable container.
+The stack includes Redis caching and queueing, Traefik load balancing,
+Prometheus/Grafana monitoring, Loki centralized logging, Alertmanager alerts and
+a Docker-stats resource exporter. Quality is measured with Ragas plus deterministic
+lexical fallbacks and separate abstention scoring; load behaviour is measured
+with Locust and a closed-loop replica benchmark. This report documents the
+design, the evaluation methodology, offline and live measured results (including
+1/2/4-replica scaling, reranking, fault tolerance, observability and a full real
+Groq LLM + Ragas evaluation), and the procedure to reproduce them.</p>
+<blockquote>
+<p><strong>Environment note.</strong> Docker was available and the complete Compose stack was
+deployed locally. The live evaluation, top-k/rerank experiments, replica
+scaling benchmark, fault-tolerance checks and observability verification were
+executed against the running stack (real <code>bge-small-en-v1.5</code> embeddings and
+Qdrant). A Groq API key was provided and used for the real LLM + Ragas run;
+the free daily token quota was exhausted during the batch, so the report
+distinguishes successful-sample Ragas scores, 429-driven over-abstentions, and
+rate-limit-polluted batch latency from clean single-request latency. The
+system is live through two ephemeral LocalTunnel URLs (API and Grafana). 36
+automated tests pass and <code>docker compose config</code> is valid.</p>
+</blockquote>
+<h2 id="1-introduction">1. Introduction</h2>
+<p>The assignment asks for more than a functional chatbot: independent scaling,
+containerized deployment, monitoring, centralized logging, performance
+benchmarking and automated quality evaluation. The implementation addresses each
+requirement directly:</p>
+<ul>
+<li><strong>Independent scaling:</strong> five separately built service images; only stateless
+  services are replicated; stateful Qdrant/Redis are isolated.</li>
+<li><strong>Deployment:</strong> one <code>docker compose up --build -d</code> command after <code>.env</code>.</li>
+<li><strong>Monitoring:</strong> per-service Prometheus metrics with histograms suited to RAG
+  latency; provisioned Grafana dashboard; seven alert rules.</li>
+<li><strong>Logging:</strong> JSON logs on stdout with request IDs and retrieved document IDs,
+  shipped by Promtail to Loki.</li>
+<li><strong>Benchmarking:</strong> Locust scenarios and a replica-scaling benchmark.</li>
+<li><strong>Quality evaluation:</strong> 50-question dataset, Ragas metrics, abstention
+  accuracy, lexical fallbacks, an experiment matrix and fault-tolerance tests.</li>
+</ul>
+<h2 id="2-system-architecture">2. System architecture</h2>
+<p>The architecture is documented in detail in
+<a href="ARCHITECTURE.md">ARCHITECTURE.md</a>. In summary:</p>
+<ul>
+<li><strong>Offline:</strong> ingestion API → Redis queue → N workers → parse/clean/chunk →
+  embedding service → Qdrant upsert, with SHA-256 dedup and versioned updates.</li>
+<li><strong>Online:</strong> browser chat UI (nginx) → Traefik → gateway replicas → retrieval
+  replicas (embedding + Qdrant + optional rerank) → gateway abstention gate →
+  generation replicas → LLM API, with answer caching and citation parsing. The
+  UI renders answer text, citations, retrieved context and latency/token
+  metadata from the same-origin REST API.</li>
+<li><strong>Observability:</strong> Prometheus scrapes every replica via DNS service discovery;
+  Grafana joins metrics and Loki logs; Alertmanager handles availability, error,
+  latency and quality alerts.</li>
+</ul>
+<p><img alt="RAGOps architecture" src="assets/architecture.png" /></p>
+<p><em>Figure 1 - Offline ingestion and online query pipelines share one Qdrant
+collection and one embedding model; the observability stack runs independently.</em></p>
+<p>Two design choices matter most:</p>
+<ol>
+<li><strong>The gateway owns abstention before generation.</strong> If the best cosine score is
+   below <code>ABSTAIN_MIN_SCORE</code>, no LLM call is made. This reduces cost and makes
+   behaviour deterministic under retrieval failure.</li>
+<li><strong>Embedding is a separate service.</strong> Indexing and querying share exactly the
+   same model and preprocessing (critical for retrieval consistency), while the
+   service can be scaled and cached independently.</li>
+</ol>
+<h2 id="3-implementation">3. Implementation</h2>
+<h3 id="31-ingestion">3.1 Ingestion</h3>
+<ul>
+<li>PDFs via <code>pypdf</code>, text/Markdown read directly; encrypted/empty/unsupported
+  files are rejected per document without failing the job.</li>
+<li>Cleaning removes control characters, repeated whitespace, standalone page
+  numbers, and normalises line endings.</li>
+<li>Token-aware chunking uses <code>tiktoken</code> (<code>cl100k_base</code>) when available and a
+  deterministic regex tokeniser otherwise. The same code is used at index time,
+  so chunk boundaries are reproducible.</li>
+<li>Section headings are tracked across pages (numbered headings, uppercase titles,
+  “Section/Article/Exclusion/…” prefixes, title-case lines) and every chunk
+  carries a best-effort page and section label for citations.</li>
+<li>De-duplication/versioning: <code>doc_id = uuid5(normalised source path)</code>, point ID =
+  <code>uuid5(doc_id, chunk_index, sha256(text))</code>, content dedup via <code>sha256(file)</code> in
+  Redis and Qdrant. Re-uploading changed content deletes the previous version.</li>
+<li>Workers are stateless processes consuming a Redis list; job state is stored in
+  Redis hashes for 7 days. This gives multiple workers, retries and a queryable
+  job API.</li>
+</ul>
+<h3 id="32-retrieval-and-generation">3.2 Retrieval and generation</h3>
+<ul>
+<li>Query embedding calls the embedding service with <code>is_query=true</code>; the same
+  normalisation is applied to documents.</li>
+<li>Qdrant uses cosine similarity with a configurable score threshold and exact
+  payload filters (<code>source</code>, <code>doc_id</code>, <code>title</code>, …).</li>
+<li>Reranking is optional (cross-encoder <code>BAAI/bge-reranker-base</code>) and can be
+  toggled per request or by environment.</li>
+<li>Prompts contain numbered context blocks with title/page/section, strict
+  instructions to use only the context, inline <code>[n]</code> citations, and an
+  <code>INSUFFICIENT_CONTEXT</code> sentinel.</li>
+<li>Providers: Groq, OpenAI, any OpenAI-compatible endpoint, Gemini, and a
+  deterministic mock provider. All use bounded retries with exponential backoff,
+  <code>Retry-After</code> handling and timeouts; 4xx responses are not retried.</li>
+<li>Costs are estimated from token counts and configurable per-million prices; no
+  credentials are ever logged.</li>
+</ul>
+<h3 id="33-gateway-and-caching">3.3 Gateway and caching</h3>
+<p>The gateway validates requests, checks the answer cache, calls retrieval,
+abstains before generation when appropriate, calls generation, enriches
+citations with document metadata and scores, records timings and returns the
+structured answer. An internal <code>httpx</code> client resolves all Docker DNS A records
+for a service, round-robins across replicas and ejects failing endpoints for a
+five-second cooldown.</p>
+<h3 id="34-observability">3.4 Observability</h3>
+<p>Metrics include throughput, HTTP latency histograms (P50/P95/P99), per-stage
+latency (embed/search/rerank/LLM), errors, tokens, cost, ingestion outcomes,
+Qdrant vector count/query latency, cache events and container CPU/memory.
+Alerts: <code>ServiceDown</code>, <code>HighErrorRate</code>, <code>HighLatencyP95</code>, <code>LLMProviderFailures</code>,
+<code>HighAbstentionRate</code>, <code>IngestionFailures</code>, <code>QdrantCollectionEmpty</code>. Logs are JSON
+with <code>timestamp</code>, <code>level</code>, <code>service</code>, <code>request_id</code>, <code>event</code>, timings and
+retrieved document IDs; no secrets are logged.</p>
+<h2 id="4-dataset">4. Dataset</h2>
+<p><code>evaluation/dataset/qa.jsonl</code> contains 50 questions: 15 simple factual, 10
+complex/conditional, 10 cross-document, 5 exclusions/limitations, 5 unanswerable
+and 5 irrelevant. Each has a manually verified reference answer, reference
+contexts, source documents and an abstention label. The repository ships an
+internally consistent sample corpus in <code>data/sample</code>; the UBL Insurers wordings
+can be downloaded with <code>scripts/download_dataset.py</code> for the official run. See
+<a href="DATASET.md">DATASET.md</a>.</p>
+<h2 id="5-evaluation-methodology">5. Evaluation methodology</h2>
+<h3 id="51-metrics">5.1 Metrics</h3>
+<ul>
+<li><strong>Faithfulness</strong> — fraction of answer claims supported by retrieved context.</li>
+<li><strong>Answer relevancy</strong> — how directly the answer addresses the question.</li>
+<li><strong>Context precision</strong> — whether relevant chunks rank above irrelevant ones.</li>
+<li><strong>Context recall</strong> — whether sufficient reference evidence was retrieved.</li>
+<li><strong>Answer correctness</strong> — agreement with the reference answer.</li>
+<li><strong>Latency</strong> — client-measured end-to-end and stage timings.</li>
+<li><strong>Abstention</strong> — correct abstention on unanswerable/irrelevant questions
+  (false-answer rate) and over-abstention on answerable questions.</li>
+</ul>
+<p>Ragas is used when a judge LLM is configured; deterministic lexical versions of
+every metric are always reported and are used as a fallback. This avoids a
+vendor dependency for CI while still supporting the required framework.</p>
+<h3 id="52-experiment-matrix">5.2 Experiment matrix</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chunk size</td>
+<td>256, 512, 1024 tokens</td>
+</tr>
+<tr>
+<td>Overlap</td>
+<td>0%, 10%, 20%</td>
+</tr>
+<tr>
+<td>Top-k</td>
+<td>3, 5, 10</td>
+</tr>
+<tr>
+<td>Reranking</td>
+<td>off / on</td>
+</tr>
+<tr>
+<td>Embedding / LLM</td>
+<td>configurable; production bge-small + hosted LLM</td>
+</tr>
+</tbody>
+</table>
+<p><code>evaluation/run_experiments.py</code> runs top-k × rerank against a live stack.
+<code>scripts/run_chunk_experiments.ps1</code> re-indexes each chunk/overlap configuration
+and runs the evaluation. <code>scripts/offline_experiments.py</code> runs the same matrix
+offline with in-memory Qdrant, hash embeddings and the mock LLM (proxy results).</p>
+<h2 id="6-results">6. Results</h2>
+<h3 id="61-offline-deterministic-smoke-test-actual-measured">6.1 Offline deterministic smoke test (actual, measured)</h3>
+<p>Configuration: in-memory Qdrant, 384-d hash embeddings, mock extractive LLM,
+section-aware chunking at 96 tokens / overlap 16, top-k 5, 3 sample documents
+→ 24 chunks, 50 questions. Artifact: <code>evaluation/results/offline_smoke.json</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Faithfulness</td>
+<td style="text-align: right;">0.9670</td>
+</tr>
+<tr>
+<td>Answer relevancy</td>
+<td style="text-align: right;">0.2470</td>
+</tr>
+<tr>
+<td>Context precision</td>
+<td style="text-align: right;">0.2800</td>
+</tr>
+<tr>
+<td>Context recall</td>
+<td style="text-align: right;">0.7602</td>
+</tr>
+<tr>
+<td>Answer correctness</td>
+<td style="text-align: right;">0.3418</td>
+</tr>
+<tr>
+<td>Abstention accuracy</td>
+<td style="text-align: right;">1.0000</td>
+</tr>
+<tr>
+<td>Answerable answered</td>
+<td style="text-align: right;">1.0000</td>
+</tr>
+<tr>
+<td>Unanswerable/irrelevant abstained</td>
+<td style="text-align: right;">1.0000</td>
+</tr>
+<tr>
+<td>Avg / P50 / P95 latency</td>
+<td style="text-align: right;">42.9 / 46.6 / 77.3 ms</td>
+</tr>
+<tr>
+<td>Ingestion throughput</td>
+<td style="text-align: right;">24 chunks in 0.017 s (≈1,400 chunks/s)</td>
+</tr>
+</tbody>
+</table>
+<p>Interpretation: the deterministic mock copies/paraphrases context sentences and
+cannot produce a real LLM answer, so answer relevancy and correctness are low;
+faithfulness is high because every sentence comes from context. The result
+validates ingestion/dedup, retrieval, page/section metadata, citation parsing,
+the abstention gates and the measurement code end to end. It is explicitly <strong>not</strong>
+a production quality baseline.</p>
+<h3 id="62-offline-proxy-experiments-actual-measured">6.2 Offline proxy experiments (actual, measured)</h3>
+<p>Artifact: <code>evaluation/results/offline_experiments.json</code>. Chunk/overlap with
+top-k 5 and no rerank:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Chunk</th>
+<th style="text-align: right;">Overlap</th>
+<th style="text-align: right;">Chunks</th>
+<th style="text-align: right;">Precision</th>
+<th style="text-align: right;">Recall</th>
+<th style="text-align: right;">Correctness</th>
+<th style="text-align: right;">Abstain</th>
+<th style="text-align: right;">Avg ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0.275</td>
+<td style="text-align: right;">0.796</td>
+<td style="text-align: right;">0.335</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">48.7</td>
+</tr>
+<tr>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0.275</td>
+<td style="text-align: right;">0.796</td>
+<td style="text-align: right;">0.335</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">50.1</td>
+</tr>
+<tr>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0.275</td>
+<td style="text-align: right;">0.796</td>
+<td style="text-align: right;">0.335</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">48.4</td>
+</tr>
+<tr>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0.275</td>
+<td style="text-align: right;">0.796</td>
+<td style="text-align: right;">0.335</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">45.5</td>
+</tr>
+<tr>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0.275</td>
+<td style="text-align: right;">0.796</td>
+<td style="text-align: right;">0.335</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">45.2</td>
+</tr>
+<tr>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0.275</td>
+<td style="text-align: right;">0.796</td>
+<td style="text-align: right;">0.335</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">47.0</td>
+</tr>
+<tr>
+<td style="text-align: right;">1024</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0.275</td>
+<td style="text-align: right;">0.796</td>
+<td style="text-align: right;">0.335</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">48.1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1024</td>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0.275</td>
+<td style="text-align: right;">0.796</td>
+<td style="text-align: right;">0.335</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">45.7</td>
+</tr>
+<tr>
+<td style="text-align: right;">1024</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0.275</td>
+<td style="text-align: right;">0.796</td>
+<td style="text-align: right;">0.335</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">46.2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why the chunk-size rows are identical.</strong> Production chunking is <em>section
+aware</em>: a chunk never crosses a section boundary (this is what makes citations
+accurate). The three sample documents have short sections, so every section is
+smaller than 256 tokens and the 256/512/1024 configurations all produce the same
+24 chunks. The matrix differentiates on long UBL policy sections; run
+<code>scripts/run_chunk_experiments.ps1</code> after placing the UBL snapshot in
+<code>data/ubl</code>.</p>
+<p>Top-k and reranking proxy (chunk 512, overlap 10%):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">top_k</th>
+<th style="text-align: center;">Rerank</th>
+<th style="text-align: right;">Precision</th>
+<th style="text-align: right;">Recall</th>
+<th style="text-align: right;">Correctness</th>
+<th style="text-align: right;">Abstain</th>
+<th style="text-align: right;">Avg ms</th>
+<th style="text-align: right;">P95 ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: center;">off</td>
+<td style="text-align: right;">0.333</td>
+<td style="text-align: right;">0.680</td>
+<td style="text-align: right;">0.311</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">51.7</td>
+<td style="text-align: right;">86.8</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: center;">on</td>
+<td style="text-align: right;">0.442</td>
+<td style="text-align: right;">0.786</td>
+<td style="text-align: right;">0.353</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">48.7</td>
+<td style="text-align: right;">90.8</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: center;">off</td>
+<td style="text-align: right;">0.275</td>
+<td style="text-align: right;">0.796</td>
+<td style="text-align: right;">0.335</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">42.4</td>
+<td style="text-align: right;">78.0</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: center;">on</td>
+<td style="text-align: right;">0.335</td>
+<td style="text-align: right;">0.842</td>
+<td style="text-align: right;">0.342</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">47.1</td>
+<td style="text-align: right;">92.0</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: center;">off</td>
+<td style="text-align: right;">0.215</td>
+<td style="text-align: right;">0.892</td>
+<td style="text-align: right;">0.334</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">50.6</td>
+<td style="text-align: right;">79.0</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: center;">on</td>
+<td style="text-align: right;">0.215</td>
+<td style="text-align: right;">0.892</td>
+<td style="text-align: right;">0.331</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">52.3</td>
+<td style="text-align: right;">89.3</td>
+</tr>
+</tbody>
+</table>
+<p>The proxy reranker is deterministic query/chunk token overlap, not a
+cross-encoder. Even so, the direction matches the live run below: reranking
+improves precision/recall at a latency cost, and larger top-k raises recall while
+lowering precision/correctness.</p>
+<p><img alt="Top-k comparison" src="assets/topk_comparison.png" /></p>
+<p><em>Figure 2 - Top-k retrieval comparison with the mock generator (infrastructure
+and ranking proxy; the real-LLM quality result is in §6.4).</em></p>
+<h3 id="63-live-deployment-results-real-bge-small-qdrant-mock-llm">6.3 Live deployment results (real bge-small + Qdrant, mock LLM)</h3>
+<p>The complete Compose stack was deployed with section-aware chunking at 128
+tokens / 16 overlap (29 vectors from the three sample documents). The same 50
+questions were sent to <code>http://localhost:8080</code> with caches disabled
+(<code>REDIS_EMBEDDING_CACHE=false</code>, <code>RETRIEVAL_CACHE_TTL_S=0</code>,
+<code>ANSWER_CACHE_TTL_S=0</code>) and mock generation. Answers are extractive, so this
+measures the <strong>retrieval/plumbing path</strong>, not LLM quality.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Faithfulness</td>
+<td style="text-align: right;">0.9761</td>
+</tr>
+<tr>
+<td>Answer relevancy</td>
+<td style="text-align: right;">0.2323</td>
+</tr>
+<tr>
+<td>Context precision</td>
+<td style="text-align: right;">0.4450</td>
+</tr>
+<tr>
+<td>Context recall</td>
+<td style="text-align: right;">0.9096</td>
+</tr>
+<tr>
+<td>Answer correctness</td>
+<td style="text-align: right;">0.4026</td>
+</tr>
+<tr>
+<td>Abstention accuracy</td>
+<td style="text-align: right;">0.8600</td>
+</tr>
+<tr>
+<td>Answerable answered</td>
+<td style="text-align: right;">1.0000</td>
+</tr>
+<tr>
+<td>Unanswerable/irrelevant abstained</td>
+<td style="text-align: right;">0.3000</td>
+</tr>
+<tr>
+<td>Avg / P50 / P95 / P99 latency</td>
+<td style="text-align: right;">138.6 / 135.9 / 189.5 / 235.3 ms</td>
+</tr>
+</tbody>
+</table>
+<p>Live top-k matrix (caches disabled, warm connection pools):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">top_k</th>
+<th style="text-align: right;">Precision</th>
+<th style="text-align: right;">Recall</th>
+<th style="text-align: right;">Correctness</th>
+<th style="text-align: right;">Avg ms</th>
+<th style="text-align: right;">P95 ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.5750</td>
+<td style="text-align: right;">0.8905</td>
+<td style="text-align: right;">0.4319</td>
+<td style="text-align: right;">151</td>
+<td style="text-align: right;">210</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.4450</td>
+<td style="text-align: right;">0.9096</td>
+<td style="text-align: right;">0.4026</td>
+<td style="text-align: right;">173</td>
+<td style="text-align: right;">238</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.3025</td>
+<td style="text-align: right;">0.9452</td>
+<td style="text-align: right;">0.3346</td>
+<td style="text-align: right;">144</td>
+<td style="text-align: right;">193</td>
+</tr>
+</tbody>
+</table>
+<p>Live reranker comparison (<code>BAAI/bge-reranker-base</code>, CPU, 30 candidates):</p>
+<table>
+<thead>
+<tr>
+<th>Config</th>
+<th style="text-align: right;">Precision</th>
+<th style="text-align: right;">Recall</th>
+<th style="text-align: right;">Correctness</th>
+<th style="text-align: right;">Avg ms</th>
+<th style="text-align: right;">P95 ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>top-k 5, no rerank</td>
+<td style="text-align: right;">0.4450</td>
+<td style="text-align: right;">0.9096</td>
+<td style="text-align: right;">0.4026</td>
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">204</td>
+</tr>
+<tr>
+<td>top-k 5, cross-encoder rerank</td>
+<td style="text-align: right;">0.4800</td>
+<td style="text-align: right;">0.9259</td>
+<td style="text-align: right;">0.3932</td>
+<td style="text-align: right;">7665</td>
+<td style="text-align: right;">8281</td>
+</tr>
+</tbody>
+</table>
+<p>Findings:</p>
+<ul>
+<li>Top-k 3 maximised precision and lexical correctness in this corpus; top-k 10
+  maximised recall but added irrelevant context and reduced precision. This is
+  the classic precision/recall trade-off.</li>
+<li>Reranking improved precision (+3.5 pp) and recall (+1.6 pp) but cost ~7.5 s per
+  query on CPU (30 candidates, 50 questions). A GPU or a smaller reranker is
+  required for production; the design keeps reranking optional per request.</li>
+<li>The mock generator cannot judge topical relevance, so it answers 7 of the 10
+  unanswerable/irrelevant questions. The real LLM in §6.4 abstained on all 10
+  (0% false answers), confirming that the LLM abstention prompt is the effective
+  second gate.</li>
+<li>Observability was verified live: all Prometheus targets up (10/10 in the final
+  single-gateway deployment, 11/11 during the two-gateway fault test, including
+  two ingestion-worker replicas), Grafana healthy with Prometheus + Loki
+  datasources and the provisioned dashboard, Loki returning structured logs,
+  Alertmanager healthy with no firing alerts, and the Docker-stats exporter
+  reporting CPU and memory for all 15 running containers with Compose service
+  labels. This exporter replaced cAdvisor, which cannot read Docker Desktop's
+  overlay layer metadata.</li>
+</ul>
+<h3 id="64-real-groq-llm-ragas-evaluation-measured">6.4 Real Groq LLM + Ragas evaluation (measured)</h3>
+<p>Hosted generation uses Groq <code>openai/gpt-oss-120b</code> with an <code>allam-2-7b</code>
+fallback, a 6 requests/minute limiter and a 24 h answer cache. The recorded
+Ragas quality run used <code>qwen/qwen3.8-27b</code> for generation and as the judge: it is
+fast, follows the citation instruction, and was the best available model before
+its free daily quota was exhausted. The hosted switch to <code>gpt-oss-120b</code> uses a
+separate quota and produces equivalent answers in the single-request tests.</p>
+<p>Configuration: 50 questions, top-k 5, section-aware chunking (128/16), real
+<code>bge-small-en-v1.5</code> + Qdrant. Artifacts:
+<code>evaluation/results/latest_groq_baseline.*</code> (Ragas) and
+<code>latest_groq_live_gptoss.*</code> (hosted-model latency/abstention run).</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Ragas</th>
+<th style="text-align: right;">Lexical fallback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Faithfulness</td>
+<td style="text-align: right;">0.9444</td>
+<td style="text-align: right;">0.8615</td>
+</tr>
+<tr>
+<td>Answer relevancy</td>
+<td style="text-align: right;">0.9256</td>
+<td style="text-align: right;">0.3576</td>
+</tr>
+<tr>
+<td>Context precision</td>
+<td style="text-align: right;">1.0000</td>
+<td style="text-align: right;">0.4278</td>
+</tr>
+<tr>
+<td>Context recall</td>
+<td style="text-align: right;">1.0000</td>
+<td style="text-align: right;">0.9155</td>
+</tr>
+<tr>
+<td>Answer correctness</td>
+<td style="text-align: right;">0.8556</td>
+<td style="text-align: right;">0.6846</td>
+</tr>
+<tr>
+<td>Abstention accuracy</td>
+<td style="text-align: right;">0.9200</td>
+<td style="text-align: right;">–</td>
+</tr>
+<tr>
+<td>Answerable answered</td>
+<td style="text-align: right;">0.9000</td>
+<td style="text-align: right;">–</td>
+</tr>
+<tr>
+<td>Unanswerable/irrelevant correctly abstained</td>
+<td style="text-align: right;">1.0000</td>
+<td style="text-align: right;">–</td>
+</tr>
+<tr>
+<td>False-answer rate on unanswerable</td>
+<td style="text-align: right;">0.0000</td>
+<td style="text-align: right;">–</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Ragas metrics" src="assets/ragas_metrics.png" /></p>
+<p><em>Figure 3 - Ragas scores for the successful-sample 50-question real-LLM run.</em></p>
+<p>Interpretation:</p>
+<ul>
+<li><strong>The real LLM abstained on all 10 unanswerable/irrelevant questions</strong>
+  (0% false-answer rate), including the Bitcoin and spacecraft probes. This is
+  the behaviour the mock generator could not provide.</li>
+<li>36 of 40 answerable questions were answered. The four gaps were free-tier
+  <strong>HTTP 429</strong> responses after retries; the gateway correctly returned a
+  graceful <code>503</code>, which the evaluator counts as an over-abstention. They are not
+  retrieval or prompt failures.</li>
+<li>Ragas scores are computed over the successful samples. Context precision and
+  recall are perfect on this small corpus; answer correctness is 0.856.</li>
+<li><strong>Latency is not representative in the batch run</strong> (12.3 s average, 42.7 s
+  P95) because of 429 backoff. Sequential hosted requests measured ~0.4–1.5 s;
+  a pre-warmed cached answer returns in ~45 ms locally (plus tunnel overhead). The free Groq model limit
+  observed during the run was 200,000 tokens/day, with aggressive per-minute
+  limits. The hosted configuration therefore throttles requests, falls back to
+  another model, and caches answers; a paid tier or local model is required for
+  production throughput.</li>
+</ul>
+<p>A separate hosted-model run without the Ragas judge produced lexical
+correctness 0.6535, abstention accuracy 0.90, 10/10 correct abstentions and an
+average latency of 11.5 s that is likewise dominated by free-tier 429 backoff.</p>
+<p><img alt="Chat interface" src="assets/chat_ui.png" /></p>
+<p><em>Figure 4 - Live browser chat: grounded answer, source citation, retrieved
+context, cache status, tokens and latency.</em></p>
+<p><img alt="Grafana dashboard" src="assets/grafana_dashboard.png" /></p>
+<p><em>Figure 5 - Provisioned Grafana dashboard: throughput, error rate, P95/P99,
+per-stage latency, Qdrant latency, ingestion, CPU/memory, tokens and Loki logs.</em></p>
+<h3 id="65-live-load-and-scalability-results">6.5 Live load and scalability results</h3>
+<p>Measured with <code>load-testing/bench_replicas.py</code> against the running stack (mock LLM,
+caches disabled), 25 concurrent users for <strong>20 s</strong> per replica count. These
+isolate infrastructure scaling; real Groq throughput is limited by the
+free-tier tokens/day and per-minute quotas (concurrency 2 already produced 429s).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Replicas</th>
+<th style="text-align: right;">Throughput</th>
+<th style="text-align: right;">Avg latency</th>
+<th style="text-align: right;">P50</th>
+<th style="text-align: right;">P95</th>
+<th style="text-align: right;">P99</th>
+<th style="text-align: right;">Errors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">18.8 req/s</td>
+<td style="text-align: right;">1307 ms</td>
+<td style="text-align: right;">1325 ms</td>
+<td style="text-align: right;">1617 ms</td>
+<td style="text-align: right;">1777 ms</td>
+<td style="text-align: right;">0%</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">36.8 req/s</td>
+<td style="text-align: right;">670 ms</td>
+<td style="text-align: right;">575 ms</td>
+<td style="text-align: right;">1404 ms</td>
+<td style="text-align: right;">1498 ms</td>
+<td style="text-align: right;">0%</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">69.4 req/s</td>
+<td style="text-align: right;">357 ms</td>
+<td style="text-align: right;">352 ms</td>
+<td style="text-align: right;">481 ms</td>
+<td style="text-align: right;">541 ms</td>
+<td style="text-align: right;">0%</td>
+</tr>
+</tbody>
+</table>
+<p>Two replicas delivered 1.95x throughput and four delivered 3.7x, with error rate
+zero throughout. The sub-linear scaling at four replicas is consistent with a
+shared CPU bottleneck in the embedding/search tier.</p>
+<p>Average CPU/memory <strong>per container</strong> during the same 25-user runs (CPU percent
+is relative to one core; values above 100% mean the container uses multiple
+cores):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Replicas</th>
+<th style="text-align: right;">Embedding CPU / RAM</th>
+<th style="text-align: right;">Gateway CPU / RAM</th>
+<th style="text-align: right;">Retrieval CPU / RAM</th>
+<th style="text-align: right;">Generation CPU / RAM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">158.4% / 404.6 MB</td>
+<td style="text-align: right;">11.3% / 60.7 MB</td>
+<td style="text-align: right;">12.7% / 111.1 MB</td>
+<td style="text-align: right;">2.7% / 49.3 MB</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">68.3% / 379.8 MB</td>
+<td style="text-align: right;">8.0% / 54.8 MB</td>
+<td style="text-align: right;">21.7% / 106.0 MB</td>
+<td style="text-align: right;">1.7% / 48.5 MB</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">70.5% / 366.0 MB</td>
+<td style="text-align: right;">12.1% / 52.5 MB</td>
+<td style="text-align: right;">11.6% / 102.4 MB</td>
+<td style="text-align: right;">7.8% / 48.5 MB</td>
+</tr>
+</tbody>
+</table>
+<p>The embedding service is the dominant CPU consumer; adding replicas reduces
+per-replica load while raising aggregate throughput. Qdrant stayed around 4-7%
+CPU and 287 MB, Redis around 0.3-0.6% and 10 MB.</p>
+<p>Single-replica scenario sweep (20 s per scenario):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Users</th>
+<th style="text-align: right;">Throughput</th>
+<th style="text-align: right;">Avg latency</th>
+<th style="text-align: right;">P95 latency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">11.6 req/s</td>
+<td style="text-align: right;">87.2 ms</td>
+<td style="text-align: right;">115.2 ms</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">19.7 req/s</td>
+<td style="text-align: right;">505.8 ms</td>
+<td style="text-align: right;">570.4 ms</td>
+</tr>
+<tr>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">18.8 req/s</td>
+<td style="text-align: right;">1312 ms</td>
+<td style="text-align: right;">1600 ms</td>
+</tr>
+<tr>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">18.9 req/s</td>
+<td style="text-align: right;">2539 ms</td>
+<td style="text-align: right;">2810 ms</td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">18.6 req/s</td>
+<td style="text-align: right;">4906 ms</td>
+<td style="text-align: right;">5605 ms</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Replica scaling" src="assets/load_replicas.png" /></p>
+<p><em>Figure 6 - Throughput and latency versus online-service replicas (25 users).</em></p>
+<p><img alt="Scenario sweep" src="assets/load_scenarios.png" /></p>
+<p><em>Figure 7 - Throughput and latency versus concurrent users with one replica.</em></p>
+<p><img alt="CPU and memory" src="assets/resources.png" /></p>
+<p><em>Figure 8 - Average CPU and memory per replica for the embedding, gateway and
+retrieval services.</em></p>
+<p>Throughput plateaus near 18-20 req/s while latency grows linearly from 10 to 100
+users, which identifies the single embedding/search replica as the saturation
+point. Scaling the online tiers removes that bottleneck. The externally hosted
+LLM would normally be the next limit (rate limits and per-token latency), which
+is why the mock is used for infrastructure scaling and reported separately.
+Raw results are in <code>load-testing/results/</code>.</p>
+<p>Run it yourself:</p>
+<pre><code class="language-bash">docker compose --profile load-testing up -d locust    # UI :8089
+.\scripts\scale_bench.ps1 -Replicas 1,2,4 -Concurrency 25 -Duration 60
+</code></pre>
+<h3 id="66-fault-tolerance-results">6.6 Fault tolerance results</h3>
+<p><code>python scripts/fault_tolerance.py</code> was run against two retrieval replicas. All
+six checks passed:</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kill one retrieval replica</td>
+<td>HTTP 200 from the survivor</td>
+</tr>
+<tr>
+<td>Stop generation</td>
+<td>gateway returned HTTP 503 (bounded retries)</td>
+</tr>
+<tr>
+<td>Restart generation</td>
+<td>gateway ready again</td>
+</tr>
+<tr>
+<td>Invalid upload (<code>.exe</code>)</td>
+<td>HTTP 415; ingestion stayed up</td>
+</tr>
+<tr>
+<td>Duplicate folder ingest</td>
+<td>second job skipped 3/3 documents</td>
+</tr>
+<tr>
+<td>Irrelevant question</td>
+<td>abstained (<code>llm_declined</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Online availability during offline ingestion was verified separately
+(<code>scripts/availability_during_ingestion.py</code>): a forced re-index was started and
+6 online queries were issued while it ran; all returned HTTP 200 (0% errors,
+101.4 ms average). The full fault-injection console log is
+<code>load-testing/results/reliability.log</code>. Unit tests additionally cover LoadBalancer
+endpoint ejection, ingestion dedup/versioning, invalid-document rejection and
+abstention logic.</p>
+<h2 id="7-bottlenecks-and-trade-offs">7. Bottlenecks and trade-offs</h2>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Bottleneck</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Embedding</td>
+<td>CPU-bound transformer, model RAM</td>
+<td>replicas + shared model volume + Redis embedding cache</td>
+</tr>
+<tr>
+<td>Retrieval</td>
+<td>Qdrant query latency, reranker CPU</td>
+<td>replicas, top-k tuning, optional rerank, short cache</td>
+</tr>
+<tr>
+<td>Generation</td>
+<td>external LLM latency/rate limits, cost</td>
+<td>replicas, timeout/retry, <code>LLM_MAX_RPM</code> throttle, fallback model, answer cache, abstain before LLM</td>
+</tr>
+<tr>
+<td>Ingestion</td>
+<td>parsing large PDFs, embedding batches</td>
+<td>multiple workers, batching, per-document failure isolation</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>vector count growth</td>
+<td>sharding, payload indexes, versioned deletion</td>
+</tr>
+<tr>
+<td>Observability</td>
+<td>metric cardinality</td>
+<td>bounded path labels, request-ID log correlation</td>
+</tr>
+</tbody>
+</table>
+<p>The main quality trade-off is chunking: smaller chunks yield precise citations
+and better context precision but can fragment answers and increase the number of
+vectors; larger chunks improve recall but waste tokens and dilute precision.
+Top-k has a similar effect on cost/latency. Reranking improves ranking quality at
+the cost of an extra model and latency. Caching reduces cost and latency but can
+serve stale answers for the TTL, so it is disabled during measurement.</p>
+<h2 id="8-limitations">8. Limitations</h2>
+<ul>
+<li>The live deployment, scaling, fault-tolerance, observability and real Groq +
+  Ragas results were measured. The free Groq tier caps tokens/day and throttles
+  aggressively; four answerable requests were 429-limited during the full batch,
+  and batch latency is dominated by backoff. A paid tier or local model is
+  required for production throughput.</li>
+<li>The live URLs are ephemeral LocalTunnel quick tunnels on the authoring host;
+  the permanent deployment recipe (Linux VM / named Cloudflare tunnel) is in
+  <code>docs/DEPLOYMENT.md</code>.</li>
+<li>The bundled corpus is a small, synthetic, self-consistent sample; official
+  numbers must use the UBL snapshot.</li>
+<li>The mock LLM and hash fallback are for infrastructure testing only; they are
+  reported separately from the real Groq/Ragas results.</li>
+<li>Single-node Compose Qdrant cannot demonstrate replication; the cluster example
+  is provided but must be run on a cluster-capable host.</li>
+<li>No streaming responses and no OpenTelemetry/Tempo tracing; Grafana is exposed
+  with an anonymous Viewer role for the demo, and the API is unauthenticated
+  (demo-only).</li>
+</ul>
+<h2 id="9-improvements-and-future-work">9. Improvements and future work</h2>
+<ul>
+<li>Enable Redis semantic caching and hybrid dense+sparse retrieval with a reranker
+  as the default production configuration.</li>
+<li>Asynchronous ingestion through Kafka/RabbitMQ for higher durability and
+  back-pressure; Kubernetes deployments with HPA per service.</li>
+<li>OpenTelemetry tracing with Tempo to correlate gateway → retrieval → LLM spans.</li>
+<li>CI/CD quality gates: fail a PR when Ragas faithfulness/recall regress beyond a
+  threshold on the fixed 50-question set.</li>
+<li>Document versioning UI and automated corpus refresh from the UBL site.</li>
+<li>Stronger answer verification (claim-level NLI) and calibrated abstention.</li>
+</ul>
+<h2 id="10-conclusion">10. Conclusion</h2>
+<p>RAGOps delivers a complete, containerized, observable RAG platform with
+independently scalable ingestion, embedding, retrieval, generation and gateway
+tiers. It includes de-duplicating incremental indexing, section-accurate
+citations, strict abstention behaviour, cache layers, seven production alerts, a
+provisioned Grafana dashboard, a 50-question evaluation set, Ragas/lexical
+evaluation, Locust load tests, fault-tolerance checks and a reproducible offline
+experiment harness. The live stack was deployed and measured: 1/2/4-replica
+scaling improved throughput from 18.8 to 69.4 req/s, all six fault-tolerance
+checks passed, all Prometheus targets were up, Loki/Grafana/Alertmanager were
+healthy, and a real Groq LLM + Ragas run produced faithfulness 0.944,
+relevancy 0.926, context precision/recall 1.000, answer correctness 0.856, and
+10/10 correct abstentions on unanswerable/irrelevant questions. The system is
+publicly reachable through live API and Grafana URLs; the free Groq tier remains
+the main throughput constraint.</p>
+<h2 id="appendix-a-reproduction">Appendix A — Reproduction</h2>
+<pre><code class="language-bash">cp .env.example .env
+docker compose up --build -d
+python scripts/seed_ingestion.py --path /data/sample
+curl -s http://localhost:8080/query -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;question&quot;:&quot;Does motor insurance cover flood damage?&quot;}'
+pytest -q
+python scripts/offline_e2e.py
+python scripts/offline_experiments.py
+</code></pre>
+<p>Production quality and scaling:</p>
+<pre><code class="language-bash">docker compose --profile eval run --rm evaluation python run_ragas.py --tag groq_baseline
+docker compose --profile eval run --rm evaluation python run_experiments.py --top-k 3,5,10 --rerank both
+.\scripts\scale_bench.ps1 -Replicas 1,2,4 -Concurrency 25 -Duration 60
+python scripts/fault_tolerance.py
+python scripts/warm_cache.py
+.\scripts\start_tunnels.ps1
+</code></pre>
+<p>Set <code>LLM_PROVIDER=groq</code>, <code>LLM_MODEL=openai/gpt-oss-120b</code>,
+<code>RAGAS_LLM_PROVIDER=groq</code>, <code>RAGAS_LLM_MODEL=openai/gpt-oss-120b</code> and the API keys
+in <code>.env</code>. On the free tier, set <code>LLM_MAX_RPM=6</code>, a fallback model and a long
+answer-cache TTL; the daily quota can still limit a full Ragas batch.</p>
+<h2 id="appendix-b-validation-performed-in-this-repository">Appendix B — Validation performed in this repository</h2>
+<ul>
+<li><code>docker compose config --quiet</code> → valid.</li>
+<li><code>compileall</code> over all Python packages → clean.</li>
+<li>36 pytest tests → all passing (chunking, IDs, prompt/citations, abstention,
+  schemas, load balancer, lexical metrics, ingestion dedup/versioning, generation
+  service).</li>
+<li>YAML/JSON configuration files parsed successfully.</li>
+<li>Offline end-to-end smoke test and 15-configuration experiment matrix executed
+  (results in <code>evaluation/results/</code>).</li>
+<li>Full Docker Compose stack deployed; ingestion (3 docs, 29 vectors), live
+  queries with bge-small + Qdrant, and section-accurate citations verified.</li>
+<li>Live 50-question evaluation and top-k/rerank matrix executed
+  (<code>evaluation/results/latest_live_mock.*</code>, <code>experiments_latest_live_*</code>).</li>
+<li><strong>Real Groq LLM + Ragas</strong> 50-question run executed
+  (<code>evaluation/results/latest_groq_baseline.*</code>): faithfulness 0.9444, relevancy
+  0.9256, precision 1.0000, recall 1.0000, correctness 0.8556, 10/10 correct
+  abstentions. The free tier 429-limited 4 answerable requests; batch latency is
+  not representative. A hosted-model latency/abstention run is also recorded
+  (<code>latest_groq_live_gptoss.*</code>).</li>
+<li>1/2/4-replica load benchmark executed (<code>load-testing/results/replicas_*.json</code>)
+  and the 1-replica baseline/light/moderate/high/peak sweep
+  (<code>load-testing/results/scenario_*.json</code>).</li>
+<li>Fault tolerance: 6/6 checks passed.</li>
+<li>Observability: all Prometheus targets up (10/10 final; 11/11 during the fault test), Grafana healthy with both
+  datasources and the RAGOps dashboard, Loki returning logs, Alertmanager
+  healthy, and the Docker-stats exporter reporting per-service CPU/memory for
+  every running container (16 series).</li>
+<li>Ragas 0.2.6 evaluation image built with compatible pins (LangChain 0.3.13,
+  numpy 1.26.4, pyarrow 17.0.0); Ragas, LangChain, HuggingFace and metric
+  constructors were import-validated inside the container, and the full real
+  Ragas evaluation ran successfully.</li>
+<li>Live chat, API and Grafana are published through LocalTunnel quick tunnels;
+  see <code>docs/LIVE_URLS.md</code> and <code>docs/TEACHER_EVALUATION.md</code>. The hosted generator
+  is Groq <code>gpt-oss-120b</code> with an <code>allam-2-7b</code> fallback, 6 RPM throttle and a
+  pre-warmed 24 h answer cache. The chat UI is a 16 KB static nginx page that
+  calls <code>/query</code> and renders citations/contexts.</li>
+</ul></body></html>

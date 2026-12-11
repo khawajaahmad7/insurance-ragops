@@ -1,0 +1,15 @@
+# Pinned to the LangChain 0.3 generation that Ragas 0.2.x was built against.
+# Newer LangChain 1.x releases remove modules Ragas imports at startup.
+ragas==0.2.6
+langchain==0.3.13
+langchain-core==0.3.29
+langchain-community==0.3.13
+langchain-openai==0.2.14
+langchain-huggingface==0.1.2
+datasets==3.2.0
+sentence-transformers==3.3.1
+pydantic==2.10.4
+pandas==2.2.3
+numpy==1.26.4
+pyarrow==17.0.0
+httpx==0.28.1

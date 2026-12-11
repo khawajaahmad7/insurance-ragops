@@ -1,0 +1,79 @@
+groups:
+  - name: ragops-availability
+    rules:
+      - alert: ServiceDown
+        expr: up{job=~"gateway|embedding|retrieval|generation|ingestion-api|ingestion-worker|qdrant|docker-exporter"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.job }} is unavailable"
+          description: "Prometheus cannot scrape {{ $labels.job }} ({{ $labels.instance }}) for more than 1 minute."
+
+      - alert: HighErrorRate
+        expr: |
+          sum by (service) (rate(ragops_http_requests_total{status=~"5.."}[5m]))
+          /
+          clamp_min(sum by (service) (rate(ragops_http_requests_total[5m])), 0.001)
+          > 0.05
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High 5xx error rate on {{ $labels.service }}"
+          description: "Error rate above 5% for {{ $labels.service }} over the last 5 minutes."
+
+      - alert: HighLatencyP95
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum by (le, service) (rate(ragops_http_request_duration_seconds_bucket[5m]))
+          ) > 5
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: "P95 latency above 5s on {{ $labels.service }}"
+          description: "P95 request latency is {{ $value }}s for {{ $labels.service }}."
+
+  - name: ragops-quality
+    rules:
+      - alert: LLMProviderFailures
+        expr: sum by (provider) (rate(ragops_llm_requests_total{status!~"200"}[5m])) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "LLM provider {{ $labels.provider }} is failing"
+          description: "More than 0.1 failed LLM calls/second over the last 5 minutes."
+
+      - alert: HighAbstentionRate
+        expr: |
+          sum(rate(ragops_abstentions_total[10m]))
+          /
+          clamp_min(sum(rate(ragops_http_requests_total{path="/query"}[10m])), 0.001)
+          > 0.5
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "More than half of queries are abstaining"
+          description: "Abstention ratio indicates a retrieval/indexing problem."
+
+      - alert: IngestionFailures
+        expr: increase(ragops_ingestion_documents_total{status="failed"}[10m]) > 3
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Multiple document ingestion failures"
+          description: "{{ $value }} documents failed ingestion in the last 10 minutes."
+
+      - alert: QdrantCollectionEmpty
+        expr: max(ragops_qdrant_vectors) == 0
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Qdrant collection has no vectors"
+          description: "The collection has been empty for 15 minutes; ingestion may be broken."

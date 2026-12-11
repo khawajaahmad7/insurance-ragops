@@ -1,0 +1,13 @@
+{
+  "job_id": "2854319fb2d04d598d76a735656661c4",
+  "job_status": "completed",
+  "queries_during_job": 6,
+  "status_codes": {
+    "200": 6
+  },
+  "errors": 0,
+  "error_rate": 0.0,
+  "avg_ms": 101.36,
+  "p95_ms": 118.56,
+  "duration_s": 2.64
+}

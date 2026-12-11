@@ -1,0 +1,14 @@
+global:
+  resolve_timeout: 5m
+
+route:
+  receiver: default
+  group_by: ["alertname", "service", "job"]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+
+receivers:
+  # Alerts are visible in the Alertmanager UI at http://localhost:9093.
+  # Add an email/webhook/Slack receiver here for production paging.
+  - name: default

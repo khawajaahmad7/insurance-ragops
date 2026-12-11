@@ -1,0 +1,9 @@
+# Convenience file for local development, tests and evaluation.
+# Each container installs only the dependencies it needs from
+# services/<service>/requirements.txt.
+-r requirements-dev.txt
+redis==5.2.1
+qdrant-client==1.12.2
+python-multipart==0.0.20
+pypdf==5.1.0
+tiktoken==0.8.0

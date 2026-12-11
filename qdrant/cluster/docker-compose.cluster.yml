@@ -1,0 +1,78 @@
+# Optional 3-node Qdrant cluster for the sharding/replication demonstration.
+#
+#   docker compose -f qdrant/cluster/docker-compose.cluster.yml up -d
+#   # node 1 HTTP: http://localhost:6333, node 2: http://localhost:6334,
+#   # node 3: http://localhost:6337
+#
+# Point the application stack at a node with QDRANT_URL and enable collection
+# sharding/replication:
+#   QDRANT_URL=http://<reachable-node>:6333
+#   QDRANT_CLUSTER_ENABLED=true
+#   QDRANT_SHARD_NUMBER=3
+#   QDRANT_REPLICATION_FACTOR=2
+#
+# The application creates the collection with those shard/replication settings
+# on startup (services/common/qdrant_store.py).  In Docker Desktop the host is
+# reachable as host.docker.internal; on a Linux host create a shared external
+# network and attach both stacks to it.
+name: ragops-qdrant-cluster
+
+services:
+  qdrant-node1:
+    image: qdrant/qdrant:v1.12.4
+    restart: unless-stopped
+    command: ["--uri", "http://qdrant-node1:6335"]
+    environment:
+      QDRANT__CLUSTER__ENABLED: "true"
+      QDRANT__CLUSTER__P2P__PORT: "6335"
+      QDRANT__SERVICE__HTTP_PORT: "6333"
+      QDRANT__SERVICE__GRPC_PORT: "6334"
+    ports:
+      - "6333:6333"
+      - "6335:6335"
+    volumes:
+      - node1:/qdrant/storage
+    networks: [cluster]
+
+  qdrant-node2:
+    image: qdrant/qdrant:v1.12.4
+    restart: unless-stopped
+    command: ["--bootstrap", "http://qdrant-node1:6335", "--uri", "http://qdrant-node2:6335"]
+    environment:
+      QDRANT__CLUSTER__ENABLED: "true"
+      QDRANT__CLUSTER__P2P__PORT: "6335"
+      QDRANT__SERVICE__HTTP_PORT: "6333"
+      QDRANT__SERVICE__GRPC_PORT: "6334"
+    ports:
+      - "6334:6333"
+      - "6336:6335"
+    volumes:
+      - node2:/qdrant/storage
+    depends_on: [qdrant-node1]
+    networks: [cluster]
+
+  qdrant-node3:
+    image: qdrant/qdrant:v1.12.4
+    restart: unless-stopped
+    command: ["--bootstrap", "http://qdrant-node1:6335", "--uri", "http://qdrant-node3:6335"]
+    environment:
+      QDRANT__CLUSTER__ENABLED: "true"
+      QDRANT__CLUSTER__P2P__PORT: "6335"
+      QDRANT__SERVICE__HTTP_PORT: "6333"
+      QDRANT__SERVICE__GRPC_PORT: "6334"
+    ports:
+      - "6337:6333"
+      - "6338:6335"
+    volumes:
+      - node3:/qdrant/storage
+    depends_on: [qdrant-node1]
+    networks: [cluster]
+
+networks:
+  cluster:
+    driver: bridge
+
+volumes:
+  node1:
+  node2:
+  node3:

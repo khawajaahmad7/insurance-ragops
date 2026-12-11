@@ -1,0 +1,15 @@
+target-version = "py311"
+line-length = 120
+
+[lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = [
+  "E501",   # long lines are handled by the formatter / docs
+  "E402",   # offline scripts add the repo to sys.path before importing
+  "B008",   # FastAPI File(...) / Query(...) defaults are idiomatic
+  "B905",   # zip() strictness is not required for aligned lists
+  "RUF100", # broad-except noqa directives are documentation
+  "RUF001", # intentional Unicode (×) in report tables
+  "SIM105", # explicit try/except is clearer around async cleanup
+  "SIM108", # explicit if/else is clearer for reranking
+]

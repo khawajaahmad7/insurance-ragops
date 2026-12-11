@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dev dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Lint
+        run: ruff check services evaluation scripts tests load-testing
+
+      - name: Run unit / integration tests
+        run: pytest -q
+
+      - name: Compile Python sources
+        run: python -m compileall -q services evaluation scripts load-testing tests
+
+      - name: Validate Docker Compose configuration
+        run: docker compose config --quiet
+
+      - name: Validate dashboards and deployment YAML
+        run: |
+          python - <<'PY'
+          import glob, json, yaml
+          json.load(open("monitoring/grafana/dashboards/ragops.json", encoding="utf-8"))
+          for path in glob.glob("monitoring/**/*.yml", recursive=True) + ["docker-compose.yml"]:
+              with open(path, encoding="utf-8") as handle:
+                  yaml.safe_load(handle)
+              print("ok", path)
+          PY
+
+      - name: Offline end-to-end smoke test
+        run: python scripts/offline_e2e.py
+
+      - name: Upload evaluation artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: offline-evaluation
+          path: |
+            evaluation/results/offline_smoke.json
+            evaluation/results/offline_smoke.md

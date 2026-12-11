@@ -1,0 +1,85 @@
+{
+  "tag": "container_mock",
+  "run_at": "2026-12-10T21:35:49.825837+00:00",
+  "base_url": "http://gateway:8000",
+  "dataset": "/eval/dataset/qa.jsonl",
+  "configuration": {
+    "top_k": 5,
+    "rerank": null
+  },
+  "counts": {
+    "questions": 50,
+    "answered_answerable": 40,
+    "errors": 0
+  },
+  "latency": {
+    "count": 50,
+    "avg_ms": 76.52,
+    "p50_ms": 75.85,
+    "p95_ms": 100.92,
+    "p99_ms": 107.32
+  },
+  "latency_by_category": {
+    "complex_conditional": {
+      "count": 10,
+      "avg_ms": 79.61,
+      "p50_ms": 81.85,
+      "p95_ms": 98.66,
+      "p99_ms": 99.58
+    },
+    "cross_document": {
+      "count": 10,
+      "avg_ms": 76.95,
+      "p50_ms": 83.09,
+      "p95_ms": 102.57,
+      "p99_ms": 105.74
+    },
+    "exclusions_limitations": {
+      "count": 5,
+      "avg_ms": 82.41,
+      "p50_ms": 76.35,
+      "p95_ms": 104.94,
+      "p99_ms": 107.44
+    },
+    "irrelevant": {
+      "count": 5,
+      "avg_ms": 73.06,
+      "p50_ms": 75.35,
+      "p95_ms": 92.48,
+      "p99_ms": 95.5
+    },
+    "simple_factual": {
+      "count": 15,
+      "avg_ms": 73.46,
+      "p50_ms": 73.38,
+      "p95_ms": 96.44,
+      "p99_ms": 99.67
+    },
+    "unanswerable": {
+      "count": 5,
+      "avg_ms": 76.24,
+      "p50_ms": 73.83,
+      "p95_ms": 98.83,
+      "p99_ms": 100.79
+    }
+  },
+  "abstention": {
+    "answerable_count": 40,
+    "unanswerable_count": 10,
+    "overall_accuracy": 0.86,
+    "answerable_answered_rate": 1.0,
+    "over_abstention_rate": 0.0,
+    "unanswerable_abstained_rate": 0.3,
+    "false_answer_rate": 0.7
+  },
+  "lexical_metrics": {
+    "faithfulness": 0.9761,
+    "answer_relevancy": 0.2323,
+    "context_precision": 0.445,
+    "context_recall": 0.9096,
+    "answer_correctness": 0.4026
+  },
+  "ragas_metrics": null,
+  "ragas_error": null,
+  "raw_results": "/eval/results/raw_container_mock_20261210T213549Z.json"
+}

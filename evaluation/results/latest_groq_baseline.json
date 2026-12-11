@@ -1,0 +1,91 @@
+{
+  "tag": "groq_baseline",
+  "run_at": "2026-12-11T05:47:14.249505+00:00",
+  "base_url": "http://gateway:8000",
+  "dataset": "/eval/dataset/qa.jsonl",
+  "configuration": {
+    "top_k": 5,
+    "rerank": null
+  },
+  "counts": {
+    "questions": 50,
+    "answered_answerable": 36,
+    "errors": 4
+  },
+  "latency": {
+    "count": 50,
+    "avg_ms": 12287.94,
+    "p50_ms": 7499.61,
+    "p95_ms": 42674.38,
+    "p99_ms": 46678.68
+  },
+  "latency_by_category": {
+    "complex_conditional": {
+      "count": 10,
+      "avg_ms": 13409.58,
+      "p50_ms": 10596.33,
+      "p95_ms": 29380.18,
+      "p99_ms": 34702.56
+    },
+    "cross_document": {
+      "count": 10,
+      "avg_ms": 12000.12,
+      "p50_ms": 6995.01,
+      "p95_ms": 33582.68,
+      "p99_ms": 42933.27
+    },
+    "exclusions_limitations": {
+      "count": 5,
+      "avg_ms": 14777.99,
+      "p50_ms": 7531.81,
+      "p95_ms": 37318.38,
+      "p99_ms": 43253.39
+    },
+    "irrelevant": {
+      "count": 5,
+      "avg_ms": 7190.29,
+      "p50_ms": 6369.34,
+      "p95_ms": 10557.76,
+      "p99_ms": 11391.31
+    },
+    "simple_factual": {
+      "count": 15,
+      "avg_ms": 12113.9,
+      "p50_ms": 7496.66,
+      "p95_ms": 34341.14,
+      "p99_ms": 45293.22
+    },
+    "unanswerable": {
+      "count": 5,
+      "avg_ms": 13749.98,
+      "p50_ms": 7430.97,
+      "p95_ms": 33623.1,
+      "p99_ms": 38847.2
+    }
+  },
+  "abstention": {
+    "answerable_count": 40,
+    "unanswerable_count": 10,
+    "overall_accuracy": 0.92,
+    "answerable_answered_rate": 0.9,
+    "over_abstention_rate": 0.1,
+    "unanswerable_abstained_rate": 1.0,
+    "false_answer_rate": 0.0
+  },
+  "lexical_metrics": {
+    "faithfulness": 0.8615,
+    "answer_relevancy": 0.3576,
+    "context_precision": 0.4278,
+    "context_recall": 0.9155,
+    "answer_correctness": 0.6846
+  },
+  "ragas_metrics": {
+    "faithfulness": 0.9444,
+    "answer_relevancy": 0.9256,
+    "context_precision": 1.0,
+    "context_recall": 1.0,
+    "answer_correctness": 0.8556
+  },
+  "ragas_error": null,
+  "raw_results": "/eval/results/raw_groq_baseline_20261211T054714Z.json"
+}

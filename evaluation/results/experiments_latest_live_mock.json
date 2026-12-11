@@ -1,0 +1,202 @@
+{
+  "run_at": "20261210T204137Z",
+  "base_url": "http://localhost:8080",
+  "dataset": "C:\\Users\\ahmad\\Downloads\\MLOPS_ASS03\\evaluation\\dataset\\qa.jsonl",
+  "rows": [
+    {
+      "label": "k3_rerank0",
+      "top_k": 3,
+      "rerank": false,
+      "questions": 50,
+      "answered": 40,
+      "lexical_faithfulness": 0.9657,
+      "lexical_answer_relevancy": 0.2293,
+      "lexical_context_precision": 0.575,
+      "lexical_context_recall": 0.8905,
+      "lexical_answer_correctness": 0.4319,
+      "avg_latency_ms": 150.77,
+      "p95_latency_ms": 210.5,
+      "latency": {
+        "count": 50,
+        "avg_ms": 150.77,
+        "p50_ms": 150.12,
+        "p95_ms": 210.5,
+        "p99_ms": 230.55
+      },
+      "latency_by_category": {
+        "complex_conditional": {
+          "count": 10,
+          "avg_ms": 153.2,
+          "p50_ms": 155.19,
+          "p95_ms": 191.53,
+          "p99_ms": 194.75
+        },
+        "cross_document": {
+          "count": 10,
+          "avg_ms": 142.04,
+          "p50_ms": 151.2,
+          "p95_ms": 168.0,
+          "p99_ms": 169.59
+        },
+        "exclusions_limitations": {
+          "count": 5,
+          "avg_ms": 122.64,
+          "p50_ms": 121.18,
+          "p95_ms": 141.95,
+          "p99_ms": 142.61
+        },
+        "irrelevant": {
+          "count": 5,
+          "avg_ms": 139.61,
+          "p50_ms": 140.32,
+          "p95_ms": 155.85,
+          "p99_ms": 158.49
+        },
+        "simple_factual": {
+          "count": 15,
+          "avg_ms": 167.88,
+          "p50_ms": 163.44,
+          "p95_ms": 228.47,
+          "p99_ms": 234.02
+        },
+        "unanswerable": {
+          "count": 5,
+          "avg_ms": 151.37,
+          "p50_ms": 149.64,
+          "p95_ms": 173.97,
+          "p99_ms": 175.59
+        }
+      }
+    },
+    {
+      "label": "k5_rerank0",
+      "top_k": 5,
+      "rerank": false,
+      "questions": 50,
+      "answered": 40,
+      "lexical_faithfulness": 0.9761,
+      "lexical_answer_relevancy": 0.2323,
+      "lexical_context_precision": 0.445,
+      "lexical_context_recall": 0.9096,
+      "lexical_answer_correctness": 0.4026,
+      "avg_latency_ms": 172.56,
+      "p95_latency_ms": 238.12,
+      "latency": {
+        "count": 50,
+        "avg_ms": 172.56,
+        "p50_ms": 180.69,
+        "p95_ms": 238.12,
+        "p99_ms": 250.87
+      },
+      "latency_by_category": {
+        "complex_conditional": {
+          "count": 10,
+          "avg_ms": 159.89,
+          "p50_ms": 162.21,
+          "p95_ms": 188.12,
+          "p99_ms": 189.06
+        },
+        "cross_document": {
+          "count": 10,
+          "avg_ms": 195.9,
+          "p50_ms": 211.08,
+          "p95_ms": 235.89,
+          "p99_ms": 248.0
+        },
+        "exclusions_limitations": {
+          "count": 5,
+          "avg_ms": 205.15,
+          "p50_ms": 197.08,
+          "p95_ms": 237.06,
+          "p99_ms": 242.18
+        },
+        "irrelevant": {
+          "count": 5,
+          "avg_ms": 152.26,
+          "p50_ms": 147.37,
+          "p95_ms": 184.86,
+          "p99_ms": 190.17
+        },
+        "simple_factual": {
+          "count": 15,
+          "avg_ms": 172.63,
+          "p50_ms": 186.21,
+          "p95_ms": 237.33,
+          "p99_ms": 248.03
+        },
+        "unanswerable": {
+          "count": 5,
+          "avg_ms": 138.75,
+          "p50_ms": 130.22,
+          "p95_ms": 167.81,
+          "p99_ms": 172.37
+        }
+      }
+    },
+    {
+      "label": "k10_rerank0",
+      "top_k": 10,
+      "rerank": false,
+      "questions": 50,
+      "answered": 40,
+      "lexical_faithfulness": 0.9831,
+      "lexical_answer_relevancy": 0.2324,
+      "lexical_context_precision": 0.3025,
+      "lexical_context_recall": 0.9452,
+      "lexical_answer_correctness": 0.3346,
+      "avg_latency_ms": 144.49,
+      "p95_latency_ms": 193.09,
+      "latency": {
+        "count": 50,
+        "avg_ms": 144.49,
+        "p50_ms": 137.68,
+        "p95_ms": 193.09,
+        "p99_ms": 207.71
+      },
+      "latency_by_category": {
+        "complex_conditional": {
+          "count": 10,
+          "avg_ms": 150.0,
+          "p50_ms": 143.13,
+          "p95_ms": 183.44,
+          "p99_ms": 189.41
+        },
+        "cross_document": {
+          "count": 10,
+          "avg_ms": 140.81,
+          "p50_ms": 150.87,
+          "p95_ms": 162.85,
+          "p99_ms": 164.47
+        },
+        "exclusions_limitations": {
+          "count": 5,
+          "avg_ms": 131.54,
+          "p50_ms": 132.86,
+          "p95_ms": 154.11,
+          "p99_ms": 157.55
+        },
+        "irrelevant": {
+          "count": 5,
+          "avg_ms": 118.78,
+          "p50_ms": 122.85,
+          "p95_ms": 141.57,
+          "p99_ms": 145.12
+        },
+        "simple_factual": {
+          "count": 15,
+          "avg_ms": 156.52,
+          "p50_ms": 140.53,
+          "p95_ms": 203.26,
+          "p99_ms": 215.13
+        },
+        "unanswerable": {
+          "count": 5,
+          "avg_ms": 143.35,
+          "p50_ms": 137.66,
+          "p95_ms": 167.28,
+          "p99_ms": 171.68
+        }
+      }
+    }
+  ]
+}

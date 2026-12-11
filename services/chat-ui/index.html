@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RAGOps Insurance Assistant</title>
+  <link rel="icon" href="data:," />
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --panel: #ffffff;
+      --ink: #14213d;
+      --muted: #61708c;
+      --line: #dfe6f2;
+      --accent: #1b6ef3;
+      --accent-ink: #ffffff;
+      --ok: #0f9d72;
+      --warn: #b26a00;
+      --bad: #c0392b;
+      --chip: #eef4ff;
+      --shadow: 0 12px 34px rgba(20, 33, 61, 0.10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: radial-gradient(1100px 500px at 15% -10%, #dbe8ff 0%, transparent 55%), var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 26px 18px 48px; }
+    header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    .brand h1 { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
+    .brand p { margin: 6px 0 0; color: var(--muted); font-size: 14px; max-width: 680px; line-height: 1.5; }
+    .status { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #fff; border: 1px solid var(--line); white-space: nowrap; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #9aa7bd; }
+    .dot.ok { background: var(--ok); }
+    .dot.bad { background: var(--bad); }
+    .grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; align-items: start; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .side { order: 2; } }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+    .chat { display: flex; flex-direction: column; min-height: 560px; overflow: hidden; }
+    .chat-head { padding: 14px 18px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .chat-head strong { font-size: 14px; }
+    .chat-head span { color: var(--muted); font-size: 12px; }
+    .messages { padding: 18px; display: flex; flex-direction: column; gap: 14px; flex: 1; overflow-y: auto; max-height: 620px; }
+    .msg { max-width: 88%; line-height: 1.55; font-size: 14.5px; }
+    .msg.user { align-self: flex-end; background: var(--accent); color: var(--accent-ink); padding: 11px 14px; border-radius: 16px 16px 4px 16px; }
+    .msg.bot { align-self: flex-start; background: #f8faff; border: 1px solid var(--line); border-radius: 16px 16px 16px 4px; padding: 14px; width: 88%; }
+    .answer { white-space: pre-wrap; word-break: break-word; }
+    .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .pill { font-size: 11px; color: var(--muted); background: #eef2f9; border-radius: 999px; padding: 4px 8px; }
+    .pill.cached { background: #e7f7f1; color: #0b6b4e; }
+    .pill.abstain { background: #fff4e0; color: var(--warn); }
+    .citations { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .cite { border-left: 3px solid var(--accent); background: #fff; padding: 8px 10px; border-radius: 8px; font-size: 12.5px; color: #31405c; }
+    .cite b { color: var(--ink); }
+    details { margin-top: 10px; }
+    summary { cursor: pointer; color: var(--accent); font-size: 12.5px; user-select: none; }
+    .context { margin-top: 8px; border-top: 1px dashed var(--line); padding-top: 8px; font-size: 12px; color: #41506d; line-height: 1.5; }
+    .context p { margin: 6px 0; }
+    .thinking { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 13px; }
+    .spinner { width: 14px; height: 14px; border: 2px solid #cfd9e8; border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .composer { border-top: 1px solid var(--line); padding: 14px; display: flex; gap: 10px; background: #fff; }
+    textarea { flex: 1; resize: none; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font: inherit; color: var(--ink); outline: none; min-height: 48px; max-height: 140px; }
+    textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(27,110,243,0.12); }
+    button { border: 0; border-radius: 12px; padding: 0 18px; font: inherit; font-weight: 650; cursor: pointer; }
+    .send { background: var(--accent); color: #fff; }
+    .send:disabled { background: #a9bde5; cursor: wait; }
+    .ghost { background: #eef2f9; color: #31405c; padding: 8px 12px; font-size: 12px; }
+    .side { display: flex; flex-direction: column; gap: 16px; }
+    .pad { padding: 16px; }
+    .side h3 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .side p { margin: 0 0 10px; font-size: 13px; line-height: 1.55; color: #41506d; }
+    .chips { display: flex; flex-direction: column; gap: 8px; }
+    .chip { text-align: left; background: var(--chip); color: #18406f; border: 1px solid #d7e5ff; border-radius: 10px; padding: 9px 11px; font-size: 12.5px; line-height: 1.4; cursor: pointer; }
+    .chip:hover { background: #e2edff; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .links a { font-size: 12px; color: var(--accent); text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; }
+    .links a:hover { border-color: var(--accent); }
+    .notice { font-size: 12px; color: var(--muted); line-height: 1.55; }
+    .error { color: var(--bad); background: #fff1f0; border: 1px solid #ffd4d0; padding: 10px 12px; border-radius: 10px; font-size: 13px; }
+    footer { margin-top: 18px; color: var(--muted); font-size: 11.5px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1>RAGOps Insurance Assistant</h1>
+        <p>Ask questions about motor, home and travel policy coverage, exclusions, eligibility and claims. Answers are grounded in the indexed policy documents and cite the source section. The system abstains when the context is insufficient.</p>
+      </div>
+      <div class="status" id="status"><span class="dot" id="dot"></span><span id="statusText">Checking service...</span></div>
+    </header>
+
+    <div class="grid">
+      <section class="card chat">
+        <div class="chat-head">
+          <div><strong>Policy Q&amp;A</strong><br /><span>Retrieval-augmented answers with citations</span></div>
+          <button class="ghost" id="clearBtn" type="button">Clear chat</button>
+        </div>
+        <div class="messages" id="messages">
+          <div class="msg bot">
+            <div class="answer">Hello. Ask me about the indexed insurance policies. Try one of the sample questions on the right, or ask about coverage, exclusions, eligibility or claim procedures. If the documents do not contain the answer, I will say so instead of guessing.</div>
+            <div class="meta"><span class="pill">grounded answer</span><span class="pill">source citations</span><span class="pill">abstention enabled</span></div>
+          </div>
+        </div>
+        <form class="composer" id="form">
+          <textarea id="input" rows="1" placeholder="Ask an insurance policy question..." aria-label="Question"></textarea>
+          <button class="send" id="sendBtn" type="submit">Send</button>
+        </form>
+      </section>
+
+      <aside class="side">
+        <section class="card pad">
+          <h3>Sample questions</h3>
+          <div class="chips" id="chips"></div>
+        </section>
+        <section class="card pad">
+          <h3>About this demo</h3>
+          <p>Two independently scalable pipelines share one Qdrant vector store. Ingestion runs asynchronously; queries are embedded, retrieved and answered with citations by a Groq LLM.</p>
+          <div class="links">
+            <a href="/docs" target="_blank" rel="noopener">REST API docs</a>
+            <a href="/ready" target="_blank" rel="noopener">Readiness</a>
+            <a href="/health" target="_blank" rel="noopener">Health</a>
+          </div>
+        </section>
+        <section class="card pad">
+          <h3>Evaluation mode</h3>
+          <p class="notice">The live demo uses a free-tier Groq model with rate limiting and a 24-hour answer cache. Common sample questions are pre-warmed and return immediately. If the provider is busy, the system retries, falls back to another model, or returns a clear service message.</p>
+          <p class="notice">If your browser asks for a LocalTunnel password, enter the host public IP. The dashboard and API docs are available from the submission page.</p>
+        </section>
+      </aside>
+    </div>
+    <footer>RAGOps - scalable insurance RAG with Qdrant, bge-small, Groq, Prometheus, Grafana and Loki.</footer>
+  </div>
+
+  <script>
+    const SAMPLE_QUESTIONS = [
+      "What risks are covered under the motor insurance policy?",
+      "What are the major exclusions under the home insurance policy?",
+      "Does international travel insurance cover medical emergencies?",
+      "What documents are required to submit a motor insurance claim?",
+      "Does motor insurance cover damage caused by flooding?",
+      "What is the difference between domestic and international travel insurance coverage?",
+      "Under what circumstances can an insurance claim be rejected?",
+      "Does home insurance cover theft? What conditions apply?",
+      "Does travel insurance cover damage to a spacecraft?",
+      "What is the price of Bitcoin today?"
+    ];
+
+    const messages = document.getElementById("messages");
+    const form = document.getElementById("form");
+    const input = document.getElementById("input");
+    const sendBtn = document.getElementById("sendBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const chips = document.getElementById("chips");
+    const statusDot = document.getElementById("dot");
+    const statusText = document.getElementById("statusText");
+
+    function escapeHtml(value) {
+      return String(value == null ? "" : value)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    }
+
+    function addUser(text) {
+      const el = document.createElement("div");
+      el.className = "msg user";
+      el.textContent = text;
+      messages.appendChild(el);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function addThinking() {
+      const el = document.createElement("div");
+      el.className = "msg bot";
+      el.id = "thinking";
+      el.innerHTML = '<div class="thinking"><span class="spinner"></span><span>Retrieving policy context and generating an answer...</span></div>';
+      messages.appendChild(el);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function removeThinking() {
+      const el = document.getElementById("thinking");
+      if (el) el.remove();
+    }
+
+    function renderAnswer(data) {
+      const el = document.createElement("div");
+      el.className = "msg bot";
+      const abstained = Boolean(data.abstained);
+      const citations = Array.isArray(data.citations) ? data.citations : [];
+      const contexts = Array.isArray(data.contexts) ? data.contexts : [];
+      const usage = data.usage || {};
+      const timings = data.timings || {};
+      const meta = [];
+      if (data.model) meta.push(`<span class="pill">${escapeHtml(data.provider || "")}/${escapeHtml(data.model)}</span>`);
+      if (data.cached) meta.push('<span class="pill cached">cached</span>');
+      if (abstained) meta.push(`<span class="pill abstain">abstained${data.abstain_reason ? ": " + escapeHtml(data.abstain_reason) : ""}</span>`);
+      if (typeof data.retrieved === "number") meta.push(`<span class="pill">${data.retrieved} chunks</span>`);
+      if (timings.total_ms != null) meta.push(`<span class="pill">${Math.round(timings.total_ms)} ms</span>`);
+      if (usage.total_tokens) meta.push(`<span class="pill">${usage.total_tokens} tokens</span>`);
+      if (usage.cost_usd) meta.push(`<span class="pill">$${Number(usage.cost_usd).toFixed(6)}</span>`);
+      if (data.request_id) meta.push(`<span class="pill">req ${escapeHtml(data.request_id.slice(0, 8))}</span>`);
+
+      const citationHtml = citations.map((c) => {
+        const where = [c.title, c.section, c.page != null ? `page ${c.page}` : ""].filter(Boolean).map(escapeHtml).join(" | ");
+        return `<div class="cite"><b>[${c.index}]</b> ${where}</div>`;
+      }).join("");
+
+      const contextHtml = contexts.map((c, i) => {
+        const where = [c.title, c.section, c.page != null ? `page ${c.page}` : "", c.score != null ? `score ${Number(c.score).toFixed(3)}` : ""].filter(Boolean).map(escapeHtml).join(" | ");
+        return `<p><b>[${i + 1}]</b> ${where}<br />${escapeHtml((c.text || "").slice(0, 700))}${(c.text || "").length > 700 ? "..." : ""}</p>`;
+      }).join("");
+
+      el.innerHTML = `
+        <div class="answer">${escapeHtml(data.answer || "No answer returned.")}</div>
+        ${citations.length ? `<div class="citations">${citationHtml}</div>` : ""}
+        ${contexts.length ? `<details><summary>Show retrieved context</summary><div class="context">${contextHtml}</div></details>` : ""}
+        ${meta.length ? `<div class="meta">${meta.join("")}</div>` : ""}
+      `;
+      messages.appendChild(el);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function addError(message) {
+      const el = document.createElement("div");
+      el.className = "msg bot";
+      el.innerHTML = `<div class="error">${escapeHtml(message)}</div>`;
+      messages.appendChild(el);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    async function ask(question) {
+      addUser(question);
+      addThinking();
+      sendBtn.disabled = true;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 180000);
+      try {
+        const response = await fetch("/query", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "bypass-tunnel-reminder": "true" },
+          body: JSON.stringify({ question: question, use_cache: true }),
+          signal: controller.signal
+        });
+        const text = await response.text();
+        let data;
+        try { data = JSON.parse(text); } catch (err) {
+          throw new Error(`The server returned a non-JSON response (HTTP ${response.status}). If a tunnel password page appeared, open it in a new tab first.`);
+        }
+        if (!response.ok) {
+          throw new Error(data.detail || `Request failed with HTTP ${response.status}`);
+        }
+        removeThinking();
+        renderAnswer(data);
+      } catch (err) {
+        removeThinking();
+        addError(err.name === "AbortError" ? "The request timed out. The free LLM tier may be busy; please try again." : err.message);
+      } finally {
+        clearTimeout(timer);
+        sendBtn.disabled = false;
+        input.focus();
+      }
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const question = input.value.trim();
+      if (!question) return;
+      input.value = "";
+      input.style.height = "auto";
+      ask(question);
+    });
+
+    input.addEventListener("input", () => {
+      input.style.height = "auto";
+      input.style.height = Math.min(input.scrollHeight, 140) + "px";
+    });
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        form.requestSubmit();
+      }
+    });
+
+    clearBtn.addEventListener("click", () => {
+      while (messages.children.length > 1) messages.removeChild(messages.lastChild);
+    });
+
+    SAMPLE_QUESTIONS.forEach((question) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "chip";
+      button.textContent = question;
+      button.addEventListener("click", () => ask(question));
+      chips.appendChild(button);
+    });
+
+    async function checkStatus() {
+      try {
+        const response = await fetch("/ready", { headers: { "bypass-tunnel-reminder": "true" } });
+        if (response.ok) {
+          statusDot.className = "dot ok";
+          statusText.textContent = "Service ready";
+        } else {
+          statusDot.className = "dot bad";
+          statusText.textContent = "Service degraded";
+        }
+      } catch (err) {
+        statusDot.className = "dot bad";
+        statusText.textContent = "Status unavailable";
+      }
+    }
+    checkStatus();
+    setInterval(checkStatus, 30000);
+
+    // Optional ?q=... auto-ask (used for screenshots and shareable demo links).
+    const initialQuestion = new URLSearchParams(window.location.search).get("q");
+    if (initialQuestion && initialQuestion.trim()) {
+      input.value = initialQuestion.trim();
+      setTimeout(() => ask(initialQuestion.trim()), 350);
+    }
+  </script>
+</body>
+</html>

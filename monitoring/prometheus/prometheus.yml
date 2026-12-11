@@ -1,0 +1,74 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    monitor: ragops
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["alertmanager:9093"]
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # Application services.  dns_sd discovers *all* replicas of a scaled
+  # Compose service, so no reconfiguration is needed after `--scale`.
+  - job_name: gateway
+    metrics_path: /metrics
+    dns_sd_configs:
+      - names: ["gateway"]
+        type: A
+        port: 8000
+
+  - job_name: embedding
+    metrics_path: /metrics
+    dns_sd_configs:
+      - names: ["embedding"]
+        type: A
+        port: 8001
+
+  - job_name: retrieval
+    metrics_path: /metrics
+    dns_sd_configs:
+      - names: ["retrieval"]
+        type: A
+        port: 8002
+
+  - job_name: generation
+    metrics_path: /metrics
+    dns_sd_configs:
+      - names: ["generation"]
+        type: A
+        port: 8003
+
+  - job_name: ingestion-api
+    metrics_path: /metrics
+    dns_sd_configs:
+      - names: ["ingestion-api"]
+        type: A
+        port: 8004
+
+  - job_name: ingestion-worker
+    metrics_path: /
+    dns_sd_configs:
+      - names: ["ingestion-worker"]
+        type: A
+        port: 8005
+
+  # Native Qdrant metrics (vector count, REST/gRPC latency, storage).
+  - job_name: qdrant
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["qdrant:6333"]
+
+  # Container CPU / memory per Compose service (Docker Engine API exporter).
+  - job_name: docker-exporter
+    metrics_path: /
+    static_configs:
+      - targets: ["docker-exporter:9101"]

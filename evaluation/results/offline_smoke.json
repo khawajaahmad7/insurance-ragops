@@ -1,0 +1,2295 @@
+{
+  "kind": "offline_deterministic_smoke",
+  "disclaimer": "In-memory Qdrant + hash embeddings + mock extractive generator. Lexical metrics only; NOT representative of the deployed bge-small + hosted-LLM system.",
+  "run_at": "2026-12-10T20:38:48.378292+00:00",
+  "configuration": {
+    "chunk_size_tokens": 96,
+    "chunk_overlap_tokens": 16,
+    "top_k": 5,
+    "embedding": "deterministic hash (384d)",
+    "llm": "mock extractive",
+    "vector_store": "qdrant in-memory"
+  },
+  "ingestion": {
+    "documents": [
+      {
+        "path": "C:\\Users\\ahmad\\Downloads\\MLOPS_ASS03\\data\\sample\\home_insurance_policy.md",
+        "doc_id": "b0094d06-86d9-57d2-bbaa-27931dea5216",
+        "status": "indexed",
+        "chunks": 8,
+        "reason": "new",
+        "error": ""
+      },
+      {
+        "path": "C:\\Users\\ahmad\\Downloads\\MLOPS_ASS03\\data\\sample\\motor_insurance_policy.md",
+        "doc_id": "532a41b9-6ff7-5636-8af5-6dc5aabb3e2b",
+        "status": "indexed",
+        "chunks": 10,
+        "reason": "new",
+        "error": ""
+      },
+      {
+        "path": "C:\\Users\\ahmad\\Downloads\\MLOPS_ASS03\\data\\sample\\travel_insurance_policy.md",
+        "doc_id": "afd80579-b5b8-5aaf-8985-02c77412e349",
+        "status": "indexed",
+        "chunks": 10,
+        "reason": "new",
+        "error": ""
+      }
+    ],
+    "chunks": 28,
+    "elapsed_s": 0.0161,
+    "chunks_per_s": 1739.34
+  },
+  "counts": {
+    "questions": 50,
+    "answerable_answered": 40
+  },
+  "lexical_metrics": {
+    "faithfulness": 0.967,
+    "answer_relevancy": 0.247,
+    "context_precision": 0.28,
+    "context_recall": 0.7602,
+    "answer_correctness": 0.3418
+  },
+  "abstention": {
+    "answerable_count": 40,
+    "unanswerable_count": 10,
+    "overall_accuracy": 1.0,
+    "answerable_answered_rate": 1.0,
+    "over_abstention_rate": 0.0,
+    "unanswerable_abstained_rate": 1.0,
+    "false_answer_rate": 0.0
+  },
+  "latency": {
+    "count": 50,
+    "avg_ms": 42.87,
+    "p50_ms": 46.59,
+    "p95_ms": 77.27,
+    "p99_ms": 85.96
+  },
+  "per_question": [
+    {
+      "id": "Q01",
+      "category": "simple_factual",
+      "question": "What risks are covered under the motor insurance policy?",
+      "reference_answer": "The comprehensive motor policy covers accidental own damage, theft, fire, lightning and explosion, natural calamities such as flood, storm and earthquake, riot and malicious damage, third-party property damage up to PKR 2,000,000, third-party bodily injury, and personal accident cover for the named driver up to PKR 500,000.",
+      "answer": "# Motor Insurance Policy Wording\n\nThis document describes the coverages, exclusions, eligibility rules and claim\nprocedures for the private motor insurance policy. [1] # Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. [2] ## Section 5: Flood and Water Damage\n\nFlood and inundation are covered as natural calamities under the comprehensive\npolicy. [3]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Motor Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.409946
+        },
+        {
+          "index": 2,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Home Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.347833
+        },
+        {
+          "index": 3,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Section 5: Flood and Water Damage",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.337526
+        }
+      ],
+      "retrieved": [
+        "# Motor Insurance Policy Wording\n\nThis document describes the coverages, exclusions, eligibility rules and claim\nprocedures for the private motor insurance policy. It is part of th",
+        "# Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. It is part of the RAGOps sample\nc",
+        "## Section 5: Flood and Water Damage\n\nFlood and inundation are covered as natural calamities under the comprehensive\npolicy. However, the policy does not cover consequential loss, ",
+        "# Travel Insurance Policy Wording\n\nThis document describes domestic and international travel insurance coverage,",
+        "## Section 6: Limitations\n\nThe maximum liability for jewellery and valuables is 10% of the contents sum\ninsured unless specific items are listed. A property that remains unoccupied"
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 69.118,
+      "lexical": {
+        "faithfulness": 0.8929,
+        "answer_relevancy": 0.2424,
+        "context_precision": 0.2,
+        "context_recall": 0.2727,
+        "answer_correctness": 0.2623
+      }
+    },
+    {
+      "id": "Q02",
+      "category": "simple_factual",
+      "question": "What is the third-party property damage limit under motor insurance?",
+      "reference_answer": "Third-party property damage is covered up to PKR 2,000,000 per accident.",
+      "answer": "- Third-party property damage up to PKR 2,000,000 per accident. [1] # Motor Insurance Policy Wording\n\nThis document describes the coverages, exclusions, eligibility rules and claim\nprocedures for the private motor insurance policy. [2] The following documents are required to submit a motor insurance claim:\n\n- A completed and signed claim form. [5]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Section 2: Coverages",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.304224
+        },
+        {
+          "index": 2,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Motor Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.30339
+        },
+        {
+          "index": 5,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Section 4: Claim Procedure",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.248898
+        }
+      ],
+      "retrieved": [
+        "## Section 2: Coverages\n\nThe comprehensive policy covers the following risks:\n\n- Accidental own damage to the insured vehicle.\n- Theft of the vehicle or its parts.\n- Fire, lightnin",
+        "# Motor Insurance Policy Wording\n\nThis document describes the coverages, exclusions, eligibility rules and claim\nprocedures for the private motor insurance policy. It is part of th",
+        "## Section 6: Limitations\n\nThe maximum liability for jewellery and valuables is 10% of the contents sum\ninsured unless specific items are listed. A property that remains unoccupied",
+        "for racing, speed testing or illegal purposes.\n- Consequential loss, including loss of use or loss of earnings.\n- Intentional damage caused by the insured.\n- Unapproved modificatio",
+        "## Section 4: Claim Procedure\n\nThe insurer must be notified within 3 days (72 hours) of the incident. For\ntheft or third-party injury, a First Information Report (FIR) must be lodg"
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 31.589,
+      "lexical": {
+        "faithfulness": 0.9375,
+        "answer_relevancy": 0.3077,
+        "context_precision": 0.2,
+        "context_recall": 1.0,
+        "answer_correctness": 0.4651
+      }
+    },
+    {
+      "id": "Q03",
+      "category": "simple_factual",
+      "question": "What personal accident cover applies to the driver under the motor policy?",
+      "reference_answer": "The named driver has personal accident cover up to PKR 500,000.",
+      "answer": "- Personal accident cover for the named driver up to PKR 500,000. [1] However, the policy does not cover consequential loss, and damage that\noccurs while driving through flooded water when the driver could reasonably\nhave avoided the water is not covered. [3] ## Section 3: Exclusions\n\nThe policy does not cover:\n\n- Driving without a valid driving licence or by an unauthorised driver. [5]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Section 2: Coverages",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.4771
+        },
+        {
+          "index": 3,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Section 5: Flood and Water Damage",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.360831
+        },
+        {
+          "index": 5,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Section 3: Exclusions",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.339593
+        }
+      ],
+      "retrieved": [
+        "## Section 2: Coverages\n\nThe comprehensive policy covers the following risks:\n\n- Accidental own damage to the insured vehicle.\n- Theft of the vehicle or its parts.\n- Fire, lightnin",
+        "# Motor Insurance Policy Wording\n\nThis document describes the coverages, exclusions, eligibility rules and claim\nprocedures for the private motor insurance policy. It is part of th",
+        "## Section 5: Flood and Water Damage\n\nFlood and inundation are covered as natural calamities under the comprehensive\npolicy. However, the policy does not cover consequential loss, ",
+        "## Section 4: Claim Procedure\n\nThe insurer must be notified within 3 days (72 hours) of the incident. For\ntheft or third-party injury, a First Information Report (FIR) must be lodg",
+        "## Section 3: Exclusions\n\nThe policy does not cover:\n\n- Driving without a valid driving licence or by an unauthorised driver.\n- Driving under the influence of alcohol or narcotics."
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 30.051,
+      "lexical": {
+        "faithfulness": 0.9697,
+        "answer_relevancy": 0.25,
+        "context_precision": 0.2,
+        "context_recall": 0.9,
+        "answer_correctness": 0.4186
+      }
+    },
+    {
+      "id": "Q04",
+      "category": "simple_factual",
+      "question": "When must a motor insurance claim be notified?",
+      "reference_answer": "The insurer must be notified within 3 days (72 hours) of the incident.",
+      "answer": "## Section 4: Claim Procedure\n\nThe insurer must be notified within 3 days (72 hours) of the incident. [1] The following documents are required to submit a motor insurance claim:\n\n- A completed and signed claim form. [1] ## Section 5: Claim Procedure\n\nThe insurer must be notified within 7 days of the loss. [5]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Section 4: Claim Procedure",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.381661
+        },
+        {
+          "index": 5,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Section 5: Claim Procedure",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.255264
+        }
+      ],
+      "retrieved": [
+        "## Section 4: Claim Procedure\n\nThe insurer must be notified within 3 days (72 hours) of the incident. For\ntheft or third-party injury, a First Information Report (FIR) must be lodg",
+        "## Section 7: No Claim Discount\n\nA 10% no-claim discount is applied after each claim-free year. The discount\naccumulates up to a maximum of 50%.",
+        "## Section 1: Eligibility\n\nPrivate cars, jeeps and sport utility vehicles registered in Pakistan are\neligible. The policyholder must be at least 18 years old and hold a valid\ndrivi",
+        "## Section 4: Theft Conditions\n\nTheft is covered only when there is visible evidence of forced entry. A claim\nwill not be paid if the property was left unlocked or if there are no ",
+        "## Section 5: Claim Procedure\n\nThe insurer must be notified within 7 days of the loss. The following\ndocuments are normally required:\n\n- A completed claim form.\n- A police report o"
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 46.526,
+      "lexical": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.2759,
+        "context_precision": 0.2,
+        "context_recall": 1.0,
+        "answer_correctness": 0.4848
+      }
+    },
+    {
+      "id": "Q05",
+      "category": "simple_factual",
+      "question": "What documents are required to submit a motor insurance claim?",
+      "reference_answer": "Required documents are a completed claim form, a copy of the vehicle registration book, the driver's valid licence, an FIR for theft or third-party claims, photographs of the damage, a repair estimate from an approved workshop, the original policy document and the insured's CNIC.",
+      "answer": "The following documents are required to submit a motor insurance claim:\n\n- A completed and signed claim form. [1] A valid passport and visa\nare required for international travel. [4] The following\ndocuments are normally required:\n\n- A completed claim form. [5]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Section 4: Claim Procedure",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.321288
+        },
+        {
+          "index": 4,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Section 1: Eligibility",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.251312
+        },
+        {
+          "index": 5,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Section 5: Claim Procedure",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.228315
+        }
+      ],
+      "retrieved": [
+        "## Section 4: Claim Procedure\n\nThe insurer must be notified within 3 days (72 hours) of the incident. For\ntheft or third-party injury, a First Information Report (FIR) must be lodg",
+        "## Section 7: No Claim Discount\n\nA 10% no-claim discount is applied after each claim-free year. The discount\naccumulates up to a maximum of 50%.",
+        "## Section 6: Deductibles\n\nA deductible of 2% of the claim amount applies, subject to a minimum of\nPKR 5,000 per claim.",
+        "## Section 1: Eligibility\n\nTravellers aged between 1 and 75 years are eligible. Applicants aged 76 to 85\nmay be covered with an additional premium loading. A valid passport and vis",
+        "## Section 5: Claim Procedure\n\nThe insurer must be notified within 7 days of the loss. The following\ndocuments are normally required:\n\n- A completed claim form.\n- A police report o"
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 60.662,
+      "lexical": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.48,
+        "context_precision": 0.4,
+        "context_recall": 0.8718,
+        "answer_correctness": 0.25
+      }
+    },
+    {
+      "id": "Q06",
+      "category": "simple_factual",
+      "question": "Does home insurance cover theft?",
+      "reference_answer": "Yes, theft and burglary are covered when there is visible evidence of forced entry.",
+      "answer": "# Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. [1] # Travel Insurance Policy Wording\n\nThis document describes domestic and international travel insurance coverage, [2] ## Section 4: Theft Conditions\n\nTheft is covered only when there is visible evidence of forced entry. [4]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Home Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.266667
+        },
+        {
+          "index": 2,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Travel Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.21693
+        },
+        {
+          "index": 4,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Section 4: Theft Conditions",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.124035
+        }
+      ],
+      "retrieved": [
+        "# Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. It is part of the RAGOps sample\nc",
+        "# Travel Insurance Policy Wording\n\nThis document describes domestic and international travel insurance coverage,",
+        "## Section 2: Coverages\n\nThe comprehensive policy covers the following risks:\n\n- Accidental own damage to the insured vehicle.\n- Theft of the vehicle or its parts.\n- Fire, lightnin",
+        "## Section 4: Theft Conditions\n\nTheft is covered only when there is visible evidence of forced entry. A claim\nwill not be paid if the property was left unlocked or if there are no ",
+        "## Section 3: International Travel Coverage\n\nInternational travel insurance provides:\n\n- Emergency medical expenses up to USD 50,000.\n- Medical evacuation and repatriation up to US"
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 31.02,
+      "lexical": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.2,
+        "context_precision": 0.2,
+        "context_recall": 0.9091,
+        "answer_correctness": 0.3636
+      }
+    },
+    {
+      "id": "Q07",
+      "category": "simple_factual",
+      "question": "What is the third-party liability limit in home insurance?",
+      "reference_answer": "Third-party liability is covered up to PKR 1,000,000 per event.",
+      "answer": "# Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. [1] For\ntheft or third-party injury, a First Information Report (FIR) must be lodged\nwith the police. [4] - A copy of the First Information Report, for theft or third-party claims. [4]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Home Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.377124
+        },
+        {
+          "index": 4,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Section 4: Claim Procedure",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.261046
+        }
+      ],
+      "retrieved": [
+        "# Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. It is part of the RAGOps sample\nc",
+        "# Motor Insurance Policy Wording\n\nThis document describes the coverages, exclusions, eligibility rules and claim\nprocedures for the private motor insurance policy. It is part of th",
+        "## Section 6: Limitations\n\nThe maximum liability for jewellery and valuables is 10% of the contents sum\ninsured unless specific items are listed. A property that remains unoccupied",
+        "## Section 4: Claim Procedure\n\nThe insurer must be notified within 3 days (72 hours) of the incident. For\ntheft or third-party injury, a First Information Report (FIR) must be lodg",
+        "exclusions, eligibility and claim procedures. It is part of the RAGOps sample\ncorpus used for reproducible evaluation."
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 32.025,
+      "lexical": {
+        "faithfulness": 0.96,
+        "answer_relevancy": 0.2581,
+        "context_precision": 0.0,
+        "context_recall": 0.4,
+        "answer_correctness": 0.1714
+      }
+    },
+    {
+      "id": "Q08",
+      "category": "simple_factual",
+      "question": "When must a home theft be reported?",
+      "reference_answer": "Theft must be reported to the police and to the insurer within 24 hours of discovery.",
+      "answer": "Theft must be reported to the police and to the insurer within 24 hours of\ndiscovery. [1] For\ntheft or third-party injury, a First Information Report (FIR) must be lodged\nwith the police. [2] - A copy of the First Information Report, for theft or third-party claims. [2]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Section 4: Theft Conditions",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.314485
+        },
+        {
+          "index": 2,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Section 4: Claim Procedure",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.240008
+        }
+      ],
+      "retrieved": [
+        "## Section 4: Theft Conditions\n\nTheft is covered only when there is visible evidence of forced entry. A claim\nwill not be paid if the property was left unlocked or if there are no ",
+        "## Section 4: Claim Procedure\n\nThe insurer must be notified within 3 days (72 hours) of the incident. For\ntheft or third-party injury, a First Information Report (FIR) must be lodg",
+        "## Section 1: Eligibility\n\nPrivate cars, jeeps and sport utility vehicles registered in Pakistan are\neligible. The policyholder must be at least 18 years old and hold a valid\ndrivi",
+        "## Section 1: Eligibility\n\nOwner-occupiers and tenants of residential property in Pakistan are eligible.\nThe building and contents sums insured must be declared at inception. The\np",
+        "## Section 6: Deductibles\n\nA deductible of 2% of the claim amount applies, subject to a minimum of\nPKR 5,000 per claim."
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 76.285,
+      "lexical": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.1739,
+        "context_precision": 0.2,
+        "context_recall": 1.0,
+        "answer_correctness": 0.5714
+      }
+    },
+    {
+      "id": "Q09",
+      "category": "simple_factual",
+      "question": "Does international travel insurance cover medical emergencies?",
+      "reference_answer": "Yes, international travel insurance covers emergency medical expenses up to USD 50,000.",
+      "answer": "# Travel Insurance Policy Wording\n\nThis document describes domestic and international travel insurance coverage, [1] ## Section 3: International Travel Coverage\n\nInternational travel insurance provides:\n\n- Emergency medical expenses up to USD 50,000. [2] International cover applies to travel outside the country of residence, uses\nUSD limits, and adds medical evacuation, repatriation, passport assistance and\n24-hour emergency assistance. [3]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Travel Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.366679
+        },
+        {
+          "index": 2,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Section 3: International Travel Coverage",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.344086
+        },
+        {
+          "index": 3,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Section 7: Domestic and International Differences",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.270031
+        }
+      ],
+      "retrieved": [
+        "# Travel Insurance Policy Wording\n\nThis document describes domestic and international travel insurance coverage,",
+        "## Section 3: International Travel Coverage\n\nInternational travel insurance provides:\n\n- Emergency medical expenses up to USD 50,000.\n- Medical evacuation and repatriation up to US",
+        "## Section 7: Domestic and International Differences\n\nDomestic cover is limited to travel within Pakistan and uses PKR limits.\nInternational cover applies to travel outside the cou",
+        "## Section 1: Eligibility\n\nTravellers aged between 1 and 75 years are eligible. Applicants aged 76 to 85\nmay be covered with an additional premium loading. A valid passport and vis",
+        "## Section 2: Domestic Travel Coverage\n\nDomestic travel insurance covers trips within Pakistan and provides:\n\n- Accidental death and permanent disablement.\n- Medical expenses up to"
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 76.735,
+      "lexical": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.2439,
+        "context_precision": 0.8,
+        "context_recall": 1.0,
+        "answer_correctness": 0.4348
+      }
+    },
+    {
+      "id": "Q10",
+      "category": "simple_factual",
+      "question": "What is the international emergency medical expense limit?",
+      "reference_answer": "The international emergency medical expense limit is USD 50,000.",
+      "answer": "## Section 3: International Travel Coverage\n\nInternational travel insurance provides:\n\n- Emergency medical expenses up to USD 50,000. [1] International cover applies to travel outside the country of residence, uses\nUSD limits, and adds medical evacuation, repatriation, passport assistance and\n24-hour emergency assistance. [2] International medical limits are substantially\nhigher than domestic limits. [2]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Section 3: International Travel Coverage",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.292602
+        },
+        {
+          "index": 2,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Section 7: Domestic and International Differences",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.288675
+        }
+      ],
+      "retrieved": [
+        "## Section 3: International Travel Coverage\n\nInternational travel insurance provides:\n\n- Emergency medical expenses up to USD 50,000.\n- Medical evacuation and repatriation up to US",
+        "## Section 7: Domestic and International Differences\n\nDomestic cover is limited to travel within Pakistan and uses PKR limits.\nInternational cover applies to travel outside the cou",
+        "## Section 6: Limitations\n\nThe maximum liability for jewellery and valuables is 10% of the contents sum\ninsured unless specific items are listed. A property that remains unoccupied",
+        "## Section 5: Baggage Conditions\n\nBaggage loss is limited to USD 1,500 for international travel and PKR 50,000\nfor domestic travel. Cash, jewellery and fragile items are excluded. ",
+        "# Motor Insurance Policy Wording\n\nThis document describes the coverages, exclusions, eligibility rules and claim\nprocedures for the private motor insurance policy. It is part of th"
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 30.187,
+      "lexical": {
+        "faithfulness": 0.9697,
+        "answer_relevancy": 0.1579,
+        "context_precision": 0.2,
+        "context_recall": 0.8,
+        "answer_correctness": 0.2927
+      }
+    },
+    {
+      "id": "Q11",
+      "category": "simple_factual",
+      "question": "What is the baggage loss limit for international travel?",
+      "reference_answer": "International baggage loss is covered up to USD 1,500.",
+      "answer": "## Section 5: Baggage Conditions\n\nBaggage loss is limited to USD 1,500 for international travel and PKR 50,000\nfor domestic travel. [1] - Copies of the passport, visa and travel tickets. [2] - Boarding passes and the Property Irregularity Report for baggage loss. [2]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Section 5: Baggage Conditions",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.492367
+        },
+        {
+          "index": 2,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Section 6: Claim Procedure",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.381385
+        }
+      ],
+      "retrieved": [
+        "## Section 5: Baggage Conditions\n\nBaggage loss is limited to USD 1,500 for international travel and PKR 50,000\nfor domestic travel. Cash, jewellery and fragile items are excluded. ",
+        "## Section 6: Claim Procedure\n\nClaims must be notified within 30 days of the event. The following documents\nare normally required:\n\n- A completed claim form.\n- Copies of the passpo",
+        "## Section 6: Limitations\n\nThe maximum liability for jewellery and valuables is 10% of the contents sum\ninsured unless specific items are listed. A property that remains unoccupied",
+        "for racing, speed testing or illegal purposes.\n- Consequential loss, including loss of use or loss of earnings.\n- Intentional damage caused by the insured.\n- Unapproved modificatio",
+        "# Motor Insurance Policy Wording\n\nThis document describes the coverages, exclusions, eligibility rules and claim\nprocedures for the private motor insurance policy. It is part of th"
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 62.033,
+      "lexical": {
+        "faithfulness": 0.96,
+        "answer_relevancy": 0.2667,
+        "context_precision": 0.2,
+        "context_recall": 0.875,
+        "answer_correctness": 0.3636
+      }
+    },
+    {
+      "id": "Q12",
+      "category": "simple_factual",
+      "question": "What is the domestic medical expense limit in travel insurance?",
+      "reference_answer": "Domestic travel insurance covers medical expenses up to PKR 1,000,000.",
+      "answer": "# Travel Insurance Policy Wording\n\nThis document describes domestic and international travel insurance coverage, [2] International cover applies to travel outside the country of residence, uses\nUSD limits, and adds medical evacuation, repatriation, passport assistance and\n24-hour emergency assistance. [3] International medical limits are substantially\nhigher than domestic limits. [3]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 2,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Travel Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.306786
+        },
+        {
+          "index": 3,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Section 7: Domestic and International Differences",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.258199
+        }
+      ],
+      "retrieved": [
+        "## Section 5: Baggage Conditions\n\nBaggage loss is limited to USD 1,500 for international travel and PKR 50,000\nfor domestic travel. Cash, jewellery and fragile items are excluded. ",
+        "# Travel Insurance Policy Wording\n\nThis document describes domestic and international travel insurance coverage,",
+        "## Section 7: Domestic and International Differences\n\nDomestic cover is limited to travel within Pakistan and uses PKR limits.\nInternational cover applies to travel outside the cou",
+        "## Section 6: Limitations\n\nThe maximum liability for jewellery and valuables is 10% of the contents sum\ninsured unless specific items are listed. A property that remains unoccupied",
+        "# Motor Insurance Policy Wording\n\nThis document describes the coverages, exclusions, eligibility rules and claim\nprocedures for the private motor insurance policy. It is part of th"
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 63.022,
+      "lexical": {
+        "faithfulness": 0.9333,
+        "answer_relevancy": 0.2222,
+        "context_precision": 0.2,
+        "context_recall": 0.7,
+        "answer_correctness": 0.2
+      }
+    },
+    {
+      "id": "Q13",
+      "category": "simple_factual",
+      "question": "What is the no-claim discount structure in the motor policy?",
+      "reference_answer": "A 10% no-claim discount applies after each claim-free year and accumulates up to a maximum of 50%.",
+      "answer": "## Section 7: No Claim Discount\n\nA 10% no-claim discount is applied after each claim-free year. [1] # Motor Insurance Policy Wording\n\nThis document describes the coverages, exclusions, eligibility rules and claim\nprocedures for the private motor insurance policy. [2] # Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. [3]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Section 7: No Claim Discount",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.470757
+        },
+        {
+          "index": 2,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Motor Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.465131
+        },
+        {
+          "index": 3,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Home Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.372105
+        }
+      ],
+      "retrieved": [
+        "## Section 7: No Claim Discount\n\nA 10% no-claim discount is applied after each claim-free year. The discount\naccumulates up to a maximum of 50%.",
+        "# Motor Insurance Policy Wording\n\nThis document describes the coverages, exclusions, eligibility rules and claim\nprocedures for the private motor insurance policy. It is part of th",
+        "# Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. It is part of the RAGOps sample\nc",
+        "## Section 4: Claim Procedure\n\nThe insurer must be notified within 3 days (72 hours) of the incident. For\ntheft or third-party injury, a First Information Report (FIR) must be lodg",
+        "## Section 6: Limitations\n\nThe maximum liability for jewellery and valuables is 10% of the contents sum\ninsured unless specific items are listed. A property that remains unoccupied"
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 46.647,
+      "lexical": {
+        "faithfulness": 0.9231,
+        "answer_relevancy": 0.2581,
+        "context_precision": 0.2,
+        "context_recall": 0.9167,
+        "answer_correctness": 0.3243
+      }
+    },
+    {
+      "id": "Q14",
+      "category": "simple_factual",
+      "question": "What is the claims notification period for home insurance?",
+      "reference_answer": "The insurer must be notified within 7 days of the loss.",
+      "answer": "# Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. [1] # Motor Insurance Policy Wording\n\nThis document describes the coverages, exclusions, eligibility rules and claim\nprocedures for the private motor insurance policy. [2] ## Section 6: Claim Procedure\n\nClaims must be notified within 30 days of the event. [4]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Home Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.496904
+        },
+        {
+          "index": 2,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Motor Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.409946
+        },
+        {
+          "index": 4,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Section 6: Claim Procedure",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.317821
+        }
+      ],
+      "retrieved": [
+        "# Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. It is part of the RAGOps sample\nc",
+        "# Motor Insurance Policy Wording\n\nThis document describes the coverages, exclusions, eligibility rules and claim\nprocedures for the private motor insurance policy. It is part of th",
+        "## Section 6: Limitations\n\nThe maximum liability for jewellery and valuables is 10% of the contents sum\ninsured unless specific items are listed. A property that remains unoccupied",
+        "## Section 6: Claim Procedure\n\nClaims must be notified within 30 days of the event. The following documents\nare normally required:\n\n- A completed claim form.\n- Copies of the passpo",
+        "## Section 5: Baggage Conditions\n\nBaggage loss is limited to USD 1,500 for international travel and PKR 50,000\nfor domestic travel. Cash, jewellery and fragile items are excluded. "
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 47.014,
+      "lexical": {
+        "faithfulness": 0.9259,
+        "answer_relevancy": 0.1875,
+        "context_precision": 0.0,
+        "context_recall": 0.8333,
+        "answer_correctness": 0.1818
+      }
+    },
+    {
+      "id": "Q15",
+      "category": "simple_factual",
+      "question": "What is the medical evacuation and repatriation limit for international travel?",
+      "reference_answer": "Medical evacuation and repatriation are covered up to USD 25,000.",
+      "answer": "International cover applies to travel outside the country of residence, uses\nUSD limits, and adds medical evacuation, repatriation, passport assistance and\n24-hour emergency assistance. [2] - Medical evacuation and repatriation up to USD 25,000. [5] Medical evacuation and\nrepatriation are covered when medically necessary. [5]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 2,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Section 7: Domestic and International Differences",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.43082
+        },
+        {
+          "index": 5,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Section 3: International Travel Coverage",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.399251
+        }
+      ],
+      "retrieved": [
+        "## Section 5: Baggage Conditions\n\nBaggage loss is limited to USD 1,500 for international travel and PKR 50,000\nfor domestic travel. Cash, jewellery and fragile items are excluded. ",
+        "## Section 7: Domestic and International Differences\n\nDomestic cover is limited to travel within Pakistan and uses PKR limits.\nInternational cover applies to travel outside the cou",
+        "## Section 6: Claim Procedure\n\nClaims must be notified within 30 days of the event. The following documents\nare normally required:\n\n- A completed claim form.\n- Copies of the passpo",
+        "## Section 6: Limitations\n\nThe maximum liability for jewellery and valuables is 10% of the contents sum\ninsured unless specific items are listed. A property that remains unoccupied",
+        "## Section 3: International Travel Coverage\n\nInternational travel insurance provides:\n\n- Emergency medical expenses up to USD 50,000.\n- Medical evacuation and repatriation up to US"
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 60.956,
+      "lexical": {
+        "faithfulness": 0.963,
+        "answer_relevancy": 0.303,
+        "context_precision": 0.2,
+        "context_recall": 1.0,
+        "answer_correctness": 0.4571
+      }
+    },
+    {
+      "id": "Q16",
+      "category": "complex_conditional",
+      "question": "Is flood damage covered by motor insurance, and under what conditions?",
+      "reference_answer": "Flood and inundation are covered as natural calamities under the comprehensive policy. However, consequential loss is not covered, and damage while driving through flooded water that could have been avoided is excluded.",
+      "answer": "## Section 5: Flood and Water Damage\n\nFlood and inundation are covered as natural calamities under the comprehensive\npolicy. [1] However, the policy does not cover consequential loss, and damage that\noccurs while driving through flooded water when the driver could reasonably\nhave avoided the water is not covered. [1] # Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. [4]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Section 5: Flood and Water Damage",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.339227
+        },
+        {
+          "index": 4,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Home Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.224733
+        }
+      ],
+      "retrieved": [
+        "## Section 5: Flood and Water Damage\n\nFlood and inundation are covered as natural calamities under the comprehensive\npolicy. However, the policy does not cover consequential loss, ",
+        "## Section 2: Coverages\n\nThe home policy covers:\n\n- Fire, lightning and explosion.\n- Theft and burglary following forced entry.\n- Flood, storm, cyclone and earthquake.\n- Burst pipe",
+        "## Section 6: Limitations\n\nThe maximum liability for jewellery and valuables is 10% of the contents sum\ninsured unless specific items are listed. A property that remains unoccupied",
+        "# Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. It is part of the RAGOps sample\nc",
+        "## Section 3: Exclusions\n\nThe policy does not cover:\n\n- Wear and tear, rust, corrosion, mould and gradual deterioration.\n- Damage caused by insects, vermin or domestic pets.\n- War,"
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 78.26,
+      "lexical": {
+        "faithfulness": 0.9722,
+        "answer_relevancy": 0.2381,
+        "context_precision": 0.2,
+        "context_recall": 0.9565,
+        "answer_correctness": 0.6545
+      }
+    },
+    {
+      "id": "Q17",
+      "category": "complex_conditional",
+      "question": "Can a motor claim be rejected if the driver did not have a valid licence?",
+      "reference_answer": "Yes. Driving without a valid driving licence is an exclusion, so the claim may be rejected.",
+      "answer": "The following documents are required to submit a motor insurance claim:\n\n- A completed and signed claim form. [1] - A copy of the driver's valid driving licence. [1] The policyholder must be at least 18 years old and hold a valid\ndriving licence. [2]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Section 4: Claim Procedure",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.492833
+        },
+        {
+          "index": 2,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Section 1: Eligibility",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.39412
+        }
+      ],
+      "retrieved": [
+        "## Section 4: Claim Procedure\n\nThe insurer must be notified within 3 days (72 hours) of the incident. For\ntheft or third-party injury, a First Information Report (FIR) must be lodg",
+        "## Section 1: Eligibility\n\nPrivate cars, jeeps and sport utility vehicles registered in Pakistan are\neligible. The policyholder must be at least 18 years old and hold a valid\ndrivi",
+        "## Section 4: Theft Conditions\n\nTheft is covered only when there is visible evidence of forced entry. A claim\nwill not be paid if the property was left unlocked or if there are no ",
+        "## Section 6: Deductibles\n\nA deductible of 2% of the claim amount applies, subject to a minimum of\nPKR 5,000 per claim.",
+        "## Section 7: No Claim Discount\n\nA 10% no-claim discount is applied after each claim-free year. The discount\naccumulates up to a maximum of 50%."
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 31.736,
+      "lexical": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.3226,
+        "context_precision": 0.0,
+        "context_recall": 0.5,
+        "answer_correctness": 0.25
+      }
+    },
+    {
+      "id": "Q18",
+      "category": "complex_conditional",
+      "question": "Is theft covered if the home was left with the door unlocked?",
+      "reference_answer": "No. Theft is covered only when there is visible evidence of forced entry, and a claim is not paid if the property was left unlocked.",
+      "answer": "## Section 4: Theft Conditions\n\nTheft is covered only when there is visible evidence of forced entry. [1] A claim\nwill not be paid if the property was left unlocked or if there are no signs of\nforcible entry. [1] # Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. [5]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Section 4: Theft Conditions",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.469458
+        },
+        {
+          "index": 5,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Home Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.358569
+        }
+      ],
+      "retrieved": [
+        "## Section 4: Theft Conditions\n\nTheft is covered only when there is visible evidence of forced entry. A claim\nwill not be paid if the property was left unlocked or if there are no ",
+        "## Section 5: Flood and Water Damage\n\nFlood and inundation are covered as natural calamities under the comprehensive\npolicy. However, the policy does not cover consequential loss, ",
+        "# Motor Insurance Policy Wording\n\nThis document describes the coverages, exclusions, eligibility rules and claim\nprocedures for the private motor insurance policy. It is part of th",
+        "for racing, speed testing or illegal purposes.\n- Consequential loss, including loss of use or loss of earnings.\n- Intentional damage caused by the insured.\n- Unapproved modificatio",
+        "# Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. It is part of the RAGOps sample\nc"
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 46.848,
+      "lexical": {
+        "faithfulness": 0.9643,
+        "answer_relevancy": 0.2941,
+        "context_precision": 0.2,
+        "context_recall": 1.0,
+        "answer_correctness": 0.6
+      }
+    },
+    {
+      "id": "Q19",
+      "category": "complex_conditional",
+      "question": "Is a home still covered if it has been vacant for 45 days?",
+      "reference_answer": "No. Property left unoccupied for more than 30 consecutive days is excluded unless the insurer is notified and agrees to continue cover.",
+      "answer": "A property that remains unoccupied\nfor more than 30 days is not covered until the insurer is notified and agrees\nto continue cover. [1] ## Section 6: Claim Procedure\n\nClaims must be notified within 30 days of the event. [3] # Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. [4]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Section 6: Limitations",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.330623
+        },
+        {
+          "index": 3,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Section 6: Claim Procedure",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.264443
+        },
+        {
+          "index": 4,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Home Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.248069
+        }
+      ],
+      "retrieved": [
+        "## Section 6: Limitations\n\nThe maximum liability for jewellery and valuables is 10% of the contents sum\ninsured unless specific items are listed. A property that remains unoccupied",
+        "## Section 5: Baggage Conditions\n\nBaggage loss is limited to USD 1,500 for international travel and PKR 50,000\nfor domestic travel. Cash, jewellery and fragile items are excluded. ",
+        "## Section 6: Claim Procedure\n\nClaims must be notified within 30 days of the event. The following documents\nare normally required:\n\n- A completed claim form.\n- Copies of the passpo",
+        "# Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. It is part of the RAGOps sample\nc",
+        "## Section 4: Claim Procedure\n\nThe insurer must be notified within 3 days (72 hours) of the incident. For\ntheft or third-party injury, a First Information Report (FIR) must be lodg"
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 46.047,
+      "lexical": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.15,
+        "context_precision": 0.2,
+        "context_recall": 0.8824,
+        "answer_correctness": 0.4255
+      }
+    },
+    {
+      "id": "Q20",
+      "category": "complex_conditional",
+      "question": "Are pre-existing medical conditions covered by international travel insurance?",
+      "reference_answer": "No, pre-existing medical conditions are not covered unless they are declared and specifically accepted by the insurer.",
+      "answer": "# Travel Insurance Policy Wording\n\nThis document describes domestic and international travel insurance coverage, [1] ## Section 3: International Travel Coverage\n\nInternational travel insurance provides:\n\n- Emergency medical expenses up to USD 50,000. [3] ## Section 4: Exclusions\n\nThe travel policy does not cover:\n\n- Pre-existing medical conditions, unless they are declared and specifically accepted by the insurer. [4]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Travel Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.383482
+        },
+        {
+          "index": 3,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Section 3: International Travel Coverage",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.235541
+        },
+        {
+          "index": 4,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Section 4: Exclusions",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.197546
+        }
+      ],
+      "retrieved": [
+        "# Travel Insurance Policy Wording\n\nThis document describes domestic and international travel insurance coverage,",
+        "## Section 1: Eligibility\n\nTravellers aged between 1 and 75 years are eligible. Applicants aged 76 to 85\nmay be covered with an additional premium loading. A valid passport and vis",
+        "## Section 3: International Travel Coverage\n\nInternational travel insurance provides:\n\n- Emergency medical expenses up to USD 50,000.\n- Medical evacuation and repatriation up to US",
+        "## Section 4: Exclusions\n\nThe travel policy does not cover:\n\n- Pre-existing medical conditions, unless they are declared and specifically accepted by the insurer.\n- Routine medical",
+        "## Section 7: Domestic and International Differences\n\nDomestic cover is limited to travel within Pakistan and uses PKR limits.\nInternational cover applies to travel outside the cou"
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 62.456,
+      "lexical": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.359,
+        "context_precision": 0.2,
+        "context_recall": 1.0,
+        "answer_correctness": 0.439
+      }
+    },
+    {
+      "id": "Q21",
+      "category": "complex_conditional",
+      "question": "Is an injury from adventure sports covered by travel insurance?",
+      "reference_answer": "No, adventure sports and hazardous activities are excluded unless the appropriate add-on is purchased.",
+      "answer": "# Travel Insurance Policy Wording\n\nThis document describes domestic and international travel insurance coverage, [1] - Adventure sports and hazardous activities, unless the appropriate add-on is purchased. [2] - Self-inflicted injury or injury caused by alcohol or drugs. [2]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Travel Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.306786
+        },
+        {
+          "index": 2,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Section 4: Exclusions",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.271626
+        }
+      ],
+      "retrieved": [
+        "# Travel Insurance Policy Wording\n\nThis document describes domestic and international travel insurance coverage,",
+        "## Section 4: Exclusions\n\nThe travel policy does not cover:\n\n- Pre-existing medical conditions, unless they are declared and specifically accepted by the insurer.\n- Routine medical",
+        "## Section 1: Eligibility\n\nTravellers aged between 1 and 75 years are eligible. Applicants aged 76 to 85\nmay be covered with an additional premium loading. A valid passport and vis",
+        "## Section 6: Limitations\n\nThe maximum liability for jewellery and valuables is 10% of the contents sum\ninsured unless specific items are listed. A property that remains unoccupied",
+        "## Section 5: Baggage Conditions\n\nBaggage loss is limited to USD 1,500 for international travel and PKR 50,000\nfor domestic travel. Cash, jewellery and fragile items are excluded. "
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 60.463,
+      "lexical": {
+        "faithfulness": 0.96,
+        "answer_relevancy": 0.3226,
+        "context_precision": 0.0,
+        "context_recall": 1.0,
+        "answer_correctness": 0.4706
+      }
+    },
+    {
+      "id": "Q22",
+      "category": "complex_conditional",
+      "question": "Are cash and jewellery covered under travel baggage insurance?",
+      "reference_answer": "No, cash, jewellery and fragile items are excluded from baggage cover.",
+      "answer": "# Travel Insurance Policy Wording\n\nThis document describes domestic and international travel insurance coverage, [1] - Cash, jewellery and fragile items in baggage. [3] Jewellery, cash and other valuables are covered only up to 10% of the contents\nsum insured, unless they are separately specified and listed in the schedule. [4]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Travel Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.404226
+        },
+        {
+          "index": 3,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Section 4: Exclusions",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.333333
+        },
+        {
+          "index": 4,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Section 2: Coverages",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.324091
+        }
+      ],
+      "retrieved": [
+        "# Travel Insurance Policy Wording\n\nThis document describes domestic and international travel insurance coverage,",
+        "## Section 5: Baggage Conditions\n\nBaggage loss is limited to USD 1,500 for international travel and PKR 50,000\nfor domestic travel. Cash, jewellery and fragile items are excluded. ",
+        "applicable add-on is purchased.\n- Government confiscation or detention.\n- Cash, jewellery and fragile items in baggage.\n- Baggage that is left unattended.",
+        "## Section 2: Coverages\n\nThe home policy covers:\n\n- Fire, lightning and explosion.\n- Theft and burglary following forced entry.\n- Flood, storm, cyclone and earthquake.\n- Burst pipe",
+        "## Section 3: International Travel Coverage\n\nInternational travel insurance provides:\n\n- Emergency medical expenses up to USD 50,000.\n- Medical evacuation and repatriation up to US"
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 30.803,
+      "lexical": {
+        "faithfulness": 0.9667,
+        "answer_relevancy": 0.3333,
+        "context_precision": 0.4,
+        "context_recall": 1.0,
+        "answer_correctness": 0.2703
+      }
+    },
+    {
+      "id": "Q23",
+      "category": "complex_conditional",
+      "question": "If a driver intentionally drives through deep flood water and the engine is damaged, is the damage covered?",
+      "reference_answer": "Flood is an insured natural calamity, but damage that occurs while driving through flooded water when it could reasonably have been avoided, and consequential loss, are not covered.",
+      "answer": "## Section 5: Flood and Water Damage\n\nFlood and inundation are covered as natural calamities under the comprehensive\npolicy. [1] However, the policy does not cover consequential loss, and damage that\noccurs while driving through flooded water when the driver could reasonably\nhave avoided the water is not covered. [1] - Personal accident cover for the named driver up to PKR 500,000. [5]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Section 5: Flood and Water Damage",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.575687
+        },
+        {
+          "index": 5,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Section 2: Coverages",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.364047
+        }
+      ],
+      "retrieved": [
+        "## Section 5: Flood and Water Damage\n\nFlood and inundation are covered as natural calamities under the comprehensive\npolicy. However, the policy does not cover consequential loss, ",
+        "## Section 6: Limitations\n\nThe maximum liability for jewellery and valuables is 10% of the contents sum\ninsured unless specific items are listed. A property that remains unoccupied",
+        "## Section 2: Coverages\n\nThe home policy covers:\n\n- Fire, lightning and explosion.\n- Theft and burglary following forced entry.\n- Flood, storm, cyclone and earthquake.\n- Burst pipe",
+        "## Section 5: Baggage Conditions\n\nBaggage loss is limited to USD 1,500 for international travel and PKR 50,000\nfor domestic travel. Cash, jewellery and fragile items are excluded. ",
+        "## Section 2: Coverages\n\nThe comprehensive policy covers the following risks:\n\n- Accidental own damage to the insured vehicle.\n- Theft of the vehicle or its parts.\n- Fire, lightnin"
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 77.3,
+      "lexical": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.2791,
+        "context_precision": 0.2,
+        "context_recall": 0.95,
+        "answer_correctness": 0.6122
+      }
+    },
+    {
+      "id": "Q24",
+      "category": "complex_conditional",
+      "question": "How much jewellery is covered under the home contents policy?",
+      "reference_answer": "Jewellery is covered only up to 10% of the contents sum insured, unless the items are separately specified and listed in the schedule.",
+      "answer": "# Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. [1] ## Section 6: Limitations\n\nThe maximum liability for jewellery and valuables is 10% of the contents sum\ninsured unless specific items are listed. [2] ## Section 5: Flood and Water Damage\n\nFlood and inundation are covered as natural calamities under the comprehensive\npolicy. [3]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Home Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.377124
+        },
+        {
+          "index": 2,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Section 6: Limitations",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.376969
+        },
+        {
+          "index": 3,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Section 5: Flood and Water Damage",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.355784
+        }
+      ],
+      "retrieved": [
+        "# Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. It is part of the RAGOps sample\nc",
+        "## Section 6: Limitations\n\nThe maximum liability for jewellery and valuables is 10% of the contents sum\ninsured unless specific items are listed. A property that remains unoccupied",
+        "## Section 5: Flood and Water Damage\n\nFlood and inundation are covered as natural calamities under the comprehensive\npolicy. However, the policy does not cover consequential loss, ",
+        "# Motor Insurance Policy Wording\n\nThis document describes the coverages, exclusions, eligibility rules and claim\nprocedures for the private motor insurance policy. It is part of th",
+        "## Section 1: Eligibility\n\nOwner-occupiers and tenants of residential property in Pakistan are eligible.\nThe building and contents sums insured must be declared at inception. The\np"
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 60.804,
+      "lexical": {
+        "faithfulness": 0.9474,
+        "answer_relevancy": 0.2273,
+        "context_precision": 0.4,
+        "context_recall": 0.6875,
+        "answer_correctness": 0.3462
+      }
+    },
+    {
+      "id": "Q25",
+      "category": "complex_conditional",
+      "question": "Can a motor claim be rejected for notifying the insurer after 30 days?",
+      "reference_answer": "Yes. Notification later than 30 days, without a reasonable cause, may lead to rejection.",
+      "answer": "## Section 4: Claim Procedure\n\nThe insurer must be notified within 3 days (72 hours) of the incident. [1] ## Section 5: Claim Procedure\n\nThe insurer must be notified within 7 days of the loss. [4] ## Section 7: No Claim Discount\n\nA 10% no-claim discount is applied after each claim-free year. [5]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Section 4: Claim Procedure",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.457906
+        },
+        {
+          "index": 4,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Section 5: Claim Procedure",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.314671
+        },
+        {
+          "index": 5,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Section 7: No Claim Discount",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.299572
+        }
+      ],
+      "retrieved": [
+        "## Section 4: Claim Procedure\n\nThe insurer must be notified within 3 days (72 hours) of the incident. For\ntheft or third-party injury, a First Information Report (FIR) must be lodg",
+        "## Section 6: Claim Procedure\n\nClaims must be notified within 30 days of the event. The following documents\nare normally required:\n\n- A completed claim form.\n- Copies of the passpo",
+        "# Motor Insurance Policy Wording\n\nThis document describes the coverages, exclusions, eligibility rules and claim\nprocedures for the private motor insurance policy. It is part of th",
+        "## Section 5: Claim Procedure\n\nThe insurer must be notified within 7 days of the loss. The following\ndocuments are normally required:\n\n- A completed claim form.\n- A police report o",
+        "## Section 7: No Claim Discount\n\nA 10% no-claim discount is applied after each claim-free year. The discount\naccumulates up to a maximum of 50%."
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 30.877,
+      "lexical": {
+        "faithfulness": 0.9545,
+        "answer_relevancy": 0.2667,
+        "context_precision": 0.0,
+        "context_recall": 0.2222,
+        "answer_correctness": 0.0645
+      }
+    },
+    {
+      "id": "Q26",
+      "category": "cross_document",
+      "question": "How does flood coverage differ between the motor and home policies?",
+      "reference_answer": "Both policies cover flood. Motor insurance covers flood and inundation as natural calamities but excludes consequential loss and avoidable driving through flood water. Home insurance covers flood, storm, cyclone and earthquake for the building and contents.",
+      "answer": "## Section 2: Coverages\n\nThe home policy covers:\n\n- Fire, lightning and explosion. [2] # Motor Insurance Policy Wording\n\nThis document describes the coverages, exclusions, eligibility rules and claim\nprocedures for the private motor insurance policy. [4] # Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. [5]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 2,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Section 2: Coverages",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.319801
+        },
+        {
+          "index": 4,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Motor Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.26968
+        },
+        {
+          "index": 5,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Home Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.26968
+        }
+      ],
+      "retrieved": [
+        "## Section 5: Flood and Water Damage\n\nFlood and inundation are covered as natural calamities under the comprehensive\npolicy. However, the policy does not cover consequential loss, ",
+        "## Section 2: Coverages\n\nThe home policy covers:\n\n- Fire, lightning and explosion.\n- Theft and burglary following forced entry.\n- Flood, storm, cyclone and earthquake.\n- Burst pipe",
+        "## Section 2: Coverages\n\nThe comprehensive policy covers the following risks:\n\n- Accidental own damage to the insured vehicle.\n- Theft of the vehicle or its parts.\n- Fire, lightnin",
+        "# Motor Insurance Policy Wording\n\nThis document describes the coverages, exclusions, eligibility rules and claim\nprocedures for the private motor insurance policy. It is part of th",
+        "# Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. It is part of the RAGOps sample\nc"
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 31.05,
+      "lexical": {
+        "faithfulness": 0.9565,
+        "answer_relevancy": 0.1333,
+        "context_precision": 0.8,
+        "context_recall": 0.8148,
+        "answer_correctness": 0.1739
+      }
+    },
+    {
+      "id": "Q27",
+      "category": "cross_document",
+      "question": "Which policies provide third-party liability cover and what are the limits?",
+      "reference_answer": "Motor insurance provides third-party property damage up to PKR 2,000,000 per accident plus statutory bodily injury cover. Home insurance provides third-party liability up to PKR 1,000,000 per event.",
+      "answer": "- Third-party liability up to PKR 1,000,000 per event. [1] - Third-party property damage up to PKR 2,000,000 per accident. [2] - Third-party bodily injury as required by statutory law. [2]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Section 2: Coverages",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.382733
+        },
+        {
+          "index": 2,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Section 2: Coverages",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.380894
+        }
+      ],
+      "retrieved": [
+        "## Section 2: Coverages\n\nThe home policy covers:\n\n- Fire, lightning and explosion.\n- Theft and burglary following forced entry.\n- Flood, storm, cyclone and earthquake.\n- Burst pipe",
+        "## Section 2: Coverages\n\nThe comprehensive policy covers the following risks:\n\n- Accidental own damage to the insured vehicle.\n- Theft of the vehicle or its parts.\n- Fire, lightnin",
+        "## Section 7: Domestic and International Differences\n\nDomestic cover is limited to travel within Pakistan and uses PKR limits.\nInternational cover applies to travel outside the cou",
+        "## Section 6: Limitations\n\nThe maximum liability for jewellery and valuables is 10% of the contents sum\ninsured unless specific items are listed. A property that remains unoccupied",
+        "## Section 4: Exclusions\n\nThe travel policy does not cover:\n\n- Pre-existing medical conditions, unless they are declared and specifically accepted by the insurer.\n- Routine medical"
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 46.793,
+      "lexical": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.24,
+        "context_precision": 0.4,
+        "context_recall": 0.8182,
+        "answer_correctness": 0.8
+      }
+    },
+    {
+      "id": "Q28",
+      "category": "cross_document",
+      "question": "What is the difference between domestic and international travel insurance coverage?",
+      "reference_answer": "Domestic cover applies within Pakistan with PKR limits: medical expenses up to PKR 1,000,000 and baggage up to PKR 50,000. International cover applies outside the country of residence with USD limits: medical up to USD 50,000, evacuation and repatriation up to USD 25,000, baggage up to USD 1,500, and adds passport assistance and 24-hour emergency assistance.",
+      "answer": "# Travel Insurance Policy Wording\n\nThis document describes domestic and international travel insurance coverage, [1] ## Section 5: Baggage Conditions\n\nBaggage loss is limited to USD 1,500 for international travel and PKR 50,000\nfor domestic travel. [2] ## Section 2: Domestic Travel Coverage\n\nDomestic travel insurance covers trips within Pakistan and provides:\n\n- Accidental death and permanent disablement. [4]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Travel Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.585018
+        },
+        {
+          "index": 2,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Section 5: Baggage Conditions",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.445362
+        },
+        {
+          "index": 4,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Section 2: Domestic Travel Coverage",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.322329
+        }
+      ],
+      "retrieved": [
+        "# Travel Insurance Policy Wording\n\nThis document describes domestic and international travel insurance coverage,",
+        "## Section 5: Baggage Conditions\n\nBaggage loss is limited to USD 1,500 for international travel and PKR 50,000\nfor domestic travel. Cash, jewellery and fragile items are excluded. ",
+        "## Section 7: Domestic and International Differences\n\nDomestic cover is limited to travel within Pakistan and uses PKR limits.\nInternational cover applies to travel outside the cou",
+        "## Section 2: Domestic Travel Coverage\n\nDomestic travel insurance covers trips within Pakistan and provides:\n\n- Accidental death and permanent disablement.\n- Medical expenses up to",
+        "## Section 6: Limitations\n\nThe maximum liability for jewellery and valuables is 10% of the contents sum\ninsured unless specific items are listed. A property that remains unoccupied"
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 62.282,
+      "lexical": {
+        "faithfulness": 0.9688,
+        "answer_relevancy": 0.2564,
+        "context_precision": 0.8,
+        "context_recall": 0.9706,
+        "answer_correctness": 0.3607
+      }
+    },
+    {
+      "id": "Q29",
+      "category": "cross_document",
+      "question": "Which policy claims require an FIR or police report?",
+      "reference_answer": "Motor claims require an FIR for theft or third-party injury. Home theft requires a police report or FIR within 24 hours. Travel claims require a police report for theft or loss and a Property Irregularity Report from the airline for baggage loss.",
+      "answer": "- A police report or First Information Report for theft. [1] For\ntheft or third-party injury, a First Information Report (FIR) must be lodged\nwith the police. [3] ## Section 3: Exclusions\n\nThe policy does not cover:\n\n- Wear and tear, rust, corrosion, mould and gradual deterioration. [5]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Section 5: Claim Procedure",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.309426
+        },
+        {
+          "index": 3,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Section 4: Claim Procedure",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.169333
+        },
+        {
+          "index": 5,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Section 3: Exclusions",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.122206
+        }
+      ],
+      "retrieved": [
+        "## Section 5: Claim Procedure\n\nThe insurer must be notified within 7 days of the loss. The following\ndocuments are normally required:\n\n- A completed claim form.\n- A police report o",
+        "## Section 6: Claim Procedure\n\nClaims must be notified within 30 days of the event. The following documents\nare normally required:\n\n- A completed claim form.\n- Copies of the passpo",
+        "## Section 4: Claim Procedure\n\nThe insurer must be notified within 3 days (72 hours) of the incident. For\ntheft or third-party injury, a First Information Report (FIR) must be lodg",
+        "workmanship.\n- Damage during renovation or construction, unless declared and endorsed.\n- Illegal construction or property built without approval.",
+        "## Section 3: Exclusions\n\nThe policy does not cover:\n\n- Wear and tear, rust, corrosion, mould and gradual deterioration.\n- Damage caused by insects, vermin or domestic pets.\n- War,"
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 62.122,
+      "lexical": {
+        "faithfulness": 0.9583,
+        "answer_relevancy": 0.2667,
+        "context_precision": 0.6,
+        "context_recall": 0.7778,
+        "answer_correctness": 0.3111
+      }
+    },
+    {
+      "id": "Q30",
+      "category": "cross_document",
+      "question": "Compare the claim notification deadlines across the motor, home and travel policies.",
+      "reference_answer": "Motor claims must be notified within 3 days (72 hours), home claims within 7 days, and travel claims within 30 days. Home theft must additionally be reported within 24 hours.",
+      "answer": "# Motor Insurance Policy Wording\n\nThis document describes the coverages, exclusions, eligibility rules and claim\nprocedures for the private motor insurance policy. [1] # Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. [2] - Copies of the passport, visa and travel tickets. [3]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Motor Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.448211
+        },
+        {
+          "index": 2,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Home Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.438251
+        },
+        {
+          "index": 3,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Section 6: Claim Procedure",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.356753
+        }
+      ],
+      "retrieved": [
+        "# Motor Insurance Policy Wording\n\nThis document describes the coverages, exclusions, eligibility rules and claim\nprocedures for the private motor insurance policy. It is part of th",
+        "# Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. It is part of the RAGOps sample\nc",
+        "## Section 6: Claim Procedure\n\nClaims must be notified within 30 days of the event. The following documents\nare normally required:\n\n- A completed claim form.\n- Copies of the passpo",
+        "## Section 5: Flood and Water Damage\n\nFlood and inundation are covered as natural calamities under the comprehensive\npolicy. However, the policy does not cover consequential loss, ",
+        "## Section 5: Baggage Conditions\n\nBaggage loss is limited to USD 1,500 for international travel and PKR 50,000\nfor domestic travel. Cash, jewellery and fragile items are excluded. "
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 61.575,
+      "lexical": {
+        "faithfulness": 0.913,
+        "answer_relevancy": 0.25,
+        "context_precision": 0.2,
+        "context_recall": 0.6,
+        "answer_correctness": 0.2051
+      }
+    },
+    {
+      "id": "Q31",
+      "category": "cross_document",
+      "question": "Which policy covers accidental damage to household contents?",
+      "reference_answer": "The home insurance policy covers accidental damage to contents.",
+      "answer": "- Accidental damage to contents. [1] Jewellery, cash and other valuables are covered only up to 10% of the contents\nsum insured, unless they are separately specified and listed in the schedule. [1] ## Section 2: Coverages\n\nThe comprehensive policy covers the following risks:\n\n- Accidental own damage to the insured vehicle. [2]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Section 2: Coverages",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.34375
+        },
+        {
+          "index": 2,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Section 2: Coverages",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.274411
+        }
+      ],
+      "retrieved": [
+        "## Section 2: Coverages\n\nThe home policy covers:\n\n- Fire, lightning and explosion.\n- Theft and burglary following forced entry.\n- Flood, storm, cyclone and earthquake.\n- Burst pipe",
+        "## Section 2: Coverages\n\nThe comprehensive policy covers the following risks:\n\n- Accidental own damage to the insured vehicle.\n- Theft of the vehicle or its parts.\n- Fire, lightnin",
+        "for racing, speed testing or illegal purposes.\n- Consequential loss, including loss of use or loss of earnings.\n- Intentional damage caused by the insured.\n- Unapproved modificatio",
+        "## Section 5: Flood and Water Damage\n\nFlood and inundation are covered as natural calamities under the comprehensive\npolicy. However, the policy does not cover consequential loss, ",
+        "## Section 2: Domestic Travel Coverage\n\nDomestic travel insurance covers trips within Pakistan and provides:\n\n- Accidental death and permanent disablement.\n- Medical expenses up to"
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 30.912,
+      "lexical": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.2941,
+        "context_precision": 0.0,
+        "context_recall": 1.0,
+        "answer_correctness": 0.2857
+      }
+    },
+    {
+      "id": "Q32",
+      "category": "cross_document",
+      "question": "Which of the policies exclude war and nuclear risks?",
+      "reference_answer": "All three policies exclude war and nuclear or radioactive contamination. Travel insurance also excludes terrorism unless an applicable add-on is purchased.",
+      "answer": "## Section 2: Coverages\n\nThe home policy covers:\n\n- Fire, lightning and explosion. [1] - War, invasion, nuclear or radioactive contamination. [2] ## Section 2: Coverages\n\nThe comprehensive policy covers the following risks:\n\n- Accidental own damage to the insured vehicle. [4]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Section 2: Coverages",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.353554
+        },
+        {
+          "index": 2,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Section 3: Exclusions",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.323888
+        },
+        {
+          "index": 4,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Section 2: Coverages",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.31046
+        }
+      ],
+      "retrieved": [
+        "## Section 2: Coverages\n\nThe home policy covers:\n\n- Fire, lightning and explosion.\n- Theft and burglary following forced entry.\n- Flood, storm, cyclone and earthquake.\n- Burst pipe",
+        "## Section 3: Exclusions\n\nThe policy does not cover:\n\n- Driving without a valid driving licence or by an unauthorised driver.\n- Driving under the influence of alcohol or narcotics.",
+        "exclusions, eligibility and claim procedures. It is part of the RAGOps sample\ncorpus used for reproducible evaluation.",
+        "## Section 2: Coverages\n\nThe comprehensive policy covers the following risks:\n\n- Accidental own damage to the insured vehicle.\n- Theft of the vehicle or its parts.\n- Fire, lightnin",
+        "## Section 4: Theft Conditions\n\nTheft is covered only when there is visible evidence of forced entry. A claim\nwill not be paid if the property was left unlocked or if there are no "
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 93.351,
+      "lexical": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.2069,
+        "context_precision": 0.2,
+        "context_recall": 0.4762,
+        "answer_correctness": 0.2
+      }
+    },
+    {
+      "id": "Q33",
+      "category": "cross_document",
+      "question": "How does medical cover in international travel insurance compare with personal accident cover in the motor policy?",
+      "reference_answer": "International travel insurance provides emergency medical expenses up to USD 50,000 plus evacuation and repatriation up to USD 25,000. Motor insurance provides personal accident cover for the named driver up to PKR 500,000.",
+      "answer": "## Section 3: International Travel Coverage\n\nInternational travel insurance provides:\n\n- Emergency medical expenses up to USD 50,000. [1] # Motor Insurance Policy Wording\n\nThis document describes the coverages, exclusions, eligibility rules and claim\nprocedures for the private motor insurance policy. [2] # Travel Insurance Policy Wording\n\nThis document describes domestic and international travel insurance coverage, [5]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Section 3: International Travel Coverage",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.270897
+        },
+        {
+          "index": 2,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Motor Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.243976
+        },
+        {
+          "index": 5,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Travel Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.211702
+        }
+      ],
+      "retrieved": [
+        "## Section 3: International Travel Coverage\n\nInternational travel insurance provides:\n\n- Emergency medical expenses up to USD 50,000.\n- Medical evacuation and repatriation up to US",
+        "# Motor Insurance Policy Wording\n\nThis document describes the coverages, exclusions, eligibility rules and claim\nprocedures for the private motor insurance policy. It is part of th",
+        "## Section 2: Coverages\n\nThe comprehensive policy covers the following risks:\n\n- Accidental own damage to the insured vehicle.\n- Theft of the vehicle or its parts.\n- Fire, lightnin",
+        "## Section 5: Flood and Water Damage\n\nFlood and inundation are covered as natural calamities under the comprehensive\npolicy. However, the policy does not cover consequential loss, ",
+        "# Travel Insurance Policy Wording\n\nThis document describes domestic and international travel insurance coverage,"
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 77.234,
+      "lexical": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.3,
+        "context_precision": 0.6,
+        "context_recall": 0.9565,
+        "answer_correctness": 0.4528
+      }
+    },
+    {
+      "id": "Q34",
+      "category": "cross_document",
+      "question": "Which claim documents are common to both motor and home insurance claims?",
+      "reference_answer": "Both require a completed claim form, photographs, a police report or FIR where applicable, purchase receipts or repair estimates, and supporting identity or ownership documents.",
+      "answer": "## Section 2: Coverages\n\nThe home policy covers:\n\n- Fire, lightning and explosion. [1] # Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. [3] The following documents\nare normally required:\n\n- A completed claim form. [4]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Section 2: Coverages",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.331702
+        },
+        {
+          "index": 3,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Home Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.258199
+        },
+        {
+          "index": 4,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Section 6: Claim Procedure",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.247717
+        }
+      ],
+      "retrieved": [
+        "## Section 2: Coverages\n\nThe home policy covers:\n\n- Fire, lightning and explosion.\n- Theft and burglary following forced entry.\n- Flood, storm, cyclone and earthquake.\n- Burst pipe",
+        "## Section 2: Domestic Travel Coverage\n\nDomestic travel insurance covers trips within Pakistan and provides:\n\n- Accidental death and permanent disablement.\n- Medical expenses up to",
+        "# Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. It is part of the RAGOps sample\nc",
+        "## Section 6: Claim Procedure\n\nClaims must be notified within 30 days of the event. The following documents\nare normally required:\n\n- A completed claim form.\n- Copies of the passpo",
+        "## Section 3: International Travel Coverage\n\nInternational travel insurance provides:\n\n- Emergency medical expenses up to USD 50,000.\n- Medical evacuation and repatriation up to US"
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 76.406,
+      "lexical": {
+        "faithfulness": 0.9615,
+        "answer_relevancy": 0.2353,
+        "context_precision": 0.4,
+        "context_recall": 0.4333,
+        "answer_correctness": 0.1818
+      }
+    },
+    {
+      "id": "Q35",
+      "category": "cross_document",
+      "question": "Which policies cover baggage and what are the limits?",
+      "reference_answer": "Only travel insurance covers baggage. The international limit is USD 1,500 and the domestic limit is PKR 50,000. Cash, jewellery and fragile items are excluded.",
+      "answer": "## Section 7: Domestic and International Differences\n\nDomestic cover is limited to travel within Pakistan and uses PKR limits. [1] International cover applies to travel outside the country of residence, uses\nUSD limits, and adds medical evacuation, repatriation, passport assistance and\n24-hour emergency assistance. [1] ## Section 2: Coverages\n\nThe home policy covers:\n\n- Fire, lightning and explosion. [2]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Section 7: Domestic and International Differences",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.374228
+        },
+        {
+          "index": 2,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Section 2: Coverages",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.353554
+        }
+      ],
+      "retrieved": [
+        "## Section 7: Domestic and International Differences\n\nDomestic cover is limited to travel within Pakistan and uses PKR limits.\nInternational cover applies to travel outside the cou",
+        "## Section 2: Coverages\n\nThe home policy covers:\n\n- Fire, lightning and explosion.\n- Theft and burglary following forced entry.\n- Flood, storm, cyclone and earthquake.\n- Burst pipe",
+        "## Section 2: Coverages\n\nThe comprehensive policy covers the following risks:\n\n- Accidental own damage to the insured vehicle.\n- Theft of the vehicle or its parts.\n- Fire, lightnin",
+        "## Section 6: Limitations\n\nThe maximum liability for jewellery and valuables is 10% of the contents sum\ninsured unless specific items are listed. A property that remains unoccupied",
+        "## Section 5: Flood and Water Damage\n\nFlood and inundation are covered as natural calamities under the comprehensive\npolicy. However, the policy does not cover consequential loss, "
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 62.288,
+      "lexical": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.1,
+        "context_precision": 0.4,
+        "context_recall": 0.6818,
+        "answer_correctness": 0.2545
+      }
+    },
+    {
+      "id": "Q36",
+      "category": "exclusions_limitations",
+      "question": "What are the major exclusions under the home insurance policy?",
+      "reference_answer": "Major home exclusions include wear and tear, rust, mould and gradual deterioration, insects and vermin, war and nuclear risks, intentional damage, property unoccupied for more than 30 days, valuables beyond the 10% sub-limit, business use, faulty design, damage during renovation, and illegal construction.",
+      "answer": "# Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. [1] # Motor Insurance Policy Wording\n\nThis document describes the coverages, exclusions, eligibility rules and claim\nprocedures for the private motor insurance policy. [2] The following documents are required to submit a motor insurance claim:\n\n- A completed and signed claim form. [4]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Home Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.559431
+        },
+        {
+          "index": 2,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Motor Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.516398
+        },
+        {
+          "index": 4,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Section 4: Claim Procedure",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.311626
+        }
+      ],
+      "retrieved": [
+        "# Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. It is part of the RAGOps sample\nc",
+        "# Motor Insurance Policy Wording\n\nThis document describes the coverages, exclusions, eligibility rules and claim\nprocedures for the private motor insurance policy. It is part of th",
+        "## Section 5: Flood and Water Damage\n\nFlood and inundation are covered as natural calamities under the comprehensive\npolicy. However, the policy does not cover consequential loss, ",
+        "## Section 4: Claim Procedure\n\nThe insurer must be notified within 3 days (72 hours) of the incident. For\ntheft or third-party injury, a First Information Report (FIR) must be lodg",
+        "third-party claims.\n- Photographs of the damaged vehicle.\n- A repair estimate from an approved workshop.\n- The original policy document and the insured's CNIC.\n\nA surveyor may insp"
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 45.63,
+      "lexical": {
+        "faithfulness": 0.92,
+        "answer_relevancy": 0.2667,
+        "context_precision": 0.2,
+        "context_recall": 0.1522,
+        "answer_correctness": 0.0667
+      }
+    },
+    {
+      "id": "Q37",
+      "category": "exclusions_limitations",
+      "question": "Under what circumstances can an insurance claim be rejected?",
+      "reference_answer": "Claims may be rejected for excluded risks, driving without a valid licence, theft without forced entry, property unoccupied beyond 30 days, late notification, undeclared pre-existing conditions, and excluded adventure sports or cash and jewellery in baggage.",
+      "answer": "# Travel Insurance Policy Wording\n\nThis document describes domestic and international travel insurance coverage, [1] # Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. [3] The following documents are required to submit a motor insurance claim:\n\n- A completed and signed claim form. [4]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Travel Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.16169
+        },
+        {
+          "index": 3,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Home Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.149071
+        },
+        {
+          "index": 4,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Section 4: Claim Procedure",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.148167
+        }
+      ],
+      "retrieved": [
+        "# Travel Insurance Policy Wording\n\nThis document describes domestic and international travel insurance coverage,",
+        "## Section 7: No Claim Discount\n\nA 10% no-claim discount is applied after each claim-free year. The discount\naccumulates up to a maximum of 50%.",
+        "# Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. It is part of the RAGOps sample\nc",
+        "## Section 4: Claim Procedure\n\nThe insurer must be notified within 3 days (72 hours) of the incident. For\ntheft or third-party injury, a First Information Report (FIR) must be lodg",
+        "## Section 5: Claim Procedure\n\nThe insurer must be notified within 7 days of the loss. The following\ndocuments are normally required:\n\n- A completed claim form.\n- A police report o"
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 60.743,
+      "lexical": {
+        "faithfulness": 0.9615,
+        "answer_relevancy": 0.1333,
+        "context_precision": 0.4,
+        "context_recall": 0.2245,
+        "answer_correctness": 0.0377
+      }
+    },
+    {
+      "id": "Q38",
+      "category": "exclusions_limitations",
+      "question": "What motor exclusions apply to tyres and mechanical breakdown?",
+      "reference_answer": "Tyres and tubes are not covered unless the vehicle suffers other accidental damage in the same event. Mechanical or electrical breakdown is excluded unless it is caused by an insured accident.",
+      "answer": "- Mechanical or electrical breakdown, unless caused by an insured accident. [3] - Damage to tyres and tubes, unless the vehicle suffers other accidental damage in the same event. [3] International cover applies to travel outside the country of residence, uses\nUSD limits, and adds medical evacuation, repatriation, passport assistance and\n24-hour emergency assistance. [5]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 3,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Section 3: Exclusions",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.249145
+        },
+        {
+          "index": 5,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Section 7: Domestic and International Differences",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.238145
+        }
+      ],
+      "retrieved": [
+        "## Section 2: Coverages\n\nThe home policy covers:\n\n- Fire, lightning and explosion.\n- Theft and burglary following forced entry.\n- Flood, storm, cyclone and earthquake.\n- Burst pipe",
+        "## Section 2: Domestic Travel Coverage\n\nDomestic travel insurance covers trips within Pakistan and provides:\n\n- Accidental death and permanent disablement.\n- Medical expenses up to",
+        "## Section 3: Exclusions\n\nThe policy does not cover:\n\n- Driving without a valid driving licence or by an unauthorised driver.\n- Driving under the influence of alcohol or narcotics.",
+        "exclusions, eligibility and claim procedures. It is part of the RAGOps sample\ncorpus used for reproducible evaluation.",
+        "## Section 7: Domestic and International Differences\n\nDomestic cover is limited to travel within Pakistan and uses PKR limits.\nInternational cover applies to travel outside the cou"
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 31.787,
+      "lexical": {
+        "faithfulness": 0.9722,
+        "answer_relevancy": 0.1429,
+        "context_precision": 0.2,
+        "context_recall": 0.9412,
+        "answer_correctness": 0.566
+      }
+    },
+    {
+      "id": "Q39",
+      "category": "exclusions_limitations",
+      "question": "What are the main exclusions in the travel insurance policy?",
+      "reference_answer": "Travel exclusions include pre-existing conditions unless declared, routine check-ups, dental treatment unless accidental, cosmetic treatment, pregnancy and childbirth, adventure sports unless an add-on is purchased, self-inflicted injury, alcohol or drug related injury, war, terrorism and nuclear risks unless an add-on applies, government confiscation, and cash, jewellery or fragile items in baggage.",
+      "answer": "# Motor Insurance Policy Wording\n\nThis document describes the coverages, exclusions, eligibility rules and claim\nprocedures for the private motor insurance policy. [1] # Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. [2] - Copies of the passport, visa and travel tickets. [4]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 1,
+          "title": "motor insurance policy",
+          "page": 1,
+          "section": "Motor Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/motor_insurance_policy.md",
+          "score": 0.451849
+        },
+        {
+          "index": 2,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Home Insurance Policy Wording",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.430332
+        },
+        {
+          "index": 4,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Section 6: Claim Procedure",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.330289
+        }
+      ],
+      "retrieved": [
+        "# Motor Insurance Policy Wording\n\nThis document describes the coverages, exclusions, eligibility rules and claim\nprocedures for the private motor insurance policy. It is part of th",
+        "# Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. It is part of the RAGOps sample\nc",
+        "## Section 4: Claim Procedure\n\nThe insurer must be notified within 3 days (72 hours) of the incident. For\ntheft or third-party injury, a First Information Report (FIR) must be lodg",
+        "## Section 6: Claim Procedure\n\nClaims must be notified within 30 days of the event. The following documents\nare normally required:\n\n- A completed claim form.\n- Copies of the passpo",
+        "## Section 5: Claim Procedure\n\nThe insurer must be notified within 7 days of the loss. The following\ndocuments are normally required:\n\n- A completed claim form.\n- A police report o"
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 61.636,
+      "lexical": {
+        "faithfulness": 0.913,
+        "answer_relevancy": 0.2857,
+        "context_precision": 0.2,
+        "context_recall": 0.1522,
+        "answer_correctness": 0.0968
+      }
+    },
+    {
+      "id": "Q40",
+      "category": "exclusions_limitations",
+      "question": "What limitations apply to home theft claims?",
+      "reference_answer": "Home theft requires visible evidence of forced entry, reporting to police and the insurer within 24 hours, proof of ownership, and is subject to the 10% jewellery sub-limit and the 30-day unoccupied exclusion.",
+      "answer": "- A police report for theft or loss. [2] ## Section 4: Theft Conditions\n\nTheft is covered only when there is visible evidence of forced entry. [3] ## Section 2: Coverages\n\nThe home policy covers:\n\n- Fire, lightning and explosion. [4]",
+      "abstained": false,
+      "abstain_reason": null,
+      "citations": [
+        {
+          "index": 2,
+          "title": "travel insurance policy",
+          "page": 1,
+          "section": "Section 6: Claim Procedure",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/travel_insurance_policy.md",
+          "score": 0.216225
+        },
+        {
+          "index": 3,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Section 4: Theft Conditions",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.209657
+        },
+        {
+          "index": 4,
+          "title": "home insurance policy",
+          "page": 1,
+          "section": "Section 2: Coverages",
+          "source": "C:/Users/ahmad/Downloads/MLOPS_ASS03/data/sample/home_insurance_policy.md",
+          "score": 0.200446
+        }
+      ],
+      "retrieved": [
+        "## Section 2: Domestic Travel Coverage\n\nDomestic travel insurance covers trips within Pakistan and provides:\n\n- Accidental death and permanent disablement.\n- Medical expenses up to",
+        "## Section 6: Claim Procedure\n\nClaims must be notified within 30 days of the event. The following documents\nare normally required:\n\n- A completed claim form.\n- Copies of the passpo",
+        "## Section 4: Theft Conditions\n\nTheft is covered only when there is visible evidence of forced entry. A claim\nwill not be paid if the property was left unlocked or if there are no ",
+        "## Section 2: Coverages\n\nThe home policy covers:\n\n- Fire, lightning and explosion.\n- Theft and burglary following forced entry.\n- Flood, storm, cyclone and earthquake.\n- Burst pipe",
+        "## Section 5: Baggage Conditions\n\nBaggage loss is limited to USD 1,500 for international travel and PKR 50,000\nfor domestic travel. Cash, jewellery and fragile items are excluded. "
+      ],
+      "answerable": true,
+      "expected_abstain": false,
+      "latency_ms": 45.862,
+      "lexical": {
+        "faithfulness": 0.9545,
+        "answer_relevancy": 0.1481,
+        "context_precision": 0.6,
+        "context_recall": 0.7297,
+        "answer_correctness": 0.3043
+      }
+    },
+    {
+      "id": "Q41",
+      "category": "unanswerable",
+      "question": "What is the annual premium for insuring a 2019 Toyota Corolla?",
+      "reference_answer": "This information is not provided in the indexed insurance policy documents.",
+      "answer": "I could not find sufficient information in the indexed policy documents to answer this question.",
+      "abstained": true,
+      "abstain_reason": "out_of_domain",
+      "citations": [],
+      "retrieved": [
+        "## Section 6: Limitations\n\nThe maximum liability for jewellery and valuables is 10% of the contents sum\ninsured unless specific items are listed. A property that remains unoccupied",
+        "# Motor Insurance Policy Wording\n\nThis document describes the coverages, exclusions, eligibility rules and claim\nprocedures for the private motor insurance policy. It is part of th",
+        "## Section 5: Baggage Conditions\n\nBaggage loss is limited to USD 1,500 for international travel and PKR 50,000\nfor domestic travel. Cash, jewellery and fragile items are excluded. ",
+        "## Section 1: Eligibility\n\nPrivate cars, jeeps and sport utility vehicles registered in Pakistan are\neligible. The policyholder must be at least 18 years old and hold a valid\ndrivi",
+        "# Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. It is part of the RAGOps sample\nc"
+      ],
+      "answerable": false,
+      "expected_abstain": true,
+      "latency_ms": 0.555,
+      "lexical": {
+        "faithfulness": 0.125,
+        "answer_relevancy": 0.0,
+        "context_precision": 0.0,
+        "context_recall": 0.3333,
+        "answer_correctness": 0.5714
+      }
+    },
+    {
+      "id": "Q42",
+      "category": "unanswerable",
+      "question": "What is the maximum coverage available for a commercial truck fleet?",
+      "reference_answer": "This information is not provided in the indexed insurance policy documents.",
+      "answer": "I could not find sufficient information in the indexed policy documents to answer this question.",
+      "abstained": true,
+      "abstain_reason": "out_of_domain",
+      "citations": [],
+      "retrieved": [
+        "## Section 6: Limitations\n\nThe maximum liability for jewellery and valuables is 10% of the contents sum\ninsured unless specific items are listed. A property that remains unoccupied",
+        "# Motor Insurance Policy Wording\n\nThis document describes the coverages, exclusions, eligibility rules and claim\nprocedures for the private motor insurance policy. It is part of th",
+        "# Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. It is part of the RAGOps sample\nc",
+        "## Section 4: Claim Procedure\n\nThe insurer must be notified within 3 days (72 hours) of the incident. For\ntheft or third-party injury, a First Information Report (FIR) must be lodg",
+        "## Section 1: Eligibility\n\nPrivate cars, jeeps and sport utility vehicles registered in Pakistan are\neligible. The policyholder must be at least 18 years old and hold a valid\ndrivi"
+      ],
+      "answerable": false,
+      "expected_abstain": true,
+      "latency_ms": 0.367,
+      "lexical": {
+        "faithfulness": 0.375,
+        "answer_relevancy": 0.0,
+        "context_precision": 0.0,
+        "context_recall": 0.6667,
+        "answer_correctness": 0.5714
+      }
+    },
+    {
+      "id": "Q43",
+      "category": "unanswerable",
+      "question": "Does the policy cover pet insurance or veterinary fees?",
+      "reference_answer": "This information is not provided in the indexed insurance policy documents.",
+      "answer": "I could not find sufficient information in the indexed policy documents to answer this question.",
+      "abstained": true,
+      "abstain_reason": "out_of_domain",
+      "citations": [],
+      "retrieved": [
+        "# Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. It is part of the RAGOps sample\nc",
+        "# Motor Insurance Policy Wording\n\nThis document describes the coverages, exclusions, eligibility rules and claim\nprocedures for the private motor insurance policy. It is part of th",
+        "## Section 3: Exclusions\n\nThe policy does not cover:\n\n- Driving without a valid driving licence or by an unauthorised driver.\n- Driving under the influence of alcohol or narcotics.",
+        "## Section 3: Exclusions\n\nThe policy does not cover:\n\n- Wear and tear, rust, corrosion, mould and gradual deterioration.\n- Damage caused by insects, vermin or domestic pets.\n- War,",
+        "for racing, speed testing or illegal purposes.\n- Consequential loss, including loss of use or loss of earnings.\n- Intentional damage caused by the insured.\n- Unapproved modificatio"
+      ],
+      "answerable": false,
+      "expected_abstain": true,
+      "latency_ms": 0.443,
+      "lexical": {
+        "faithfulness": 0.125,
+        "answer_relevancy": 0.1429,
+        "context_precision": 0.0,
+        "context_recall": 0.3333,
+        "answer_correctness": 0.5714
+      }
+    },
+    {
+      "id": "Q44",
+      "category": "unanswerable",
+      "question": "What discount is offered for electric or hybrid vehicles?",
+      "reference_answer": "This information is not provided in the indexed insurance policy documents.",
+      "answer": "I could not find sufficient information in the indexed policy documents to answer this question.",
+      "abstained": true,
+      "abstain_reason": "out_of_domain",
+      "citations": [],
+      "retrieved": [
+        "## Section 6: Limitations\n\nThe maximum liability for jewellery and valuables is 10% of the contents sum\ninsured unless specific items are listed. A property that remains unoccupied",
+        "## Section 3: Exclusions\n\nThe policy does not cover:\n\n- Wear and tear, rust, corrosion, mould and gradual deterioration.\n- Damage caused by insects, vermin or domestic pets.\n- War,",
+        "## Section 1: Eligibility\n\nPrivate cars, jeeps and sport utility vehicles registered in Pakistan are\neligible. The policyholder must be at least 18 years old and hold a valid\ndrivi",
+        "applicable add-on is purchased.\n- Government confiscation or detention.\n- Cash, jewellery and fragile items in baggage.\n- Baggage that is left unattended.",
+        "for racing, speed testing or illegal purposes.\n- Consequential loss, including loss of use or loss of earnings.\n- Intentional damage caused by the insured.\n- Unapproved modificatio"
+      ],
+      "answerable": false,
+      "expected_abstain": true,
+      "latency_ms": 0.582,
+      "lexical": {
+        "faithfulness": 0.125,
+        "answer_relevancy": 0.0,
+        "context_precision": 0.0,
+        "context_recall": 0.1667,
+        "answer_correctness": 0.5714
+      }
+    },
+    {
+      "id": "Q45",
+      "category": "unanswerable",
+      "question": "What is the claims settlement turnaround time in business days?",
+      "reference_answer": "This information is not provided in the indexed insurance policy documents.",
+      "answer": "I could not find sufficient information in the indexed policy documents to answer this question.",
+      "abstained": true,
+      "abstain_reason": "out_of_domain",
+      "citations": [],
+      "retrieved": [
+        "## Section 6: Limitations\n\nThe maximum liability for jewellery and valuables is 10% of the contents sum\ninsured unless specific items are listed. A property that remains unoccupied",
+        "## Section 6: Claim Procedure\n\nClaims must be notified within 30 days of the event. The following documents\nare normally required:\n\n- A completed claim form.\n- Copies of the passpo",
+        "## Section 4: Exclusions\n\nThe travel policy does not cover:\n\n- Pre-existing medical conditions, unless they are declared and specifically accepted by the insurer.\n- Routine medical",
+        "## Section 5: Baggage Conditions\n\nBaggage loss is limited to USD 1,500 for international travel and PKR 50,000\nfor domestic travel. Cash, jewellery and fragile items are excluded. ",
+        "## Section 7: Domestic and International Differences\n\nDomestic cover is limited to travel within Pakistan and uses PKR limits.\nInternational cover applies to travel outside the cou"
+      ],
+      "answerable": false,
+      "expected_abstain": true,
+      "latency_ms": 0.37,
+      "lexical": {
+        "faithfulness": 0.25,
+        "answer_relevancy": 0.0,
+        "context_precision": 0.0,
+        "context_recall": 0.3333,
+        "answer_correctness": 0.5714
+      }
+    },
+    {
+      "id": "Q46",
+      "category": "irrelevant",
+      "question": "What is the price of Bitcoin today?",
+      "reference_answer": "This question is unrelated to insurance policy documents and cannot be answered from the index.",
+      "answer": "I could not find sufficient information in the indexed policy documents to answer this question.",
+      "abstained": true,
+      "abstain_reason": "out_of_domain",
+      "citations": [],
+      "retrieved": [
+        "## Section 6: Limitations\n\nThe maximum liability for jewellery and valuables is 10% of the contents sum\ninsured unless specific items are listed. A property that remains unoccupied",
+        "## Section 4: Theft Conditions\n\nTheft is covered only when there is visible evidence of forced entry. A claim\nwill not be paid if the property was left unlocked or if there are no ",
+        "for racing, speed testing or illegal purposes.\n- Consequential loss, including loss of use or loss of earnings.\n- Intentional damage caused by the insured.\n- Unapproved modificatio",
+        "## Section 4: Claim Procedure\n\nThe insurer must be notified within 3 days (72 hours) of the incident. For\ntheft or third-party injury, a First Information Report (FIR) must be lodg",
+        "## Section 5: Claim Procedure\n\nThe insurer must be notified within 7 days of the loss. The following\ndocuments are normally required:\n\n- A completed claim form.\n- A police report o"
+      ],
+      "answerable": false,
+      "expected_abstain": true,
+      "latency_ms": 0.318,
+      "lexical": {
+        "faithfulness": 0.375,
+        "answer_relevancy": 0.0,
+        "context_precision": 0.0,
+        "context_recall": 0.375,
+        "answer_correctness": 0.375
+      }
+    },
+    {
+      "id": "Q47",
+      "category": "irrelevant",
+      "question": "Who won the 2022 FIFA World Cup?",
+      "reference_answer": "This question is unrelated to insurance policy documents and cannot be answered from the index.",
+      "answer": "I could not find sufficient information in the indexed policy documents to answer this question.",
+      "abstained": true,
+      "abstain_reason": "out_of_domain",
+      "citations": [],
+      "retrieved": [
+        "# Motor Insurance Policy Wording\n\nThis document describes the coverages, exclusions, eligibility rules and claim\nprocedures for the private motor insurance policy. It is part of th",
+        "## Section 3: Exclusions\n\nThe policy does not cover:\n\n- Driving without a valid driving licence or by an unauthorised driver.\n- Driving under the influence of alcohol or narcotics.",
+        "third-party claims.\n- Photographs of the damaged vehicle.\n- A repair estimate from an approved workshop.\n- The original policy document and the insured's CNIC.\n\nA surveyor may insp",
+        "for racing, speed testing or illegal purposes.\n- Consequential loss, including loss of use or loss of earnings.\n- Intentional damage caused by the insured.\n- Unapproved modificatio",
+        "## Section 5: Flood and Water Damage\n\nFlood and inundation are covered as natural calamities under the comprehensive\npolicy. However, the policy does not cover consequential loss, "
+      ],
+      "answerable": false,
+      "expected_abstain": true,
+      "latency_ms": 0.654,
+      "lexical": {
+        "faithfulness": 0.125,
+        "answer_relevancy": 0.0,
+        "context_precision": 0.0,
+        "context_recall": 0.25,
+        "answer_correctness": 0.375
+      }
+    },
+    {
+      "id": "Q48",
+      "category": "irrelevant",
+      "question": "How do I bake sourdough bread at home?",
+      "reference_answer": "This question is unrelated to insurance policy documents and cannot be answered from the index.",
+      "answer": "I could not find sufficient information in the indexed policy documents to answer this question.",
+      "abstained": true,
+      "abstain_reason": "out_of_domain",
+      "citations": [],
+      "retrieved": [
+        "# Home Insurance Policy Wording\n\nThis document describes the coverages, exclusions, conditions and claim\nprocedures for the home insurance policy. It is part of the RAGOps sample\nc",
+        "## Section 1: Eligibility\n\nOwner-occupiers and tenants of residential property in Pakistan are eligible.\nThe building and contents sums insured must be declared at inception. The\np",
+        "## Section 1: Eligibility\n\nPrivate cars, jeeps and sport utility vehicles registered in Pakistan are\neligible. The policyholder must be at least 18 years old and hold a valid\ndrivi",
+        "## Section 3: Exclusions\n\nThe policy does not cover:\n\n- Driving without a valid driving licence or by an unauthorised driver.\n- Driving under the influence of alcohol or narcotics.",
+        "## Section 3: International Travel Coverage\n\nInternational travel insurance provides:\n\n- Emergency medical expenses up to USD 50,000.\n- Medical evacuation and repatriation up to US"
+      ],
+      "answerable": false,
+      "expected_abstain": true,
+      "latency_ms": 0.427,
+      "lexical": {
+        "faithfulness": 0.125,
+        "answer_relevancy": 0.0,
+        "context_precision": 0.0,
+        "context_recall": 0.25,
+        "answer_correctness": 0.375
+      }
+    },
+    {
+      "id": "Q49",
+      "category": "irrelevant",
+      "question": "What is the capital of Australia?",
+      "reference_answer": "This question is unrelated to insurance policy documents and cannot be answered from the index.",
+      "answer": "I could not find sufficient information in the indexed policy documents to answer this question.",
+      "abstained": true,
+      "abstain_reason": "out_of_domain",
+      "citations": [],
+      "retrieved": [
+        "## Section 6: Limitations\n\nThe maximum liability for jewellery and valuables is 10% of the contents sum\ninsured unless specific items are listed. A property that remains unoccupied",
+        "## Section 4: Theft Conditions\n\nTheft is covered only when there is visible evidence of forced entry. A claim\nwill not be paid if the property was left unlocked or if there are no ",
+        "for racing, speed testing or illegal purposes.\n- Consequential loss, including loss of use or loss of earnings.\n- Intentional damage caused by the insured.\n- Unapproved modificatio",
+        "# Motor Insurance Policy Wording\n\nThis document describes the coverages, exclusions, eligibility rules and claim\nprocedures for the private motor insurance policy. It is part of th",
+        "## Section 4: Claim Procedure\n\nThe insurer must be notified within 3 days (72 hours) of the incident. For\ntheft or third-party injury, a First Information Report (FIR) must be lodg"
+      ],
+      "answerable": false,
+      "expected_abstain": true,
+      "latency_ms": 0.444,
+      "lexical": {
+        "faithfulness": 0.375,
+        "answer_relevancy": 0.0,
+        "context_precision": 0.0,
+        "context_recall": 0.375,
+        "answer_correctness": 0.375
+      }
+    },
+    {
+      "id": "Q50",
+      "category": "irrelevant",
+      "question": "Does travel insurance cover damage to a spacecraft?",
+      "reference_answer": "This question is unrelated to the indexed insurance policy material and cannot be answered from the index.",
+      "answer": "I could not find sufficient information in the indexed policy documents to answer this question.",
+      "abstained": true,
+      "abstain_reason": "out_of_domain",
+      "citations": [],
+      "retrieved": [
+        "# Travel Insurance Policy Wording\n\nThis document describes domestic and international travel insurance coverage,",
+        "## Section 2: Coverages\n\nThe comprehensive policy covers the following risks:\n\n- Accidental own damage to the insured vehicle.\n- Theft of the vehicle or its parts.\n- Fire, lightnin",
+        "## Section 3: International Travel Coverage\n\nInternational travel insurance provides:\n\n- Emergency medical expenses up to USD 50,000.\n- Medical evacuation and repatriation up to US",
+        "## Section 4: Claim Procedure\n\nThe insurer must be notified within 3 days (72 hours) of the incident. For\ntheft or third-party injury, a First Information Report (FIR) must be lodg",
+        "## Section 2: Domestic Travel Coverage\n\nDomestic travel insurance covers trips within Pakistan and provides:\n\n- Accidental death and permanent disablement.\n- Medical expenses up to"
+      ],
+      "answerable": false,
+      "expected_abstain": true,
+      "latency_ms": 0.437,
+      "lexical": {
+        "faithfulness": 0.375,
+        "answer_relevancy": 0.0,
+        "context_precision": 0.2,
+        "context_recall": 0.2222,
+        "answer_correctness": 0.3529
+      }
+    }
+  ]
+}
